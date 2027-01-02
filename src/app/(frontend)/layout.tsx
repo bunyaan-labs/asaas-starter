@@ -4,6 +4,8 @@ import React from 'react'
 import { customBlockComponents } from '@/blocks/components'
 import './globals.css'
 
+export const dynamic = 'force-dynamic'
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await connection()
   return <AsaasLayout components={customBlockComponents}>{children}</AsaasLayout>

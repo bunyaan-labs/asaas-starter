@@ -69,6 +69,7 @@ export type SupportedTimezones =
 export interface Config {
   auth: {
     users: UserAuthOperations;
+    'payload-mcp-api-keys': PayloadMcpApiKeyAuthOperations;
   };
   blocks: {};
   collections: {
@@ -76,6 +77,7 @@ export interface Config {
     profiles: Profile;
     'notification-preferences': NotificationPreference;
     pages: Page;
+    'page-templates': PageTemplate;
     faqs: Faq;
     posts: Post;
     announcements: Announcement;
@@ -106,10 +108,6 @@ export interface Config {
     'active-sessions': ActiveSession;
     'device-analytics': DeviceAnalytic;
     'browser-analytics': BrowserAnalytic;
-    'projects-media': ProjectsMedia;
-    projects: Project;
-    courses: Course;
-    'course-enrollments': CourseEnrollment;
     transactions: Transaction;
     subscriptions: Subscription;
     refunds: Refund;
@@ -121,6 +119,8 @@ export interface Config {
     schedules: Schedule;
     reservations: Reservation;
     'reservation-holds': ReservationHold;
+    coupons: Coupon;
+    vouchers: Voucher;
     'social-likes': SocialLike;
     'social-dislikes': SocialDislike;
     'social-favourites': SocialFavourite;
@@ -130,6 +130,7 @@ export interface Config {
     'social-testimonials': SocialTestimonial;
     'realtime-logs': RealtimeLog;
     alerts: Alert;
+    'push-subscriptions': PushSubscription;
     'ai-conversations': AiConversation;
     'ai-messages': AiMessage;
     'ai-change-proposals': AiChangeProposal;
@@ -137,15 +138,20 @@ export interface Config {
     'ai-pairing-codes': AiPairingCode;
     'ai-knowledge-chunks': AiKnowledgeChunk;
     'ai-usage': AiUsage;
+    'ai-suggestions': AiSuggestion;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
     search: Search;
     variants: Variant;
     variantOptions: VariantOption;
+    exports: Export;
+    imports: Import;
+    'payload-mcp-api-keys': PayloadMcpApiKey;
     sessions: Session;
     accounts: Account;
     verifications: Verification;
+    twoFactors: TwoFactor;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-folders': FolderInterface;
@@ -181,8 +187,7 @@ export interface Config {
         | 'product-media'
         | 'badge-media'
         | 'review-media'
-        | 'service-media'
-        | 'projects-media';
+        | 'service-media';
     };
   };
   collectionsSelect: {
@@ -190,6 +195,7 @@ export interface Config {
     profiles: ProfilesSelect<false> | ProfilesSelect<true>;
     'notification-preferences': NotificationPreferencesSelect<false> | NotificationPreferencesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    'page-templates': PageTemplatesSelect<false> | PageTemplatesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     announcements: AnnouncementsSelect<false> | AnnouncementsSelect<true>;
@@ -220,10 +226,6 @@ export interface Config {
     'active-sessions': ActiveSessionsSelect<false> | ActiveSessionsSelect<true>;
     'device-analytics': DeviceAnalyticsSelect<false> | DeviceAnalyticsSelect<true>;
     'browser-analytics': BrowserAnalyticsSelect<false> | BrowserAnalyticsSelect<true>;
-    'projects-media': ProjectsMediaSelect<false> | ProjectsMediaSelect<true>;
-    projects: ProjectsSelect<false> | ProjectsSelect<true>;
-    courses: CoursesSelect<false> | CoursesSelect<true>;
-    'course-enrollments': CourseEnrollmentsSelect<false> | CourseEnrollmentsSelect<true>;
     transactions: TransactionsSelect<false> | TransactionsSelect<true>;
     subscriptions: SubscriptionsSelect<false> | SubscriptionsSelect<true>;
     refunds: RefundsSelect<false> | RefundsSelect<true>;
@@ -235,6 +237,8 @@ export interface Config {
     schedules: SchedulesSelect<false> | SchedulesSelect<true>;
     reservations: ReservationsSelect<false> | ReservationsSelect<true>;
     'reservation-holds': ReservationHoldsSelect<false> | ReservationHoldsSelect<true>;
+    coupons: CouponsSelect<false> | CouponsSelect<true>;
+    vouchers: VouchersSelect<false> | VouchersSelect<true>;
     'social-likes': SocialLikesSelect<false> | SocialLikesSelect<true>;
     'social-dislikes': SocialDislikesSelect<false> | SocialDislikesSelect<true>;
     'social-favourites': SocialFavouritesSelect<false> | SocialFavouritesSelect<true>;
@@ -244,6 +248,7 @@ export interface Config {
     'social-testimonials': SocialTestimonialsSelect<false> | SocialTestimonialsSelect<true>;
     'realtime-logs': RealtimeLogsSelect<false> | RealtimeLogsSelect<true>;
     alerts: AlertsSelect<false> | AlertsSelect<true>;
+    'push-subscriptions': PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
     'ai-conversations': AiConversationsSelect<false> | AiConversationsSelect<true>;
     'ai-messages': AiMessagesSelect<false> | AiMessagesSelect<true>;
     'ai-change-proposals': AiChangeProposalsSelect<false> | AiChangeProposalsSelect<true>;
@@ -251,15 +256,20 @@ export interface Config {
     'ai-pairing-codes': AiPairingCodesSelect<false> | AiPairingCodesSelect<true>;
     'ai-knowledge-chunks': AiKnowledgeChunksSelect<false> | AiKnowledgeChunksSelect<true>;
     'ai-usage': AiUsageSelect<false> | AiUsageSelect<true>;
+    'ai-suggestions': AiSuggestionsSelect<false> | AiSuggestionsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
     variants: VariantsSelect<false> | VariantsSelect<true>;
     variantOptions: VariantOptionsSelect<false> | VariantOptionsSelect<true>;
+    exports: ExportsSelect<false> | ExportsSelect<true>;
+    imports: ImportsSelect<false> | ImportsSelect<true>;
+    'payload-mcp-api-keys': PayloadMcpApiKeysSelect<false> | PayloadMcpApiKeysSelect<true>;
     sessions: SessionsSelect<false> | SessionsSelect<true>;
     accounts: AccountsSelect<false> | AccountsSelect<true>;
     verifications: VerificationsSelect<false> | VerificationsSelect<true>;
+    twoFactors: TwoFactorsSelect<false> | TwoFactorsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-folders': PayloadFoldersSelect<false> | PayloadFoldersSelect<true>;
@@ -279,9 +289,12 @@ export interface Config {
     'auth-settings': AuthSetting;
     analytics: Analytics;
     'media-hub': MediaHub;
+    'tax-settings': TaxSetting;
     'payment-settings': PaymentSetting;
+    'marketing-settings': MarketingSetting;
     'social-settings': SocialSetting;
     'notification-settings': NotificationSetting;
+    'notification-analytics': NotificationAnalytic;
     'ai-settings': AiSetting;
     'payload-jobs-stats': PayloadJobsStat;
   };
@@ -293,9 +306,12 @@ export interface Config {
     'auth-settings': AuthSettingsSelect<false> | AuthSettingsSelect<true>;
     analytics: AnalyticsSelect<false> | AnalyticsSelect<true>;
     'media-hub': MediaHubSelect<false> | MediaHubSelect<true>;
+    'tax-settings': TaxSettingsSelect<false> | TaxSettingsSelect<true>;
     'payment-settings': PaymentSettingsSelect<false> | PaymentSettingsSelect<true>;
+    'marketing-settings': MarketingSettingsSelect<false> | MarketingSettingsSelect<true>;
     'social-settings': SocialSettingsSelect<false> | SocialSettingsSelect<true>;
     'notification-settings': NotificationSettingsSelect<false> | NotificationSettingsSelect<true>;
+    'notification-analytics': NotificationAnalyticsSelect<false> | NotificationAnalyticsSelect<true>;
     'ai-settings': AiSettingsSelect<false> | AiSettingsSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
@@ -315,14 +331,18 @@ export interface Config {
     'reservation-todays-reservations': ReservationTodaysReservationsWidget;
     collections: CollectionsWidget;
   };
-  user: User;
+  user: User | PayloadMcpApiKey;
   jobs: {
     tasks: {
       'asaas:fx-sync': TaskAsaasFxSync;
       aiApplyProposal: TaskAiApplyProposal;
       aiProposalReminder: TaskAiProposalReminder;
       aiExpireProposals: TaskAiExpireProposals;
+      aiCleanupHistory: TaskAiCleanupHistory;
+      aiComputeSuggestions: TaskAiComputeSuggestions;
       aiIngestKnowledge: TaskAiIngestKnowledge;
+      createCollectionExport: TaskCreateCollectionExport;
+      createCollectionImport: TaskCreateCollectionImport;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -366,6 +386,24 @@ export interface UserAuthOperations {
     password: string;
   };
 }
+export interface PayloadMcpApiKeyAuthOperations {
+  forgotPassword: {
+    email: string;
+    password: string;
+  };
+  login: {
+    email: string;
+    password: string;
+  };
+  registerFirstUser: {
+    email: string;
+    password: string;
+  };
+  unlock: {
+    email: string;
+    password: string;
+  };
+}
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
@@ -391,9 +429,17 @@ export interface User {
    * Forces user to set a new password on their next login session
    */
   mustResetPassword?: boolean | null;
+  /**
+   * Tracks whether this user has completed TOTP authenticator app setup
+   */
+  twoFactorEnabled?: boolean | null;
   resetPasswordToken?: string | null;
   resetPasswordTokenExpires?: string | null;
   categories?: (string | Category)[] | null;
+  /**
+   * Select a custom public profile template for this user. If left blank, the default user profile template will be used.
+   */
+  pageTemplate?: (string | null) | PageTemplate;
   phone?: string | null;
   notes?: string | null;
   bookings?: {
@@ -423,6 +469,10 @@ export interface User {
    * Auto-added by Better Auth (phoneNumberVerified)
    */
   phoneNumberVerified?: boolean | null;
+  /**
+   * Auto-added by Better Auth (twoFactorPolicy)
+   */
+  twoFactorPolicy?: string | null;
   updatedAt: string;
   createdAt: string;
   collection: 'users';
@@ -509,428 +559,199 @@ export interface Category {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "reservations".
+ * via the `definition` "page-templates".
  */
-export interface Reservation {
+export interface PageTemplate {
   id: string;
-  service: string | Service;
-  resource: string | Resource;
-  customer?: (string | null) | User;
-  guest?: {
-    name?: string | null;
-    email?: string | null;
-    phone?: string | null;
-  };
-  cancellationToken?: string | null;
-  startTime: string;
-  endTime?: string | null;
-  status?: ('pending' | 'confirmed' | 'completed' | 'cancelled' | 'no-show') | null;
-  cancellationReason?: string | null;
-  guestCount?: number | null;
-  notes?: string | null;
-  items?:
-    | {
-        resource: string | Resource;
-        service?: (string | null) | Service;
-        startTime?: string | null;
-        endTime?: string | null;
-        guestCount?: number | null;
-        id?: string | null;
-      }[]
+  title: string;
+  /**
+   * Enter the slug of the target collection to apply this template to (e.g. posts, products, services, or any custom collection).
+   */
+  collectionSlug: string;
+  /**
+   * Field in the target collection used for the URL slug (e.g. slug, title). If left blank, document ID is used by default.
+   */
+  onSlug?: string | null;
+  /**
+   * When enabled, this template is used by default for any item of this collection.
+   */
+  isDefault?: boolean | null;
+  publishedAt?: string | null;
+  layout?:
+    | (
+        | SinglePostBlockProps
+        | SingleProductBlockProps
+        | SingleServiceBlockProps
+        | FeatureSpotlightBlockProps
+        | ShowcaseBentoBlockProps
+        | FeaturedPostBlockProps
+        | HeroCarouselBlockProps
+        | HeroVideoBlockProps
+        | HeroSplitBlockProps
+        | HeroLeadCaptureBlockProps
+        | PageHeaderBlockProps
+        | SectionNavBlockProps
+        | ImageTextBlockProps
+        | CTABannerBlockProps
+        | FAQBlockProps
+        | FeatureCardsGridBlockProps
+        | StatsBlockProps
+        | TestimonialsBlockProps
+        | PricingTableBlockProps
+        | ComparisonTableBlockProps
+        | ProcessStepsBlockProps
+        | TeamBlockProps
+        | ContactBlockProps
+        | LoginBlockProps
+        | RegisterBlockProps
+        | AccountBlockProps
+        | UserDashboardBlockType
+        | OrderListBlockType
+        | AddressListBlockType
+        | NotificationsListBlockType
+        | BookingsListBlockType
+        | FavouritesListBlockType
+        | ReviewsListBlockProps
+        | ProfileBlockProps
+        | ForgotPasswordBlockProps
+        | ResetPasswordBlockProps
+        | TwoFactorBlockProps
+        | TwoFactorSetupBlockProps
+        | AccountSecurityBlockProps
+        | CheckoutBlockProps
+        | CartBlockProps
+        | PostsListBlockProps
+        | ProductsListBlockProps
+        | OrderHistoryBlockProps
+        | OrderDetailBlockProps
+        | FavouriteProductsBlockProps
+        | BookingHistoryBlockProps
+        | BookingDetailBlockProps
+        | ServicesListBlockProps
+        | SearchResultsBlockProps
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'submitTestimonial';
+          }
+        | OrderConfirmationBlockProps
+        | AdsenseBlockProps
+        | SubscriptionBlockProps
+        | FormBlock
+        | LogoCardsBlockProps
+        | RichTextEditorBlock
+        | MaintenanceBlockProps
+        | {
+            alternateBgColor?: boolean | null;
+            heading?: string | null;
+            subheading?: string | null;
+            mode?: ('auto' | 'featured') | null;
+            limit?: number | null;
+            /**
+             * Pick up to 12 services to highlight
+             */
+            featuredServices?: (string | Service)[] | null;
+            columns?: ('2' | '3' | '4') | null;
+            showViewAll?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'services-grid';
+          }
+        | {
+            alternateBgColor?: boolean | null;
+            heading?: string | null;
+            subheading?: string | null;
+            /**
+             * When unchecked, the specialist/resource step is hidden and any available resource is assigned automatically.
+             */
+            allowResourceSelection?: boolean | null;
+            /**
+             * If selected, the wizard opens directly to the date/time step for this service
+             */
+            defaultService?: (string | null) | Service;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'booking-wizard';
+          }
+        | {
+            alternateBgColor?: boolean | null;
+            service: string | Service;
+            customHeading?: string | null;
+            customTagline?: string | null;
+            highlightBadge?: string | null;
+            benefits?:
+              | {
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            layout?: ('image-right' | 'image-left') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'featured-service';
+          }
+        | FeaturedProductsBlockProps
+        | ProductCategoriesBlockProps
+        | ProductPromoBannerBlockProps
+        | SingleProductHeroBlockProps
+        | NotFoundBlockProps
+        | OfflineBlockProps
+        | PublicProfileBlockProps
+        | TaxBreakdownBlockProps
+        | NewsletterUnsubscribeBlockProps
+      )[]
     | null;
-  idempotencyKey?: string | null;
-  paymentStatus?: ('free' | 'unpaid' | 'deposit_paid' | 'fully_paid' | 'refunded') | null;
-  amountPaid?: number | null;
-  remainingBalance?: number | null;
-  transactionReference?: string | null;
-  customerNotes?: string | null;
-  internalAdminNotes?: string | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services".
+ * via the `definition` "SinglePostBlockProps".
  */
-export interface Service {
+export interface SinglePostBlockProps {
+  post?: (string | null) | Post;
+  showRelatedPosts?: boolean | null;
+  showReviews?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'singlePost';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
   id: string;
-  name: string;
-  businessType?: ('clinic' | 'salon' | 'hotel' | 'restaurant' | 'event' | 'consultation' | 'general') | null;
-  featured?: boolean | null;
-  badge?: string | null;
-  /**
-   * Main image displayed on cards and headers
-   */
-  thumbnail?: (string | null) | ServiceMedia;
-  gallery?: (string | ServiceMedia)[] | null;
-  /**
-   * Short teaser displayed on service cards and search previews (max 200 chars)
-   */
-  shortDescription?: string | null;
-  description?: string | null;
-  /**
-   * Length of each appointment slot in minutes (e.g. 30, 45, 60)
-   */
-  duration: number;
-  durationType: 'fixed' | 'flexible' | 'full-day';
-  /**
-   * Buffer added before the appointment for room prep or setup
-   */
-  bufferTimeBefore?: number | null;
-  /**
-   * Rest / sanitization time after each appointment before next client can book
-   */
-  bufferTimeAfter?: number | null;
-  /**
-   * How many hours in advance a customer must book (e.g. 2 hours prevents sudden walk-ins)
-   */
-  leadTimeHours?: number | null;
-  allowGuestBooking?: ('inherit' | 'enabled' | 'disabled') | null;
-  minGuests?: number | null;
-  maxGuests?: number | null;
-  price?: number | null;
-  /**
-   * Select the currency code (ISO 4217).
-   */
-  currency?:
-    | (
-        | 'USD'
-        | 'EUR'
-        | 'GBP'
-        | 'SAR'
-        | 'AED'
-        | 'KWD'
-        | 'QAR'
-        | 'BHD'
-        | 'OMR'
-        | 'JOD'
-        | 'EGP'
-        | 'CAD'
-        | 'AUD'
-        | 'JPY'
-        | 'TRY'
-        | 'CHF'
-        | 'CNY'
-        | 'SEK'
-        | 'NZD'
-        | 'SGD'
-        | 'HKD'
-        | 'NOK'
-        | 'KRW'
-        | 'INR'
-        | 'RUB'
-        | 'ZAR'
-        | 'BRL'
-        | 'MXN'
-        | 'DKK'
-        | 'MYR'
-        | 'IDR'
-      )
-    | null;
-  paymentRequirement?: ('full' | 'deposit' | 'pay_on_arrival' | 'free') | null;
-  depositType?: ('fixed' | 'percentage') | null;
-  depositAmount?: number | null;
-  /**
-   * Enable only if booking this service requires physical goods to be delivered to the client.
-   */
-  shippable?: boolean | null;
-  /**
-   * Apply store tax rules to this service at checkout.
-   */
-  taxable?: boolean | null;
-  priceInUSDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers ($)
-   */
-  priceInUSD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInUSD?: number | null;
-  priceInEUREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (€)
-   */
-  priceInEUR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInEUR?: number | null;
-  priceInGBPEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (£)
-   */
-  priceInGBP?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInGBP?: number | null;
-  priceInSAREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (ر.س)
-   */
-  priceInSAR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInSAR?: number | null;
-  priceInAEDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (د.إ)
-   */
-  priceInAED?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInAED?: number | null;
-  priceInKWDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (د.ك)
-   */
-  priceInKWD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInKWD?: number | null;
-  priceInQAREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (ر.ق)
-   */
-  priceInQAR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInQAR?: number | null;
-  priceInBHDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (د.ب)
-   */
-  priceInBHD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInBHD?: number | null;
-  priceInOMREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (ر.ع)
-   */
-  priceInOMR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInOMR?: number | null;
-  priceInJODEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (د.أ)
-   */
-  priceInJOD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInJOD?: number | null;
-  priceInEGPEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (ج.م)
-   */
-  priceInEGP?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInEGP?: number | null;
-  priceInCADEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (CA$)
-   */
-  priceInCAD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInCAD?: number | null;
-  priceInAUDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (A$)
-   */
-  priceInAUD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInAUD?: number | null;
-  priceInJPYEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (¥)
-   */
-  priceInJPY?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInJPY?: number | null;
-  priceInTRYEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (₺)
-   */
-  priceInTRY?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInTRY?: number | null;
-  priceInCHFEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (CHF)
-   */
-  priceInCHF?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInCHF?: number | null;
-  priceInCNYEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (¥)
-   */
-  priceInCNY?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInCNY?: number | null;
-  priceInSEKEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (kr)
-   */
-  priceInSEK?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInSEK?: number | null;
-  priceInNZDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (NZ$)
-   */
-  priceInNZD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInNZD?: number | null;
-  priceInSGDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (S$)
-   */
-  priceInSGD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInSGD?: number | null;
-  priceInHKDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (HK$)
-   */
-  priceInHKD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInHKD?: number | null;
-  priceInNOKEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (kr)
-   */
-  priceInNOK?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInNOK?: number | null;
-  priceInKRWEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (₩)
-   */
-  priceInKRW?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInKRW?: number | null;
-  priceInINREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (₹)
-   */
-  priceInINR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInINR?: number | null;
-  priceInRUBEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (₽)
-   */
-  priceInRUB?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInRUB?: number | null;
-  priceInZAREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (R)
-   */
-  priceInZAR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInZAR?: number | null;
-  priceInBRLEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (R$)
-   */
-  priceInBRL?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInBRL?: number | null;
-  priceInMXNEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (MX$)
-   */
-  priceInMXN?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInMXN?: number | null;
-  priceInDKKEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (kr)
-   */
-  priceInDKK?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInDKK?: number | null;
-  priceInMYREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (RM)
-   */
-  priceInMYR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInMYR?: number | null;
-  priceInIDREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (Rp)
-   */
-  priceInIDR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInIDR?: number | null;
-  /**
-   * List of specialists or rooms assigned to perform this service. To add or remove a specialist, open their Resource document and edit their Services field.
-   */
-  resources?: {
-    docs?: (string | Resource)[];
-    hasNextPage?: boolean;
-    totalDocs?: number;
+  title: string;
+  heroImage?: (string | null) | PostMedia;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
   };
-  /**
-   * Mandatory resource pools (e.g. Ultrasound Machine, Room 102) locked simultaneously whenever this service is booked. Bookings are automatically blocked if any required pool is occupied.
-   */
-  requiredResources?: (string | Resource)[] | null;
-  active?: boolean | null;
-  pricing?:
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | PostMedia;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  authors?: (string | User)[] | null;
+  categories?: (string | Category)[] | null;
+  tags?:
     | {
         [k: string]: unknown;
       }
@@ -939,6 +760,26 @@ export interface Service {
     | number
     | boolean
     | null;
+  relatedPosts?: (string | Post)[] | null;
+  populatedAuthors?:
+    | {
+        id?: string | null;
+        name?: string | null;
+      }[]
+    | null;
+  /**
+   * Auto-calculated from the content word count.
+   */
+  readingTime?: string | null;
+  /**
+   * When enabled, the slug gets generated  automatically from the title on save. Disable to create/edit  the slug manually.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  /**
+   * Select a custom page template for this post. If left blank, the default post template will be used.
+   */
+  pageTemplate?: (string | null) | PageTemplate;
   social?: {
     likesCount?: number | null;
     dislikesCount?: number | null;
@@ -950,12 +791,13 @@ export interface Service {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "service-media".
+ * via the `definition` "post-media".
  */
-export interface ServiceMedia {
+export interface PostMedia {
   id: string;
   alt?: string | null;
   caption?: {
@@ -1042,10 +884,6 @@ export interface FolderInterface {
           relationTo?: 'service-media';
           value: string | ServiceMedia;
         }
-      | {
-          relationTo?: 'projects-media';
-          value: string | ProjectsMedia;
-        }
     )[];
     hasNextPage?: boolean;
     totalDocs?: number;
@@ -1062,7 +900,6 @@ export interface FolderInterface {
         | 'badge-media'
         | 'review-media'
         | 'service-media'
-        | 'projects-media'
       )[]
     | null;
   updatedAt: string;
@@ -1128,43 +965,6 @@ export interface ContactMedia {
     [k: string]: unknown;
   } | null;
   user?: (string | null) | User;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  folder?: (string | null) | FolderInterface;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "post-media".
- */
-export interface PostMedia {
-  id: string;
-  alt?: string | null;
-  caption?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   prefix?: string | null;
   _objectKey?: string | null;
   folder?: (string | null) | FolderInterface;
@@ -1378,9 +1178,9 @@ export interface ReviewMedia {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects-media".
+ * via the `definition` "service-media".
  */
-export interface ProjectsMedia {
+export interface ServiceMedia {
   id: string;
   alt?: string | null;
   caption?: {
@@ -1415,295 +1215,46 @@ export interface ProjectsMedia {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "resources".
+ * via the `definition` "SingleProductBlockProps".
  */
-export interface Resource {
-  id: string;
-  name: string;
-  resourceType?:
-    | (
-        | 'staff'
-        | 'doctor'
-        | 'stylist'
-        | 'therapist'
-        | 'coach'
-        | 'room'
-        | 'suite'
-        | 'table'
-        | 'chair'
-        | 'equipment'
-        | 'vehicle'
-        | 'venue'
-        | 'other'
-      )
-    | null;
-  title?: string | null;
-  location?: string | null;
-  avatar?: (string | null) | ServiceMedia;
-  description?: string | null;
-  /**
-   * Select the services this specialist or room is qualified to provide. Customers will only be able to book these services with this resource.
-   */
-  services?: (string | Service)[] | null;
-  /**
-   * Set to 1 for individual practitioners/rooms, or >1 for shared equipment and group class seats
-   */
-  quantity: number;
-  capacityMode?: ('per-reservation' | 'per-guest') | null;
-  active?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "profiles".
- */
-export interface Profile {
-  id: string;
-  user: string | User;
-  displayName?: string | null;
-  fullName?: string | null;
-  avatar?: (string | null) | ProfileMedia;
-  bio?: string | null;
-  country?: string | null;
-  city?: string | null;
-  phone?: string | null;
-  gender?: ('male' | 'female' | 'non-binary' | 'prefer-not-to-say') | null;
-  dateOfBirth?: string | null;
-  occupation?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "notification-preferences".
- */
-export interface NotificationPreference {
-  id: string;
-  user: string | User;
-  preferences?: {
-    newsletterSignup?: boolean | null;
-    contactSubmitted?: boolean | null;
-    pagePublished?: boolean | null;
-    pageUnpublished?: boolean | null;
-    postPublished?: boolean | null;
-    postUnpublished?: boolean | null;
-    userCreated?: boolean | null;
-    userApproved?: boolean | null;
-    userDisapproved?: boolean | null;
-    userDeleted?: boolean | null;
-    transactionCompleted?: boolean | null;
-    transactionFailed?: boolean | null;
-    refundProcessed?: boolean | null;
-    subscriptionCreated?: boolean | null;
-    subscriptionCancelled?: boolean | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages".
- */
-export interface Page {
-  id: string;
-  title: string;
-  layout?:
-    | (
-        | HeroCarouselBlockProps
-        | HeroVideoBlockProps
-        | HeroSplitBlockProps
-        | HeroLeadCaptureBlockProps
-        | PageHeaderBlockProps
-        | SectionNavBlockProps
-        | ImageTextBlockProps
-        | CTABannerBlockProps
-        | FAQBlockProps
-        | FeatureCardsGridBlockProps
-        | StatsBlockProps
-        | TestimonialsBlockProps
-        | PricingTableBlockProps
-        | ComparisonTableBlockProps
-        | ProcessStepsBlockProps
-        | TeamBlockProps
-        | ContactBlockProps
-        | LoginBlockProps
-        | RegisterBlockProps
-        | AccountBlockProps
-        | ProfileBlockProps
-        | ForgotPasswordBlockProps
-        | ResetPasswordBlockProps
-        | CheckoutBlockProps
-        | CartBlockProps
-        | PostsListBlockProps
-        | ProductsListBlockProps
-        | OrderHistoryBlockProps
-        | OrderDetailBlockProps
-        | FavouriteProductsBlockProps
-        | BookingHistoryBlockProps
-        | BookingDetailBlockProps
-        | ServicesListBlockProps
-        | SearchResultsBlockProps
-        | {
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'submitTestimonial';
-          }
-        | BookingWizardPageBlockProps
-        | OrderConfirmationBlockProps
-        | AdsenseBlockProps
-        | SubscriptionBlockProps
-        | FormBlock
-        | LogoCardsBlockProps
-        | RichTextEditorBlock
-        | MaintenanceBlockProps
-        | {
-            alternateBgColor?: boolean | null;
-            heading?: string | null;
-            subheading?: string | null;
-            mode?: ('auto' | 'featured') | null;
-            limit?: number | null;
-            /**
-             * Pick up to 12 services to highlight
-             */
-            featuredServices?: (string | Service)[] | null;
-            columns?: ('2' | '3' | '4') | null;
-            showViewAll?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'services-grid';
-          }
-        | {
-            alternateBgColor?: boolean | null;
-            heading?: string | null;
-            subheading?: string | null;
-            /**
-             * If selected, the wizard opens directly to the date/time step for this service
-             */
-            defaultService?: (string | null) | Service;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'booking-wizard';
-          }
-        | {
-            alternateBgColor?: boolean | null;
-            service: string | Service;
-            customHeading?: string | null;
-            customTagline?: string | null;
-            highlightBadge?: string | null;
-            benefits?:
-              | {
-                  text?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            layout?: ('image-right' | 'image-left') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'featured-service';
-          }
-        | FeaturedProductsBlockProps
-        | ProductCategoriesBlockProps
-        | ProductPromoBannerBlockProps
-        | SingleProductHeroBlockProps
-      )[]
-    | null;
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | PageMedia;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  categories?: (string | Category)[] | null;
-  /**
-   * When enabled, the slug gets generated  automatically from the title on save. Disable to create/edit  the slug manually.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroCarouselBlockProps".
- */
-export interface HeroCarouselBlockProps {
-  slides?:
-    | {
-        image: string | PageMedia;
-        title: string;
-        description?: string | null;
-        primaryButton?: {
-          link?: {
-            type?: ('reference' | 'custom') | null;
-            newTab?: boolean | null;
-            reference?:
-              | ({
-                  relationTo: 'pages';
-                  value: string | Page;
-                } | null)
-              | ({
-                  relationTo: 'posts';
-                  value: string | Post;
-                } | null);
-            url?: string | null;
-            label?: string | null;
-          };
-          variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-          size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-          bgColour?: string | null;
-          textColour?: string | null;
-          icon?: {
-            name?: string | null;
-          };
-          iconPosition?: ('left' | 'right') | null;
-        };
-        secondaryButton?: {
-          link?: {
-            type?: ('reference' | 'custom') | null;
-            newTab?: boolean | null;
-            reference?:
-              | ({
-                  relationTo: 'pages';
-                  value: string | Page;
-                } | null)
-              | ({
-                  relationTo: 'posts';
-                  value: string | Post;
-                } | null);
-            url?: string | null;
-            label?: string | null;
-          };
-          variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-          size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-          bgColour?: string | null;
-          textColour?: string | null;
-          icon?: {
-            name?: string | null;
-          };
-          iconPosition?: ('left' | 'right') | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  autoPlay?: boolean | null;
+export interface SingleProductBlockProps {
+  product?: (string | null) | Product;
+  showRelatedProducts?: boolean | null;
+  showReviews?: boolean | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'heroCarousel';
+  blockType: 'singleProduct';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
+ * via the `definition` "products".
  */
-export interface Post {
+export interface Product {
   id: string;
+  pricing?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Turn off to hide this product from the store, show 404 on its product page, and disable selling it.
+   */
+  sellThisProduct?: boolean | null;
   title: string;
-  heroImage?: (string | null) | PostMedia;
-  content: {
+  slug?: string | null;
+  /**
+   * A concise summary displayed below the product title on the product detail page and cards.
+   */
+  shortDescription?: string | null;
+  /**
+   * Select a custom page template for this product. If left blank, the default product template will be used.
+   */
+  pageTemplate?: (string | null) | PageTemplate;
+  description?: {
     root: {
       type: string;
       children: {
@@ -1717,1128 +1268,7 @@ export interface Post {
       version: number;
     };
     [k: string]: unknown;
-  };
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | PostMedia;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  authors?: (string | User)[] | null;
-  categories?: (string | Category)[] | null;
-  tags?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
-  relatedPosts?: (string | Post)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  /**
-   * Auto-calculated from the content word count.
-   */
-  readingTime?: string | null;
-  /**
-   * When enabled, the slug gets generated  automatically from the title on save. Disable to create/edit  the slug manually.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  social?: {
-    likesCount?: number | null;
-    dislikesCount?: number | null;
-    favouritesCount?: number | null;
-    ratingsCount?: number | null;
-    ratingsAverage?: number | null;
-    reviewsCount?: number | null;
-    sharesCount?: number | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroVideoBlockProps".
- */
-export interface HeroVideoBlockProps {
-  title: string;
-  subtitle?: string | null;
-  description?: string | null;
-  video?: (string | null) | PageMedia;
-  videoUrl?: string | null;
-  overlayOpacity?: number | null;
-  height?: ('sm' | 'md' | 'lg') | null;
-  primaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  secondaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'heroVideo';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroSplitBlockProps".
- */
-export interface HeroSplitBlockProps {
-  alternateBgColor?: boolean | null;
-  badge?: string | null;
-  title: string;
-  titleHighlight?: string | null;
-  subtitle?: string | null;
-  mockupPosition?: ('end' | 'start') | null;
-  showTrustProof?: boolean | null;
-  mockupImage?: {
-    image?: (string | null) | PageMedia;
-    fit?: ('cover' | 'contain' | 'fill') | null;
-  };
-  ratingScore?: string | null;
-  trustText?: string | null;
-  floatingStatValue?: string | null;
-  floatingStatLabel?: string | null;
-  primaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  secondaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'heroSplit';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroLeadCaptureBlockProps".
- */
-export interface HeroLeadCaptureBlockProps {
-  alternateBgColor?: boolean | null;
-  badge?: string | null;
-  title: string;
-  titleHighlight?: string | null;
-  subtitle?: string | null;
-  inputPlaceholder?: string | null;
-  buttonLabel?: string | null;
-  footnote?: string | null;
-  showLogos?: boolean | null;
-  logosTitle?: string | null;
-  logos?:
-    | {
-        image?: {
-          image?: (string | null) | PageMedia;
-          fit?: ('cover' | 'contain' | 'fill') | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'heroLeadCapture';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "PageHeaderBlockProps".
- */
-export interface PageHeaderBlockProps {
-  alternateBgColor?: boolean | null;
-  showBreadcrumbs?: boolean | null;
-  breadcrumbs?:
-    | {
-        label: string;
-        url?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  badge?: string | null;
-  alignment?: ('start' | 'center') | null;
-  title: string;
-  subtitle?: string | null;
-  primaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  secondaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'pageHeader';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "SectionNavBlockProps".
- */
-export interface SectionNavBlockProps {
-  alternateBgColor?: boolean | null;
-  isSticky?: boolean | null;
-  brandTitle?: string | null;
-  items?:
-    | {
-        label: string;
-        anchorId: string;
-        id?: string | null;
-      }[]
-    | null;
-  ctaButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'sectionNav';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ImageTextBlockProps".
- */
-export interface ImageTextBlockProps {
-  alternateBgColor?: boolean | null;
-  title?: string | null;
-  imagePosition?: ('left' | 'right') | null;
-  description?: string | null;
-  image?: {
-    image?: (string | null) | PageMedia;
-    fit?: ('cover' | 'contain' | 'fill') | null;
-  };
-  primaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  secondaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'imageText';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CTABannerBlockProps".
- */
-export interface CTABannerBlockProps {
-  title?: string | null;
-  subtitle?: string | null;
-  variant?: ('simple' | 'gradient' | 'image') | null;
-  backgroundImage?: {
-    image?: (string | null) | PageMedia;
-    fit?: ('cover' | 'contain' | 'fill') | null;
-  };
-  primaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  secondaryButton?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'ctaBanner';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FAQBlockProps".
- */
-export interface FAQBlockProps {
-  alternateBgColor?: boolean | null;
-  badge?: string | null;
-  title?: string | null;
-  description?: string | null;
-  faqSelectionMode?: ('all' | 'selected') | null;
-  /**
-   * Use the + button to create a new FAQ in the collection. If "Show all FAQs" is enabled, selections here are ignored.
-   */
-  selectedFAQs?: (string | Faq)[] | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'faq';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "faqs".
- */
-export interface Faq {
-  id: string;
-  question: string;
-  answer: string;
-  categories?: (string | Category)[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FeatureCardsGridBlockProps".
- */
-export interface FeatureCardsGridBlockProps {
-  alternateBgColor?: boolean | null;
-  title?: string | null;
-  subtitle?: string | null;
-  columns?: ('2' | '3' | '4') | null;
-  variant?: ('elevated' | 'bordered' | 'glass') | null;
-  items?:
-    | {
-        title?: string | null;
-        description?: string | null;
-        badge?: string | null;
-        image?: (string | null) | PageMedia;
-        link?: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: string | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: string | Post;
-              } | null);
-          url?: string | null;
-          label?: string | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'featureCardsGrid';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StatsBlockProps".
- */
-export interface StatsBlockProps {
-  alternateBgColor?: boolean | null;
-  badge?: string | null;
-  title?: string | null;
-  subtitle?: string | null;
-  columns?: ('2' | '3' | '4') | null;
-  variant?: ('cards' | 'minimal' | 'banner') | null;
-  items?:
-    | {
-        value: string;
-        label: string;
-        description?: string | null;
-        trend?: string | null;
-        trendType?: ('positive' | 'neutral' | 'negative') | null;
-        icon?: ('TrendingUp' | 'Users' | 'ShieldCheck' | 'Zap' | 'Award' | 'Clock' | 'Globe' | 'DollarSign') | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'statsBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TestimonialsBlockProps".
- */
-export interface TestimonialsBlockProps {
-  alternateBgColor?: boolean | null;
-  badge?: string | null;
-  title?: string | null;
-  subtitle?: string | null;
-  layout?: ('grid' | 'spotlight') | null;
-  columns?: ('2' | '3') | null;
-  /**
-   * Optional manual testimonials. If left empty, approved customer testimonials from the collection will be displayed automatically.
-   */
-  items?:
-    | {
-        quote: string;
-        authorName: string;
-        authorRole?: string | null;
-        rating?: number | null;
-        avatar?: {
-          image?: (string | null) | PageMedia;
-          fit?: ('cover' | 'contain' | 'fill') | null;
-        };
-        companyLogo?: {
-          image?: (string | null) | PageMedia;
-          fit?: ('cover' | 'contain' | 'fill') | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'testimonialsBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "PricingTableBlockProps".
- */
-export interface PricingTableBlockProps {
-  alternateBgColor?: boolean | null;
-  badge?: string | null;
-  title?: string | null;
-  subtitle?: string | null;
-  billingToggleEnabled?: boolean | null;
-  annualDiscountBadge?: string | null;
-  tiers?:
-    | {
-        name: string;
-        badge?: string | null;
-        isPopular?: boolean | null;
-        monthlyPrice: string;
-        annualPrice?: string | null;
-        period?: string | null;
-        description?: string | null;
-        button?: {
-          link?: {
-            type?: ('reference' | 'custom') | null;
-            newTab?: boolean | null;
-            reference?:
-              | ({
-                  relationTo: 'pages';
-                  value: string | Page;
-                } | null)
-              | ({
-                  relationTo: 'posts';
-                  value: string | Post;
-                } | null);
-            url?: string | null;
-            label?: string | null;
-          };
-          variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-          size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-          bgColour?: string | null;
-          textColour?: string | null;
-          icon?: {
-            name?: string | null;
-          };
-          iconPosition?: ('left' | 'right') | null;
-        };
-        features?:
-          | {
-              text: string;
-              included?: boolean | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'pricingTable';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ComparisonTableBlockProps".
- */
-export interface ComparisonTableBlockProps {
-  alternateBgColor?: boolean | null;
-  badge?: string | null;
-  title: string;
-  subtitle?: string | null;
-  columnHeaders?:
-    | {
-        title: string;
-        badge?: string | null;
-        isHighlight?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
-  categories?:
-    | {
-        categoryName: string;
-        features?:
-          | {
-              name: string;
-              tooltip?: string | null;
-              col1Type?: ('check' | 'cross' | 'text') | null;
-              col1Value?: string | null;
-              col2Type?: ('check' | 'cross' | 'text') | null;
-              col2Value?: string | null;
-              col3Type?: ('check' | 'cross' | 'text') | null;
-              col3Value?: string | null;
-              col4Type?: ('check' | 'cross' | 'text') | null;
-              col4Value?: string | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'comparisonTable';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ProcessStepsBlockProps".
- */
-export interface ProcessStepsBlockProps {
-  alternateBgColor?: boolean | null;
-  badge?: string | null;
-  title: string;
-  subtitle?: string | null;
-  layout?: ('horizontal' | 'cards' | 'vertical') | null;
-  steps?:
-    | {
-        stepNumber?: string | null;
-        title: string;
-        description?: string | null;
-        icon?:
-          | (
-              | 'Sparkles'
-              | 'UserCheck'
-              | 'Settings'
-              | 'Zap'
-              | 'Rocket'
-              | 'ShieldCheck'
-              | 'CheckCircle2'
-              | 'Layers'
-              | 'Globe'
-            )
-          | null;
-        image?: {
-          image?: (string | null) | PageMedia;
-          fit?: ('cover' | 'contain' | 'fill') | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'processSteps';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TeamBlockProps".
- */
-export interface TeamBlockProps {
-  alternateBgColor?: boolean | null;
-  badge?: string | null;
-  title: string;
-  subtitle?: string | null;
-  columns?: ('2' | '3' | '4') | null;
-  members?:
-    | {
-        name: string;
-        role: string;
-        bio?: string | null;
-        photo?: {
-          image?: (string | null) | PageMedia;
-          fit?: ('cover' | 'contain' | 'fill') | null;
-        };
-        linkedin?: string | null;
-        twitter?: string | null;
-        github?: string | null;
-        email?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'teamBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContactBlockProps".
- */
-export interface ContactBlockProps {
-  alternateBgColor?: boolean | null;
-  title?: string | null;
-  message?: string | null;
-  allowAttachments?: boolean | null;
-  showContactInfo?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'contactBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LoginBlockProps".
- */
-export interface LoginBlockProps {
-  title: string;
-  description?: string | null;
-  backgroundImage?: (string | null) | PageMedia;
-  submitButton?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'login';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RegisterBlockProps".
- */
-export interface RegisterBlockProps {
-  title?: string | null;
-  description?: string | null;
-  backgroundImage?: (string | null) | PageMedia;
-  submitButton?: string | null;
-  agreementLabel?: string | null;
-  termsLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'register';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "AccountBlockProps".
- */
-export interface AccountBlockProps {
-  alternateBgColor?: boolean | null;
-  showOrders?: boolean | null;
-  ordersLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showBookings?: boolean | null;
-  bookingsLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showFavourites?: boolean | null;
-  favouritesLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showProfile?: boolean | null;
-  profileLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showAddresses?: boolean | null;
-  addressesLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showReviews?: boolean | null;
-  reviewsLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showOrderTracker?: boolean | null;
-  orderTrackerLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showNotifications?: boolean | null;
-  notificationsLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showBookAppointment?: boolean | null;
-  bookAppointmentLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showServices?: boolean | null;
-  servicesLink?: {
-    type?: ('reference' | 'custom') | null;
-    newTab?: boolean | null;
-    reference?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'posts';
-          value: string | Post;
-        } | null);
-    url?: string | null;
-  };
-  showGamification?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'account';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ProfileBlockProps".
- */
-export interface ProfileBlockProps {
-  showBadges?: boolean | null;
-  showActivity?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'profile';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ForgotPasswordBlockProps".
- */
-export interface ForgotPasswordBlockProps {
-  title?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'forgot-password';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ResetPasswordBlockProps".
- */
-export interface ResetPasswordBlockProps {
-  title?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'reset-password';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CheckoutBlockProps".
- */
-export interface CheckoutBlockProps {
-  title?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'checkout';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CartBlockProps".
- */
-export interface CartBlockProps {
-  title?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'cart';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "PostsListBlockProps".
- */
-export interface PostsListBlockProps {
-  title?: string | null;
-  subtitle?: string | null;
-  heroImage?: {
-    image?: (string | null) | PageMedia;
-    fit?: ('cover' | 'contain' | 'fill') | null;
-  };
-  postsPerPage?: number | null;
-  layout?: ('grid' | 'list' | 'masonry') | null;
-  defaultSort?: ('newest' | 'oldest' | 'popular') | null;
-  showSearch?: boolean | null;
-  showCategories?: boolean | null;
-  showFeaturedImage?: boolean | null;
-  showAuthor?: boolean | null;
-  showReadingTime?: boolean | null;
-  /**
-   * These posts will always appear at the top regardless of sort order
-   */
-  pinnedPosts?: (string | Post)[] | null;
-  /**
-   * Leave empty to show all categories
-   */
-  filterByCategory?: (string | Category)[] | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'postsList';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ProductsListBlockProps".
- */
-export interface ProductsListBlockProps {
-  title?: string | null;
-  subtitle?: string | null;
-  productsPerPage?: number | null;
-  layout?: ('grid' | 'list') | null;
-  defaultSort?: ('newest' | 'price-asc' | 'price-desc' | 'popular') | null;
-  gridColumns?: ('2' | '3' | '4') | null;
-  showFilters?: boolean | null;
-  showSearch?: boolean | null;
-  showSorting?: boolean | null;
-  showPriceRange?: boolean | null;
-  showRatings?: boolean | null;
-  showAddToCart?: boolean | null;
-  filterByCategory?: (string | Category)[] | null;
-  featuredProducts?: (string | Product)[] | null;
-  /**
-   * Optional promotional banner injected mid-grid
-   */
-  promoBanner?: {
-    enabled?: boolean | null;
-    afterRow?: number | null;
-    text?: string | null;
-    promoImage?: {
-      image?: (string | null) | PageMedia;
-      fit?: ('cover' | 'contain' | 'fill') | null;
-    };
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'productsList';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "products".
- */
-export interface Product {
-  id: string;
-  sellThisProduct?: boolean | null;
-  pricing?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
-  title: string;
-  slug?: string | null;
-  /**
-   * A concise summary displayed below the product title on the product detail page and cards.
-   */
-  shortDescription?: string | null;
-  description?: string | null;
+  } | null;
   categories?: (string | Category)[] | null;
   tags?:
     | {
@@ -2852,14 +1282,54 @@ export interface Product {
   thumbnail?: (string | null) | ProductMedia;
   gallery?: (string | ProductMedia)[] | null;
   /**
+   * Enable recurring billing for this product.
+   */
+  isSubscription?: boolean | null;
+  /**
+   * Cadence at which the customer will be automatically renewed.
+   */
+  subscriptionInterval?: ('week' | 'month' | 'year') | null;
+  /**
    * Uncheck if this is a digital or downloadable product that does not require shipping.
    */
   shippable?: boolean | null;
-  shippingRule?: ('all' | 'custom' | 'digital') | null;
+  shippingRule?: ('all' | 'custom' | 'excluded' | 'digital') | null;
   /**
    * Select which shipping zones are allowed for this product.
    */
   allowedShippingZones?: (string | ShippingZone)[] | null;
+  /**
+   * Select shipping zones that are excluded for this product (cannot be delivered to these zones).
+   */
+  excludedShippingZones?: (string | ShippingZone)[] | null;
+  /**
+   * Enable to configure an exclusive or special delivery method/rate for this product.
+   */
+  hasSpecialDelivery?: boolean | null;
+  specialDeliveryType?: ('free' | 'fixed') | null;
+  /**
+   * e.g. Free Home Delivery, White Glove Courier, Heavy Cargo Handling
+   */
+  specialDeliveryTitle?: string | null;
+  /**
+   * Fixed delivery price charged for this product.
+   */
+  specialDeliveryPrice?: number | null;
+  /**
+   * e.g. 1-2 business days, Same Day
+   */
+  specialDeliveryDays?: string | null;
+  /**
+   * Optional details shown to customers about this delivery method.
+   */
+  specialDeliveryDescription?: string | null;
+  /**
+   * When checked, ONLY this delivery method is available for this product (replaces standard zone rates).
+   */
+  specialDeliveryExclusive?: boolean | null;
+  /**
+   * Use -1 for infinite stock, 0 for out of stock, or a positive number for available stock. Read-only sum when variations are enabled.
+   */
   inventory?: number | null;
   /**
    * Check this if the product comes in multiple options (e.g., Size, Color). Variations and pricing are configured directly below.
@@ -2877,6 +1347,15 @@ export interface Product {
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  priceInGBPEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (£)
+   */
+  priceInGBP?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInGBP?: number | null;
   priceInUSDEnabled?: boolean | null;
   /**
    * Active price charged to customers ($)
@@ -2895,15 +1374,6 @@ export interface Product {
    * Original price (before discount). Set higher than selling price for strikethrough badge.
    */
   compareAtPriceInEUR?: number | null;
-  priceInGBPEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (£)
-   */
-  priceInGBP?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInGBP?: number | null;
   priceInSAREnabled?: boolean | null;
   /**
    * Active price charged to customers (ر.س)
@@ -3461,33 +1931,93 @@ export interface ShippingZone {
          */
         description?: string | null;
         /**
-         * Set the delivery cost in smallest currency units (e.g. 500 = $5.00, 2000 = 20.00 SAR), exactly matching product price fields.
+         * Enter delivery cost in smallest currency units (cents, pence, halalas, fils). Each currency must be configured separately.
          */
         rates?: {
+          /**
+           * e.g., 500 = $5.00
+           */
           rateUSD?: number | null;
+          /**
+           * e.g., 500 = €5.00
+           */
           rateEUR?: number | null;
+          /**
+           * e.g., 400 = £4.00
+           */
           rateGBP?: number | null;
+          /**
+           * e.g., 2000 = 20.00 SAR
+           */
           rateSAR?: number | null;
+          /**
+           * e.g., 2000 = 20.00 AED
+           */
           rateAED?: number | null;
+          /**
+           * e.g., 1500 = 1.500 KWD
+           */
           rateKWD?: number | null;
+          /**
+           * e.g., 2000 = 20.00 QAR
+           */
           rateQAR?: number | null;
+          /**
+           * e.g., 15000 = 150.00 EGP
+           */
           rateEGP?: number | null;
+          /**
+           * e.g., 700 = CA$7.00
+           */
           rateCAD?: number | null;
+          /**
+           * e.g., 800 = A$8.00
+           */
           rateAUD?: number | null;
         };
         /**
-         * If the cart subtotal equals or exceeds this amount in smallest units (e.g. 5000 = $50.00, 20000 = 200.00 SAR), delivery becomes FREE ($0.00).
+         * Enter minimum order amount in smallest currency units. Orders at or above this amount get free delivery. Each currency must be configured separately.
          */
         freeThresholds?: {
+          /**
+           * e.g., 5000 = $50.00
+           */
           freeAboveUSD?: number | null;
+          /**
+           * e.g., 5000 = €50.00
+           */
           freeAboveEUR?: number | null;
+          /**
+           * e.g., 4000 = £40.00
+           */
           freeAboveGBP?: number | null;
+          /**
+           * e.g., 20000 = 200.00 SAR
+           */
           freeAboveSAR?: number | null;
+          /**
+           * e.g., 20000 = 200.00 AED
+           */
           freeAboveAED?: number | null;
+          /**
+           * e.g., 15000 = 15.000 KWD
+           */
           freeAboveKWD?: number | null;
+          /**
+           * e.g., 20000 = 200.00 QAR
+           */
           freeAboveQAR?: number | null;
+          /**
+           * e.g., 100000 = 1000.00 EGP
+           */
           freeAboveEGP?: number | null;
+          /**
+           * e.g., 7000 = CA$70.00
+           */
           freeAboveCAD?: number | null;
+          /**
+           * e.g., 7500 = A$75.00
+           */
           freeAboveAUD?: number | null;
         };
         id?: string | null;
@@ -3513,14 +2043,18 @@ export interface VariantType {
    */
   name: string;
   /**
-   * Available values for this attribute (e.g., for Size: Small, Medium, Large). Click "+ Create New" to add options.
+   * Available values for this attribute (e.g., Small, Medium, Large). Drag and drop rows here to control their display order in product variations and on the storefront.
    */
   options?: {
     docs?: (string | VariantOption)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  /**
+   * How this attribute's options are displayed to customers on the product page (e.g. colour circles, size pills, text buttons).
+   */
   displayType?: ('text' | 'color' | 'image' | 'size' | 'number' | 'dropdown') | null;
+  adminTitle?: string | null;
   updatedAt: string;
   createdAt: string;
   deletedAt?: string | null;
@@ -3544,7 +2078,13 @@ export interface VariantOption {
    * The machine-readable value (e.g., "s", "l", "red"). Auto-generated from label if left blank.
    */
   value: string;
+  /**
+   * Hex color code for color swatch display (e.g. #FF5733). Only used when the parent attribute display type is "Color Swatch".
+   */
   colorValue?: string | null;
+  /**
+   * Small image used as a swatch (recommended: 48x48 px). Only used when the parent attribute display type is "Image Swatch".
+   */
   swatchImage?: (string | null) | ProductMedia;
   updatedAt: string;
   createdAt: string;
@@ -3556,6 +2096,7 @@ export interface VariantOption {
  */
 export interface Variant {
   id: string;
+  hiddenByVariantTypes?: boolean | null;
   /**
    * Image displayed when this variation is selected on the storefront.
    */
@@ -3575,13 +2116,16 @@ export interface Variant {
   title?: string | null;
   product: string | Product;
   options: (string | VariantOption)[];
+  /**
+   * Use -1 for infinite stock, 0 for out of stock, or a positive number for available stock.
+   */
   inventory?: number | null;
+  priceInGBPEnabled?: boolean | null;
+  priceInGBP?: number | null;
   priceInUSDEnabled?: boolean | null;
   priceInUSD?: number | null;
   priceInEUREnabled?: boolean | null;
   priceInEUR?: number | null;
-  priceInGBPEnabled?: boolean | null;
-  priceInGBP?: number | null;
   priceInSAREnabled?: boolean | null;
   priceInSAR?: number | null;
   priceInAEDEnabled?: boolean | null;
@@ -3640,8 +2184,2149 @@ export interface Variant {
   priceInIDR?: number | null;
   updatedAt: string;
   createdAt: string;
-  deletedAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SingleServiceBlockProps".
+ */
+export interface SingleServiceBlockProps {
+  service?: (string | null) | Service;
+  showReviews?: boolean | null;
+  /**
+   * When enabled, visitors can pick a specialist or resource before choosing a date and time. When disabled, that step is skipped and hidden from the booking steps.
+   */
+  allowResourceSelection?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'singleService';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: string;
+  name: string;
+  businessType?: ('clinic' | 'salon' | 'hotel' | 'restaurant' | 'event' | 'consultation' | 'general') | null;
+  category?: (string | null) | Category;
+  featured?: boolean | null;
+  badge?: string | null;
+  /**
+   * Main image displayed on cards and headers
+   */
+  thumbnail?: (string | null) | ServiceMedia;
+  gallery?: (string | ServiceMedia)[] | null;
+  /**
+   * Short teaser displayed on service cards and search previews (max 200 chars)
+   */
+  shortDescription?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Length of each appointment slot in minutes (e.g. 30, 45, 60)
+   */
+  duration: number;
+  durationType: 'fixed' | 'flexible' | 'full-day';
+  /**
+   * Buffer added before the appointment for room prep or setup
+   */
+  bufferTimeBefore?: number | null;
+  /**
+   * Rest / sanitization time after each appointment before next client can book
+   */
+  bufferTimeAfter?: number | null;
+  /**
+   * How many hours in advance a customer must book (e.g. 2 hours prevents sudden walk-ins)
+   */
+  leadTimeHours?: number | null;
+  allowGuestBooking?: ('inherit' | 'enabled' | 'disabled') | null;
+  minGuests?: number | null;
+  maxGuests?: number | null;
+  /**
+   * Choose whether customers pay in full upfront, pay a deposit now + balance on arrival, book now and pay the full price on arrival, or book a completely free service.
+   */
+  paymentRequirement?: ('full' | 'deposit' | 'pay_on_arrival' | 'free') | null;
+  depositType?: ('fixed' | 'percentage') | null;
+  /**
+   * Enter the deposit in your Store Default Currency (e.g. 25 or 40.00) for Fixed Amount, or 1–100 (e.g. 25) for Percentage.
+   */
+  depositAmount?: number | null;
+  /**
+   * Enable only if booking this service requires physical goods to be delivered to the client.
+   */
+  shippable?: boolean | null;
+  /**
+   * Apply store tax rules to this service at checkout.
+   */
+  taxable?: boolean | null;
+  priceInUSDEnabled?: boolean | null;
+  /**
+   * Active price charged to customers ($)
+   */
+  priceInUSD?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInUSD?: number | null;
+  priceInEUREnabled?: boolean | null;
+  /**
+   * Active price charged to customers (€)
+   */
+  priceInEUR?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInEUR?: number | null;
+  priceInGBPEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (£)
+   */
+  priceInGBP?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInGBP?: number | null;
+  priceInSAREnabled?: boolean | null;
+  /**
+   * Active price charged to customers (ر.س)
+   */
+  priceInSAR?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInSAR?: number | null;
+  priceInAEDEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (د.إ)
+   */
+  priceInAED?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInAED?: number | null;
+  priceInKWDEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (د.ك)
+   */
+  priceInKWD?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInKWD?: number | null;
+  priceInQAREnabled?: boolean | null;
+  /**
+   * Active price charged to customers (ر.ق)
+   */
+  priceInQAR?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInQAR?: number | null;
+  priceInBHDEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (د.ب)
+   */
+  priceInBHD?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInBHD?: number | null;
+  priceInOMREnabled?: boolean | null;
+  /**
+   * Active price charged to customers (ر.ع)
+   */
+  priceInOMR?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInOMR?: number | null;
+  priceInJODEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (د.أ)
+   */
+  priceInJOD?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInJOD?: number | null;
+  priceInEGPEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (ج.م)
+   */
+  priceInEGP?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInEGP?: number | null;
+  priceInCADEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (CA$)
+   */
+  priceInCAD?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInCAD?: number | null;
+  priceInAUDEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (A$)
+   */
+  priceInAUD?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInAUD?: number | null;
+  priceInJPYEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (¥)
+   */
+  priceInJPY?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInJPY?: number | null;
+  priceInTRYEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (₺)
+   */
+  priceInTRY?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInTRY?: number | null;
+  priceInCHFEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (CHF)
+   */
+  priceInCHF?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInCHF?: number | null;
+  priceInCNYEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (¥)
+   */
+  priceInCNY?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInCNY?: number | null;
+  priceInSEKEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (kr)
+   */
+  priceInSEK?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInSEK?: number | null;
+  priceInNZDEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (NZ$)
+   */
+  priceInNZD?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInNZD?: number | null;
+  priceInSGDEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (S$)
+   */
+  priceInSGD?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInSGD?: number | null;
+  priceInHKDEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (HK$)
+   */
+  priceInHKD?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInHKD?: number | null;
+  priceInNOKEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (kr)
+   */
+  priceInNOK?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInNOK?: number | null;
+  priceInKRWEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (₩)
+   */
+  priceInKRW?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInKRW?: number | null;
+  priceInINREnabled?: boolean | null;
+  /**
+   * Active price charged to customers (₹)
+   */
+  priceInINR?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInINR?: number | null;
+  priceInRUBEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (₽)
+   */
+  priceInRUB?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInRUB?: number | null;
+  priceInZAREnabled?: boolean | null;
+  /**
+   * Active price charged to customers (R)
+   */
+  priceInZAR?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInZAR?: number | null;
+  priceInBRLEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (R$)
+   */
+  priceInBRL?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInBRL?: number | null;
+  priceInMXNEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (MX$)
+   */
+  priceInMXN?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInMXN?: number | null;
+  priceInDKKEnabled?: boolean | null;
+  /**
+   * Active price charged to customers (kr)
+   */
+  priceInDKK?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInDKK?: number | null;
+  priceInMYREnabled?: boolean | null;
+  /**
+   * Active price charged to customers (RM)
+   */
+  priceInMYR?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInMYR?: number | null;
+  priceInIDREnabled?: boolean | null;
+  /**
+   * Active price charged to customers (Rp)
+   */
+  priceInIDR?: number | null;
+  /**
+   * Original price (before discount). Set higher than selling price for strikethrough badge.
+   */
+  compareAtPriceInIDR?: number | null;
+  /**
+   * List of specialists or rooms assigned to perform this service. To add or remove a specialist, open their Resource document and edit their Services field.
+   */
+  resources?: {
+    docs?: (string | Resource)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * Mandatory resource pools (e.g. Ultrasound Machine, Room 102) locked simultaneously whenever this service is booked. Bookings are automatically blocked if any required pool is occupied.
+   */
+  requiredResources?: (string | Resource)[] | null;
+  /**
+   * Auto-generated from service name. Used in URLs like /services/your-slug
+   */
+  slug?: string | null;
+  active?: boolean | null;
+  pricing?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Select a custom page template for this service. If left blank, the default service template will be used.
+   */
+  pageTemplate?: (string | null) | PageTemplate;
+  social?: {
+    likesCount?: number | null;
+    dislikesCount?: number | null;
+    favouritesCount?: number | null;
+    ratingsCount?: number | null;
+    ratingsAverage?: number | null;
+    reviewsCount?: number | null;
+    sharesCount?: number | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resources".
+ */
+export interface Resource {
+  id: string;
+  name: string;
+  resourceType?:
+    | (
+        | 'staff'
+        | 'doctor'
+        | 'stylist'
+        | 'therapist'
+        | 'coach'
+        | 'room'
+        | 'suite'
+        | 'table'
+        | 'chair'
+        | 'equipment'
+        | 'vehicle'
+        | 'venue'
+        | 'other'
+      )
+    | null;
+  title?: string | null;
+  location?: string | null;
+  avatar?: (string | null) | ServiceMedia;
+  description?: string | null;
+  /**
+   * Select the services this specialist or room is qualified to provide. Customers will only be able to book these services with this resource.
+   */
+  services?: (string | Service)[] | null;
+  /**
+   * Set to 1 for individual practitioners/rooms, or >1 for shared equipment and group class seats
+   */
+  quantity: number;
+  capacityMode?: ('per-reservation' | 'per-guest') | null;
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeatureSpotlightBlockProps".
+ */
+export interface FeatureSpotlightBlockProps {
+  surfaceVariant?: ('default' | 'surface' | 'contrast') | null;
+  mediaPosition?: ('end' | 'start') | null;
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title: string;
+  titleHighlight?: string | null;
+  description?: string | null;
+  highlights?:
+    | {
+        icon?: ('check' | 'sparkles' | 'bot' | 'shield' | 'zap' | 'layers' | 'code' | 'globe') | null;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  media?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  mediaCaption?: string | null;
+  primaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  secondaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'featureSpotlight';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: string;
+  title: string;
+  layout?:
+    | (
+        | SinglePostBlockProps
+        | SingleProductBlockProps
+        | SingleServiceBlockProps
+        | FeatureSpotlightBlockProps
+        | ShowcaseBentoBlockProps
+        | FeaturedPostBlockProps
+        | HeroCarouselBlockProps
+        | HeroVideoBlockProps
+        | HeroSplitBlockProps
+        | HeroLeadCaptureBlockProps
+        | PageHeaderBlockProps
+        | SectionNavBlockProps
+        | ImageTextBlockProps
+        | CTABannerBlockProps
+        | FAQBlockProps
+        | FeatureCardsGridBlockProps
+        | StatsBlockProps
+        | TestimonialsBlockProps
+        | PricingTableBlockProps
+        | ComparisonTableBlockProps
+        | ProcessStepsBlockProps
+        | TeamBlockProps
+        | ContactBlockProps
+        | LoginBlockProps
+        | RegisterBlockProps
+        | AccountBlockProps
+        | UserDashboardBlockType
+        | OrderListBlockType
+        | AddressListBlockType
+        | NotificationsListBlockType
+        | BookingsListBlockType
+        | FavouritesListBlockType
+        | ReviewsListBlockProps
+        | ProfileBlockProps
+        | ForgotPasswordBlockProps
+        | ResetPasswordBlockProps
+        | TwoFactorBlockProps
+        | TwoFactorSetupBlockProps
+        | AccountSecurityBlockProps
+        | CheckoutBlockProps
+        | CartBlockProps
+        | PostsListBlockProps
+        | ProductsListBlockProps
+        | OrderHistoryBlockProps
+        | OrderDetailBlockProps
+        | FavouriteProductsBlockProps
+        | BookingHistoryBlockProps
+        | BookingDetailBlockProps
+        | ServicesListBlockProps
+        | SearchResultsBlockProps
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'submitTestimonial';
+          }
+        | OrderConfirmationBlockProps
+        | AdsenseBlockProps
+        | SubscriptionBlockProps
+        | FormBlock
+        | LogoCardsBlockProps
+        | RichTextEditorBlock
+        | MaintenanceBlockProps
+        | {
+            alternateBgColor?: boolean | null;
+            heading?: string | null;
+            subheading?: string | null;
+            mode?: ('auto' | 'featured') | null;
+            limit?: number | null;
+            /**
+             * Pick up to 12 services to highlight
+             */
+            featuredServices?: (string | Service)[] | null;
+            columns?: ('2' | '3' | '4') | null;
+            showViewAll?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'services-grid';
+          }
+        | {
+            alternateBgColor?: boolean | null;
+            heading?: string | null;
+            subheading?: string | null;
+            /**
+             * When unchecked, the specialist/resource step is hidden and any available resource is assigned automatically.
+             */
+            allowResourceSelection?: boolean | null;
+            /**
+             * If selected, the wizard opens directly to the date/time step for this service
+             */
+            defaultService?: (string | null) | Service;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'booking-wizard';
+          }
+        | {
+            alternateBgColor?: boolean | null;
+            service: string | Service;
+            customHeading?: string | null;
+            customTagline?: string | null;
+            highlightBadge?: string | null;
+            benefits?:
+              | {
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            layout?: ('image-right' | 'image-left') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'featured-service';
+          }
+        | FeaturedProductsBlockProps
+        | ProductCategoriesBlockProps
+        | ProductPromoBannerBlockProps
+        | SingleProductHeroBlockProps
+        | NotFoundBlockProps
+        | OfflineBlockProps
+        | PublicProfileBlockProps
+        | TaxBreakdownBlockProps
+        | NewsletterUnsubscribeBlockProps
+      )[]
+    | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | PageMedia;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  categories?: (string | Category)[] | null;
+  /**
+   * When enabled, the slug gets generated  automatically from the title on save. Disable to create/edit  the slug manually.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShowcaseBentoBlockProps".
+ */
+export interface ShowcaseBentoBlockProps {
+  surfaceVariant?: ('default' | 'surface' | 'contrast') | null;
+  layoutMode?: ('bento' | 'grid-3' | 'grid-2') | null;
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title: string;
+  subtitle?: string | null;
+  items?:
+    | {
+        tag?: string | null;
+        span?: ('standard' | 'wide') | null;
+        title: string;
+        description?: string | null;
+        image?: {
+          image?: (string | null) | PageMedia;
+          fit?: ('cover' | 'contain' | 'fill') | null;
+        };
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: string | Post;
+              } | null);
+          url?: string | null;
+          label?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  primaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  secondaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'showcaseBento';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedPostBlockProps".
+ */
+export interface FeaturedPostBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  sectionTitle?: string | null;
+  post?: (string | null) | Post;
+  image?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  ctaLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'featuredPost';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroCarouselBlockProps".
+ */
+export interface HeroCarouselBlockProps {
+  slides?:
+    | {
+        image: string | PageMedia;
+        title: string;
+        description?: string | null;
+        primaryButton?: {
+          link?: {
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: string | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: string | Post;
+                } | null);
+            url?: string | null;
+            label?: string | null;
+          };
+          variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+          size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+          bgColour?: string | null;
+          textColour?: string | null;
+          icon?: {
+            /**
+             * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+             */
+            name?: string | null;
+          };
+          iconPosition?: ('left' | 'right') | null;
+        };
+        secondaryButton?: {
+          link?: {
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: string | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: string | Post;
+                } | null);
+            url?: string | null;
+            label?: string | null;
+          };
+          variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+          size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+          bgColour?: string | null;
+          textColour?: string | null;
+          icon?: {
+            /**
+             * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+             */
+            name?: string | null;
+          };
+          iconPosition?: ('left' | 'right') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  autoPlay?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'heroCarousel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroVideoBlockProps".
+ */
+export interface HeroVideoBlockProps {
+  title: string;
+  subtitle?: string | null;
+  description?: string | null;
+  video?: (string | null) | PageMedia;
+  videoUrl?: string | null;
+  overlayOpacity?: number | null;
+  height?: ('sm' | 'md' | 'lg') | null;
+  primaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  secondaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'heroVideo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroSplitBlockProps".
+ */
+export interface HeroSplitBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title: string;
+  titleHighlight?: string | null;
+  subtitle?: string | null;
+  mockupPosition?: ('end' | 'start') | null;
+  showTrustProof?: boolean | null;
+  mockupImage?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  showRating?: boolean | null;
+  rating?: number | null;
+  ratingScore?: string | null;
+  trustCountBadge?: string | null;
+  trustText?: string | null;
+  /**
+   * Optional small avatar photos shown beside the rating. Built-in illustrated user avatars are shown automatically when empty.
+   */
+  trustAvatars?:
+    | {
+        image?: {
+          image?: (string | null) | PageMedia;
+          fit?: ('cover' | 'contain' | 'fill') | null;
+        };
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  floatingStatValue?: string | null;
+  floatingStatLabel?: string | null;
+  primaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  secondaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'heroSplit';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroLeadCaptureBlockProps".
+ */
+export interface HeroLeadCaptureBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title: string;
+  titleHighlight?: string | null;
+  subtitle?: string | null;
+  inputPlaceholder?: string | null;
+  buttonLabel?: string | null;
+  footnote?: string | null;
+  showLogos?: boolean | null;
+  logosTitle?: string | null;
+  logos?:
+    | {
+        image?: {
+          image?: (string | null) | PageMedia;
+          fit?: ('cover' | 'contain' | 'fill') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'heroLeadCapture';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PageHeaderBlockProps".
+ */
+export interface PageHeaderBlockProps {
+  alternateBgColor?: boolean | null;
+  showBreadcrumbs?: boolean | null;
+  breadcrumbs?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  badge?: string | null;
+  alignment?: ('start' | 'center') | null;
+  title: string;
+  subtitle?: string | null;
+  primaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  secondaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'pageHeader';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SectionNavBlockProps".
+ */
+export interface SectionNavBlockProps {
+  alternateBgColor?: boolean | null;
+  isSticky?: boolean | null;
+  brandTitle?: string | null;
+  items?:
+    | {
+        label: string;
+        anchorId: string;
+        id?: string | null;
+      }[]
+    | null;
+  ctaButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sectionNav';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageTextBlockProps".
+ */
+export interface ImageTextBlockProps {
+  alternateBgColor?: boolean | null;
+  title?: string | null;
+  imagePosition?: ('left' | 'right') | null;
+  description?: string | null;
+  image?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  primaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  secondaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'imageText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CTABannerBlockProps".
+ */
+export interface CTABannerBlockProps {
+  title?: string | null;
+  subtitle?: string | null;
+  variant?: ('simple' | 'gradient' | 'image') | null;
+  backgroundImage?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  primaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  secondaryButton?: {
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null);
+      url?: string | null;
+      label?: string | null;
+    };
+    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+    bgColour?: string | null;
+    textColour?: string | null;
+    icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
+      name?: string | null;
+    };
+    iconPosition?: ('left' | 'right') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'ctaBanner';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FAQBlockProps".
+ */
+export interface FAQBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title?: string | null;
+  description?: string | null;
+  faqSelectionMode?: ('all' | 'selected') | null;
+  /**
+   * Use the + button to create a new FAQ in the collection. If "Show all FAQs" is enabled, selections here are ignored.
+   */
+  selectedFAQs?: (string | Faq)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: string;
+  question: string;
+  answer: string;
+  categories?: (string | Category)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeatureCardsGridBlockProps".
+ */
+export interface FeatureCardsGridBlockProps {
+  alternateBgColor?: boolean | null;
+  title?: string | null;
+  subtitle?: string | null;
+  columns?: ('2' | '3' | '4') | null;
+  variant?: ('elevated' | 'bordered' | 'glass') | null;
+  items?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        badge?: string | null;
+        image?: {
+          image?: (string | null) | PageMedia;
+          fit?: ('cover' | 'contain' | 'fill') | null;
+        };
+        link?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: string | Post;
+              } | null);
+          url?: string | null;
+          label?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'featureCardsGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlockProps".
+ */
+export interface StatsBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title?: string | null;
+  subtitle?: string | null;
+  columns?: ('2' | '3' | '4') | null;
+  variant?: ('cards' | 'minimal' | 'banner') | null;
+  items?:
+    | {
+        value: string;
+        label: string;
+        description?: string | null;
+        trend?: string | null;
+        trendType?: ('positive' | 'neutral' | 'negative') | null;
+        icon?: ('TrendingUp' | 'Users' | 'ShieldCheck' | 'Zap' | 'Award' | 'Clock' | 'Globe' | 'DollarSign') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statsBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsBlockProps".
+ */
+export interface TestimonialsBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title?: string | null;
+  subtitle?: string | null;
+  layout?: ('grid' | 'spotlight') | null;
+  columns?: ('2' | '3') | null;
+  /**
+   * Optional manual testimonials. If left empty, approved customer testimonials from the collection will be displayed automatically.
+   */
+  items?:
+    | {
+        quote: string;
+        authorName: string;
+        authorRole?: string | null;
+        rating?: number | null;
+        avatar?: {
+          image?: (string | null) | PageMedia;
+          fit?: ('cover' | 'contain' | 'fill') | null;
+        };
+        companyLogo?: {
+          image?: (string | null) | PageMedia;
+          fit?: ('cover' | 'contain' | 'fill') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'testimonialsBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PricingTableBlockProps".
+ */
+export interface PricingTableBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title?: string | null;
+  subtitle?: string | null;
+  billingToggleEnabled?: boolean | null;
+  annualDiscountBadge?: string | null;
+  tiers?:
+    | {
+        name: string;
+        badge?: string | null;
+        isPopular?: boolean | null;
+        monthlyPrice: string;
+        annualPrice?: string | null;
+        period?: string | null;
+        description?: string | null;
+        button?: {
+          link?: {
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: string | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: string | Post;
+                } | null);
+            url?: string | null;
+            label?: string | null;
+          };
+          variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
+          size?: ('default' | 'sm' | 'lg' | 'icon') | null;
+          bgColour?: string | null;
+          textColour?: string | null;
+          icon?: {
+            /**
+             * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+             */
+            name?: string | null;
+          };
+          iconPosition?: ('left' | 'right') | null;
+        };
+        features?:
+          | {
+              text: string;
+              included?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'pricingTable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ComparisonTableBlockProps".
+ */
+export interface ComparisonTableBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title: string;
+  subtitle?: string | null;
+  columnHeaders?:
+    | {
+        title: string;
+        badge?: string | null;
+        isHighlight?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  categories?:
+    | {
+        categoryName: string;
+        features?:
+          | {
+              name: string;
+              tooltip?: string | null;
+              col1Type?: ('check' | 'cross' | 'text') | null;
+              col1Value?: string | null;
+              col2Type?: ('check' | 'cross' | 'text') | null;
+              col2Value?: string | null;
+              col3Type?: ('check' | 'cross' | 'text') | null;
+              col3Value?: string | null;
+              col4Type?: ('check' | 'cross' | 'text') | null;
+              col4Value?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'comparisonTable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProcessStepsBlockProps".
+ */
+export interface ProcessStepsBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title: string;
+  subtitle?: string | null;
+  layout?: ('horizontal' | 'cards' | 'vertical') | null;
+  steps?:
+    | {
+        stepNumber?: string | null;
+        title: string;
+        description?: string | null;
+        icon?:
+          | (
+              | 'Sparkles'
+              | 'UserCheck'
+              | 'Settings'
+              | 'Zap'
+              | 'Rocket'
+              | 'ShieldCheck'
+              | 'CheckCircle2'
+              | 'Layers'
+              | 'Globe'
+            )
+          | null;
+        image?: {
+          image?: (string | null) | PageMedia;
+          fit?: ('cover' | 'contain' | 'fill') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'processSteps';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamBlockProps".
+ */
+export interface TeamBlockProps {
+  alternateBgColor?: boolean | null;
+  badge?: string | null;
+  title: string;
+  subtitle?: string | null;
+  columns?: ('2' | '3' | '4') | null;
+  members?:
+    | {
+        name: string;
+        role: string;
+        bio?: string | null;
+        photo?: {
+          image?: (string | null) | PageMedia;
+          fit?: ('cover' | 'contain' | 'fill') | null;
+        };
+        linkedin?: string | null;
+        twitter?: string | null;
+        github?: string | null;
+        email?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'teamBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlockProps".
+ */
+export interface ContactBlockProps {
+  alternateBgColor?: boolean | null;
+  title?: string | null;
+  message?: string | null;
+  allowAttachments?: boolean | null;
+  showContactInfo?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contactBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LoginBlockProps".
+ */
+export interface LoginBlockProps {
+  title: string;
+  description?: string | null;
+  backgroundImage?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  submitButton?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'login';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RegisterBlockProps".
+ */
+export interface RegisterBlockProps {
+  title?: string | null;
+  description?: string | null;
+  backgroundImage?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  submitButton?: string | null;
+  agreementLabel?: string | null;
+  termsLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  /**
+   * Optional role assigned to users who sign up via this block. Leave empty to use the global default registration role.
+   */
+  assignedRole?: ('admin' | 'editor' | 'member') | null;
+  assignedRoleConfirmed?: boolean | null;
+  assignedRoleConfirmationToken?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'register';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AccountBlockProps".
+ */
+export interface AccountBlockProps {
+  alternateBgColor?: boolean | null;
+  showOrders?: boolean | null;
+  ordersLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showBookings?: boolean | null;
+  bookingsLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showFavourites?: boolean | null;
+  favouritesLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showProfile?: boolean | null;
+  profileLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showAddresses?: boolean | null;
+  addressesLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showReviews?: boolean | null;
+  reviewsLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showOrderTracker?: boolean | null;
+  orderTrackerLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showNotifications?: boolean | null;
+  notificationsLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showSecurity?: boolean | null;
+  securityLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showBookAppointment?: boolean | null;
+  bookAppointmentLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showServices?: boolean | null;
+  servicesLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  showGamification?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'account';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UserDashboardBlockType".
+ */
+export interface UserDashboardBlockType {
+  enableEcommerce?: boolean | null;
+  enableBookings?: boolean | null;
+  showSecurity?: boolean | null;
+  securityLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'userDashboard';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OrderListBlockType".
+ */
+export interface OrderListBlockType {
+  enableEcommerce?: boolean | null;
+  enableBookings?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'orderList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AddressListBlockType".
+ */
+export interface AddressListBlockType {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'addressList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NotificationsListBlockType".
+ */
+export interface NotificationsListBlockType {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'notificationsList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BookingsListBlockType".
+ */
+export interface BookingsListBlockType {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'bookingsList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FavouritesListBlockType".
+ */
+export interface FavouritesListBlockType {
+  layout?: ('grid' | 'list') | null;
+  columns?: ('2' | '3' | '4') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'favouritesList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReviewsListBlockProps".
+ */
+export interface ReviewsListBlockProps {
+  title?: string | null;
+  subtitle?: string | null;
+  showStats?: boolean | null;
+  showTargetLinks?: boolean | null;
+  allowDelete?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'reviewsList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProfileBlockProps".
+ */
+export interface ProfileBlockProps {
+  showBadges?: boolean | null;
+  showActivity?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'profile';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ForgotPasswordBlockProps".
+ */
+export interface ForgotPasswordBlockProps {
+  title?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'forgot-password';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ResetPasswordBlockProps".
+ */
+export interface ResetPasswordBlockProps {
+  title?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'reset-password';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TwoFactorBlockProps".
+ */
+export interface TwoFactorBlockProps {
+  title?: string | null;
+  subtitle?: string | null;
+  verifyButtonLabel?: string | null;
+  variant?: ('centered' | 'split') | null;
+  backgroundImage?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'two-factor';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TwoFactorSetupBlockProps".
+ */
+export interface TwoFactorSetupBlockProps {
+  title?: string | null;
+  subtitle?: string | null;
+  continueButtonLabel?: string | null;
+  variant?: ('centered' | 'split') | null;
+  backgroundImage?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  showBackupCodesWarning?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'two-factor-setup';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AccountSecurityBlockProps".
+ */
+export interface AccountSecurityBlockProps {
+  title?: string | null;
+  description?: string | null;
+  enableButtonLabel?: string | null;
+  showBackToAccount?: boolean | null;
+  allowBackupCodeRegeneration?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'accountSecurity';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CheckoutBlockProps".
+ */
+export interface CheckoutBlockProps {
+  title?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'checkout';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CartBlockProps".
+ */
+export interface CartBlockProps {
+  title?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cart';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PostsListBlockProps".
+ */
+export interface PostsListBlockProps {
+  title?: string | null;
+  subtitle?: string | null;
+  heroImage?: {
+    image?: (string | null) | PageMedia;
+    fit?: ('cover' | 'contain' | 'fill') | null;
+  };
+  postsPerPage?: number | null;
+  layout?: ('grid' | 'list' | 'masonry') | null;
+  defaultSort?: ('newest' | 'oldest' | 'popular') | null;
+  showSearch?: boolean | null;
+  showCategories?: boolean | null;
+  showFeaturedImage?: boolean | null;
+  showAuthor?: boolean | null;
+  showReadingTime?: boolean | null;
+  /**
+   * These posts will always appear at the top regardless of sort order
+   */
+  pinnedPosts?: (string | Post)[] | null;
+  /**
+   * Leave empty to show all categories
+   */
+  filterByCategory?: (string | Category)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'postsList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProductsListBlockProps".
+ */
+export interface ProductsListBlockProps {
+  title?: string | null;
+  subtitle?: string | null;
+  productsPerPage?: number | null;
+  layout?: ('grid' | 'list') | null;
+  defaultSort?: ('newest' | 'price-asc' | 'price-desc' | 'popular') | null;
+  gridColumns?: ('2' | '3' | '4') | null;
+  showFilters?: boolean | null;
+  showSearch?: boolean | null;
+  showSorting?: boolean | null;
+  showPriceRange?: boolean | null;
+  showRatings?: boolean | null;
+  showAddToCart?: boolean | null;
+  filterByCategory?: (string | Category)[] | null;
+  featuredProducts?: (string | Product)[] | null;
+  /**
+   * Optional promotional banner injected mid-grid
+   */
+  promoBanner?: {
+    enabled?: boolean | null;
+    afterRow?: number | null;
+    text?: string | null;
+    promoImage?: {
+      image?: (string | null) | PageMedia;
+      fit?: ('cover' | 'contain' | 'fill') | null;
+    };
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'productsList';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3795,36 +4480,6 @@ export interface SearchResultsBlockProps {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "BookingWizardPageBlockProps".
- */
-export interface BookingWizardPageBlockProps {
-  title?: string | null;
-  subtitle?: string | null;
-  steps?: ('service' | 'date-time' | 'details' | 'payment' | 'summary')[] | null;
-  allowServiceSelection?: boolean | null;
-  showStepIndicator?: boolean | null;
-  showSummaryPanel?: boolean | null;
-  /**
-   * Slug of the CMS page to redirect to after a free or pay-on-arrival booking. Must match a page slug in the database.
-   */
-  confirmationSlug?: string | null;
-  /**
-   * Slug of the CMS checkout page for paid bookings that require upfront payment. Must match a page slug in the database.
-   */
-  checkoutSlug?: string | null;
-  stepLabels?: {
-    service?: string | null;
-    dateTime?: string | null;
-    details?: string | null;
-    payment?: string | null;
-    summary?: string | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'bookingWizardPage';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "OrderConfirmationBlockProps".
  */
 export interface OrderConfirmationBlockProps {
@@ -3875,6 +4530,15 @@ export interface SubscriptionBlockProps {
   alternateBgColor?: boolean | null;
   title?: string | null;
   description?: string | null;
+  enableNameField?: boolean | null;
+  /**
+   * When enabled and newsletter categories exist, visitors can pick the topics they want to subscribe to.
+   */
+  enableCategorySelection?: boolean | null;
+  /**
+   * Optional: automatically assign these newsletter categories to subscribers who sign up through this block.
+   */
+  categories?: (string | Category)[] | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'subscriptionBlock';
@@ -4126,6 +4790,9 @@ export interface LogoCardsBlockProps {
     bgColour?: string | null;
     textColour?: string | null;
     icon?: {
+      /**
+       * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+       */
       name?: string | null;
     };
     iconPosition?: ('left' | 'right') | null;
@@ -4274,6 +4941,469 @@ export interface SingleProductHeroBlockProps {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NotFoundBlockProps".
+ */
+export interface NotFoundBlockProps {
+  title?: string | null;
+  subtitle?: string | null;
+  image?: (string | null) | PageMedia;
+  buttonLabel?: string | null;
+  buttonLink?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'notFound';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OfflineBlockProps".
+ */
+export interface OfflineBlockProps {
+  title?: string | null;
+  subtitle?: string | null;
+  image?: (string | null) | PageMedia;
+  buttonLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'offline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PublicProfileBlockProps".
+ */
+export interface PublicProfileBlockProps {
+  showBadges?: boolean | null;
+  showActivity?: boolean | null;
+  showBio?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'publicProfile';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaxBreakdownBlockProps".
+ */
+export interface TaxBreakdownBlockProps {
+  title?: string | null;
+  showTaxId?: boolean | null;
+  showInclusiveLabel?: boolean | null;
+  style?: ('compact' | 'detailed') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'taxBreakdown';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsletterUnsubscribeBlockProps".
+ */
+export interface NewsletterUnsubscribeBlockProps {
+  title?: string | null;
+  subtitle?: string | null;
+  manageNotificationsLabel?: string | null;
+  contactSupportLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'newsletterUnsubscribe';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reservations".
+ */
+export interface Reservation {
+  id: string;
+  service: string | Service;
+  resource: string | Resource;
+  customer?: (string | null) | User;
+  guest?: {
+    name?: string | null;
+    email?: string | null;
+    phone?: string | null;
+  };
+  cancellationToken?: string | null;
+  startTime: string;
+  endTime?: string | null;
+  status?: ('pending' | 'confirmed' | 'completed' | 'cancelled' | 'no-show') | null;
+  cancellationReason?: string | null;
+  guestCount?: number | null;
+  notes?: string | null;
+  items?:
+    | {
+        resource: string | Resource;
+        service?: (string | null) | Service;
+        startTime?: string | null;
+        endTime?: string | null;
+        guestCount?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  idempotencyKey?: string | null;
+  bookingReference?: string | null;
+  order?: (string | null) | Order;
+  paymentStatus?: ('free' | 'unpaid' | 'deposit_paid' | 'fully_paid' | 'refunded') | null;
+  currency?: string | null;
+  amountPaid?: number | null;
+  remainingBalance?: number | null;
+  transactionReference?: string | null;
+  customerNotes?: string | null;
+  internalAdminNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: string;
+  items?:
+    | {
+        product?: (string | null) | Product;
+        variant?: (string | null) | Variant;
+        quantity: number;
+        id?: string | null;
+      }[]
+    | null;
+  shippingAddress?: {
+    title?: string | null;
+    firstName?: string | null;
+    lastName?: string | null;
+    company?: string | null;
+    addressLine1?: string | null;
+    addressLine2?: string | null;
+    city?: string | null;
+    state?: string | null;
+    postalCode?: string | null;
+    country?: string | null;
+    phone?: string | null;
+  };
+  customer?: (string | null) | User;
+  customerEmail?: string | null;
+  transactions?: (string | Transaction)[] | null;
+  status?: OrderStatus;
+  amount?: number | null;
+  currency?:
+    | (
+        | 'GBP'
+        | 'USD'
+        | 'EUR'
+        | 'SAR'
+        | 'AED'
+        | 'KWD'
+        | 'QAR'
+        | 'BHD'
+        | 'OMR'
+        | 'JOD'
+        | 'EGP'
+        | 'CAD'
+        | 'AUD'
+        | 'JPY'
+        | 'TRY'
+        | 'CHF'
+        | 'CNY'
+        | 'SEK'
+        | 'NZD'
+        | 'SGD'
+        | 'HKD'
+        | 'NOK'
+        | 'KRW'
+        | 'INR'
+        | 'RUB'
+        | 'ZAR'
+        | 'BRL'
+        | 'MXN'
+        | 'DKK'
+        | 'MYR'
+        | 'IDR'
+      )
+    | null;
+  orderType?: ('product' | 'subscription' | 'booking') | null;
+  subscription?: (string | null) | Subscription;
+  reservation?: (string | null) | Reservation;
+  service?: (string | null) | Service;
+  deliveryMethod?: {
+    zoneName?: string | null;
+    methodTitle?: string | null;
+    methodCode?: string | null;
+    estimatedDays?: string | null;
+    deliveryCost?: number | null;
+    freeDeliveryApplied?: boolean | null;
+  };
+  taxAmount?: number | null;
+  couponCode?: string | null;
+  /**
+   * Discount applied before tax and shipping (in smallest currency units).
+   */
+  discountAmount?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Financial ledger. Records can only be updated by admins to confirm pending offline transactions.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "transactions".
+ */
+export interface Transaction {
+  id: string;
+  stripePaymentIntentId?: string | null;
+  paypalOrderId?: string | null;
+  molliePaymentId?: string | null;
+  mollieRefundId?: string | null;
+  metadata?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * The user who made this transaction.
+   */
+  user?: (string | null) | User;
+  /**
+   * charge = money in | refund = money back | withdrawal = cash out
+   */
+  type: 'charge' | 'refund' | 'withdrawal' | 'payout' | 'adjustment';
+  /**
+   * Positive for income (charge), negative for outgoing (refund/withdrawal). In base currency unit (e.g. 50.00).
+   */
+  amount: number;
+  /**
+   * Select the currency code (ISO 4217).
+   */
+  currency?:
+    | (
+        | 'USD'
+        | 'EUR'
+        | 'GBP'
+        | 'SAR'
+        | 'AED'
+        | 'KWD'
+        | 'QAR'
+        | 'BHD'
+        | 'OMR'
+        | 'JOD'
+        | 'EGP'
+        | 'CAD'
+        | 'AUD'
+        | 'JPY'
+        | 'TRY'
+        | 'CHF'
+        | 'CNY'
+        | 'SEK'
+        | 'NZD'
+        | 'SGD'
+        | 'HKD'
+        | 'NOK'
+        | 'KRW'
+        | 'INR'
+        | 'RUB'
+        | 'ZAR'
+        | 'BRL'
+        | 'MXN'
+        | 'DKK'
+        | 'MYR'
+        | 'IDR'
+      )
+    | null;
+  status: 'pending' | 'completed' | 'failed';
+  paymentGateway: 'stripe' | 'paypal' | 'bank_transfer' | 'moneyTransfer' | 'cash' | 'mollie';
+  /**
+   * The specific method used (card, Apple Pay, bank, etc.).
+   */
+  paymentMethod?:
+    | (
+        | 'card'
+        | 'apple_pay'
+        | 'google_pay'
+        | 'bank'
+        | 'cash'
+        | 'cash_on_delivery'
+        | 'instant_cash'
+        | 'moneyTransfer'
+        | 'paypal'
+        | 'ideal'
+      )
+    | null;
+  /**
+   * Human-readable reference (e.g. LTX-2024-00001).
+   */
+  reference?: string | null;
+  /**
+   * When the transaction was actually completed (may differ from createdAt).
+   */
+  processedAt?: string | null;
+  acceptTerms: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Track active, canceled, and past subscriptions automatically synced with Stripe, or manually managed for offline payments.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscriptions".
+ */
+export interface Subscription {
+  id: string;
+  stripeSubscriptionId?: string | null;
+  /**
+   * The Stripe customer ID (cus_...). Required for Stripe Customer Portal.
+   */
+  stripeCustomerId?: string | null;
+  /**
+   * Unique 32-character key generated for external access, API authorization, or licensing.
+   */
+  subscriptionKey?: string | null;
+  /**
+   * The subscription product tied to this recurring billing cycle.
+   */
+  product?: (string | null) | Product;
+  /**
+   * The initial order generated when this subscription was purchased.
+   */
+  order?: (string | null) | Order;
+  /**
+   * Generic reference ID for non-Stripe/Mollie subscriptions (e.g. offline, bank transfer, manual).
+   */
+  referenceId?: string | null;
+  mollieSubscriptionId?: string | null;
+  mollieCustomerId?: string | null;
+  user?: (string | null) | User;
+  /**
+   * Email of the guest customer when no user account exists. Used to send portal management links.
+   */
+  guestEmail?: string | null;
+  status: 'incomplete' | 'incomplete_expired' | 'trialing' | 'active' | 'past_due' | 'canceled' | 'unpaid';
+  /**
+   * Amount per billing cycle in base currency unit (e.g. 50.00).
+   */
+  amount: number;
+  /**
+   * Select the currency code (ISO 4217).
+   */
+  currency?:
+    | (
+        | 'USD'
+        | 'EUR'
+        | 'GBP'
+        | 'SAR'
+        | 'AED'
+        | 'KWD'
+        | 'QAR'
+        | 'BHD'
+        | 'OMR'
+        | 'JOD'
+        | 'EGP'
+        | 'CAD'
+        | 'AUD'
+        | 'JPY'
+        | 'TRY'
+        | 'CHF'
+        | 'CNY'
+        | 'SEK'
+        | 'NZD'
+        | 'SGD'
+        | 'HKD'
+        | 'NOK'
+        | 'KRW'
+        | 'INR'
+        | 'RUB'
+        | 'ZAR'
+        | 'BRL'
+        | 'MXN'
+        | 'DKK'
+        | 'MYR'
+        | 'IDR'
+      )
+    | null;
+  interval: 'month' | 'year' | 'week' | 'day';
+  paymentGateway: 'stripe' | 'paypal' | 'bank_transfer' | 'moneyTransfer' | 'cash' | 'mollie';
+  currentPeriodStart?: string | null;
+  currentPeriodEnd?: string | null;
+  canceledAt?: string | null;
+  metadata?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profiles".
+ */
+export interface Profile {
+  id: string;
+  user: string | User;
+  displayName?: string | null;
+  fullName?: string | null;
+  avatar?: (string | null) | ProfileMedia;
+  bio?: string | null;
+  country?: string | null;
+  city?: string | null;
+  phone?: string | null;
+  gender?: ('male' | 'female' | 'non-binary' | 'prefer-not-to-say') | null;
+  dateOfBirth?: string | null;
+  occupation?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-preferences".
+ */
+export interface NotificationPreference {
+  id: string;
+  user: string | User;
+  preferences?: {
+    system_alert?: boolean | null;
+    transaction_completed?: boolean | null;
+    transaction_failed?: boolean | null;
+    order_placed?: boolean | null;
+    booking_created?: boolean | null;
+    booking_rescheduled?: boolean | null;
+    booking_cancelled?: boolean | null;
+    refund_raised?: boolean | null;
+    refund_processed?: boolean | null;
+    contact_submitted?: boolean | null;
+    user_created?: boolean | null;
+    user_deleted?: boolean | null;
+    testimonial_submitted?: boolean | null;
+    newsletter_signup?: boolean | null;
+    page_published?: boolean | null;
+    post_published?: boolean | null;
+    subscription_created?: boolean | null;
+    subscription_cancelled?: boolean | null;
+  };
+  categories?:
+    | {
+        category: 'orders' | 'bookings' | 'security' | 'marketing' | 'social' | 'gamification' | 'system';
+        inApp?: boolean | null;
+        email?: boolean | null;
+        push?: boolean | null;
+        sms?: boolean | null;
+        whatsapp?: boolean | null;
+        telegram?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  quietHours?: {
+    enabled?: boolean | null;
+    startHour?: number | null;
+    endHour?: number | null;
+    timezoneOffsetMinutes?: number | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "announcements".
  */
 export interface Announcement {
@@ -4389,6 +5519,9 @@ export interface Newsletter {
   };
   isSent?: boolean | null;
   sentAt?: string | null;
+  /**
+   * Select the categories/lists for this newsletter. Leave empty to send to all active subscribers.
+   */
   categories?: (string | Category)[] | null;
   updatedAt: string;
   createdAt: string;
@@ -4401,8 +5534,12 @@ export interface Newsletter {
 export interface Subscriber {
   id: string;
   email: string;
+  name?: string | null;
   subscribedAt: string;
   status: 'active' | 'unsubscribed';
+  /**
+   * Newsletter categories this subscriber is interested in. Empty by default if no categories were selected during signup.
+   */
   categories?: (string | Category)[] | null;
   updatedAt: string;
   createdAt: string;
@@ -4433,7 +5570,19 @@ export interface Badge {
    * Select the user activity that triggers this badge (e.g. Daily Login, Share Content, Button Click).
    */
   activity:
-    'daily_login' | 'donation' | 'top_rank' | 'user_referral' | 'course_completed' | 'button_click' | 'share_content';
+    | 'daily_login'
+    | 'donation'
+    | 'top_rank'
+    | 'user_referral'
+    | 'course_completed'
+    | 'button_click'
+    | 'share_content'
+    | 'order_placed'
+    | 'product_purchased'
+    | 'total_purchases'
+    | 'service_booked'
+    | 'live_session_attended'
+    | 'live_super_chat';
   /**
    * How to aggregate activity values:
    * • Count → total number of times the activity happened
@@ -4455,6 +5604,10 @@ export interface Badge {
    * Time window for counting. For Streak: sets granularity only — Daily = consecutive days, Weekly = consecutive weeks (no time limit). For Count/Sum/Unique Count: All Time = never resets, Monthly = resets each month, Weekly = resets each week, Daily = today only.
    */
   period: 'all_time' | 'monthly' | 'weekly' | 'daily';
+  /**
+   * Optional: restrict this badge to a specific target ID (e.g. product or service ID).
+   */
+  targetId?: string | null;
   /**
    * When enabled, the slug gets generated  automatically from the name on save. Disable to create/edit  the slug manually.
    */
@@ -4484,6 +5637,12 @@ export interface UserBadgeProgress {
         | 'course_completed'
         | 'button_click'
         | 'share_content'
+        | 'order_placed'
+        | 'product_purchased'
+        | 'total_purchases'
+        | 'service_booked'
+        | 'live_session_attended'
+        | 'live_super_chat'
       )
     | null;
   currentValue: number;
@@ -4502,7 +5661,19 @@ export interface UserActivityLog {
   id: string;
   user: string | User;
   activityKey:
-    'daily_login' | 'donation' | 'top_rank' | 'user_referral' | 'course_completed' | 'button_click' | 'share_content';
+    | 'daily_login'
+    | 'donation'
+    | 'top_rank'
+    | 'user_referral'
+    | 'course_completed'
+    | 'button_click'
+    | 'share_content'
+    | 'order_placed'
+    | 'product_purchased'
+    | 'total_purchases'
+    | 'service_booked'
+    | 'live_session_attended'
+    | 'live_super_chat';
   value: number;
   metadata?:
     | {
@@ -4513,186 +5684,10 @@ export interface UserActivityLog {
     | number
     | boolean
     | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "orders".
- */
-export interface Order {
-  id: string;
-  items?:
-    | {
-        product?: (string | null) | Product;
-        variant?: (string | null) | Variant;
-        quantity: number;
-        id?: string | null;
-      }[]
-    | null;
-  shippingAddress?: {
-    title?: string | null;
-    firstName?: string | null;
-    lastName?: string | null;
-    company?: string | null;
-    addressLine1?: string | null;
-    addressLine2?: string | null;
-    city?: string | null;
-    state?: string | null;
-    postalCode?: string | null;
-    country?: string | null;
-    phone?: string | null;
-  };
-  customer?: (string | null) | User;
-  customerEmail?: string | null;
-  transactions?: (string | Transaction)[] | null;
-  status?: OrderStatus;
-  amount?: number | null;
-  currency?:
-    | (
-        | 'USD'
-        | 'EUR'
-        | 'GBP'
-        | 'SAR'
-        | 'AED'
-        | 'KWD'
-        | 'QAR'
-        | 'BHD'
-        | 'OMR'
-        | 'JOD'
-        | 'EGP'
-        | 'CAD'
-        | 'AUD'
-        | 'JPY'
-        | 'TRY'
-        | 'CHF'
-        | 'CNY'
-        | 'SEK'
-        | 'NZD'
-        | 'SGD'
-        | 'HKD'
-        | 'NOK'
-        | 'KRW'
-        | 'INR'
-        | 'RUB'
-        | 'ZAR'
-        | 'BRL'
-        | 'MXN'
-        | 'DKK'
-        | 'MYR'
-        | 'IDR'
-      )
-    | null;
-  deliveryMethod?: {
-    zoneName?: string | null;
-    methodTitle?: string | null;
-    methodCode?: string | null;
-    estimatedDays?: string | null;
-    deliveryCost?: number | null;
-    freeDeliveryApplied?: boolean | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Financial ledger. Records can only be updated by admins to confirm pending offline transactions.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "transactions".
- */
-export interface Transaction {
-  id: string;
-  stripePaymentIntentId?: string | null;
-  paypalOrderId?: string | null;
-  molliePaymentId?: string | null;
-  mollieRefundId?: string | null;
-  metadata?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
   /**
-   * The user who made this transaction.
+   * Auto-generated deduplication key. Never edit manually.
    */
-  user?: (string | null) | User;
-  /**
-   * charge = money in | refund = money back | withdrawal = cash out
-   */
-  type: 'charge' | 'refund' | 'withdrawal' | 'payout' | 'adjustment';
-  /**
-   * Positive for income (charge), negative for outgoing (refund/withdrawal). In base currency unit (e.g. 50.00).
-   */
-  amount: number;
-  /**
-   * Select the currency code (ISO 4217).
-   */
-  currency?:
-    | (
-        | 'USD'
-        | 'EUR'
-        | 'GBP'
-        | 'SAR'
-        | 'AED'
-        | 'KWD'
-        | 'QAR'
-        | 'BHD'
-        | 'OMR'
-        | 'JOD'
-        | 'EGP'
-        | 'CAD'
-        | 'AUD'
-        | 'JPY'
-        | 'TRY'
-        | 'CHF'
-        | 'CNY'
-        | 'SEK'
-        | 'NZD'
-        | 'SGD'
-        | 'HKD'
-        | 'NOK'
-        | 'KRW'
-        | 'INR'
-        | 'RUB'
-        | 'ZAR'
-        | 'BRL'
-        | 'MXN'
-        | 'DKK'
-        | 'MYR'
-        | 'IDR'
-      )
-    | null;
-  status: 'pending' | 'completed' | 'failed';
-  paymentGateway: 'stripe' | 'paypal' | 'bank_transfer' | 'moneyTransfer' | 'cash' | 'mollie';
-  /**
-   * The specific method used (card, Apple Pay, bank, etc.).
-   */
-  paymentMethod?:
-    | (
-        | 'card'
-        | 'apple_pay'
-        | 'google_pay'
-        | 'bank'
-        | 'cash'
-        | 'cash_on_delivery'
-        | 'instant_cash'
-        | 'moneyTransfer'
-        | 'paypal'
-        | 'ideal'
-      )
-    | null;
-  /**
-   * Human-readable reference (e.g. LTX-2024-00001).
-   */
-  reference?: string | null;
-  /**
-   * When the transaction was actually completed (may differ from createdAt).
-   */
-  processedAt?: string | null;
-  acceptTerms: boolean;
+  dedupeKey?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -4717,9 +5712,9 @@ export interface Cart {
   subtotal?: number | null;
   currency?:
     | (
+        | 'GBP'
         | 'USD'
         | 'EUR'
-        | 'GBP'
         | 'SAR'
         | 'AED'
         | 'KWD'
@@ -5075,844 +6070,6 @@ export interface BrowserAnalytic {
   createdAt: string;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects".
- */
-export interface Project {
-  id: string;
-  title: string;
-  slug: string;
-  status?: ('draft' | 'published' | 'archived') | null;
-  clientPhone?: string | null;
-  parent?: (string | null) | Project;
-  breadcrumbs?:
-    | {
-        doc?: (string | null) | Project;
-        url?: string | null;
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  categories?: (string | Category)[] | null;
-  location?:
-    | (
-        | 'afghanistan'
-        | 'albania'
-        | 'algeria'
-        | 'american_samoa'
-        | 'andorra'
-        | 'angola'
-        | 'anguilla'
-        | 'antarctica'
-        | 'antigua_and_barbuda'
-        | 'argentina'
-        | 'armenia'
-        | 'aruba'
-        | 'australia'
-        | 'austria'
-        | 'azerbaijan'
-        | 'bahamas'
-        | 'bahrain'
-        | 'bangladesh'
-        | 'barbados'
-        | 'belarus'
-        | 'belgium'
-        | 'belize'
-        | 'benin'
-        | 'bermuda'
-        | 'bhutan'
-        | 'bolivia,_plurinational_state_of'
-        | 'bonaire,_sint_eustatius_and_saba'
-        | 'bosnia_and_herzegovina'
-        | 'botswana'
-        | 'bouvet_island'
-        | 'brazil'
-        | 'british_indian_ocean_territory'
-        | 'brunei_darussalam'
-        | 'bulgaria'
-        | 'burkina_faso'
-        | 'burundi'
-        | 'cabo_verde'
-        | 'cambodia'
-        | 'cameroon'
-        | 'canada'
-        | 'cayman_islands'
-        | 'central_african_republic'
-        | 'chad'
-        | 'chile'
-        | 'china'
-        | 'christmas_island'
-        | 'cocos_(keeling)_islands'
-        | 'colombia'
-        | 'comoros'
-        | 'congo'
-        | 'congo,_the_democratic_republic_of_the'
-        | 'cook_islands'
-        | 'costa_rica'
-        | 'croatia'
-        | 'cuba'
-        | 'curaçao'
-        | 'cyprus'
-        | 'czechia'
-        | "côte_d'ivoire"
-        | 'denmark'
-        | 'djibouti'
-        | 'dominica'
-        | 'dominican_republic'
-        | 'ecuador'
-        | 'egypt'
-        | 'el_salvador'
-        | 'equatorial_guinea'
-        | 'eritrea'
-        | 'estonia'
-        | 'eswatini'
-        | 'ethiopia'
-        | 'falkland_islands_(malvinas)'
-        | 'faroe_islands'
-        | 'fiji'
-        | 'finland'
-        | 'france'
-        | 'french_guiana'
-        | 'french_polynesia'
-        | 'french_southern_territories'
-        | 'gabon'
-        | 'gambia'
-        | 'georgia'
-        | 'germany'
-        | 'ghana'
-        | 'gibraltar'
-        | 'greece'
-        | 'greenland'
-        | 'grenada'
-        | 'guadeloupe'
-        | 'guam'
-        | 'guatemala'
-        | 'guernsey'
-        | 'guinea'
-        | 'guinea-bissau'
-        | 'guyana'
-        | 'haiti'
-        | 'heard_island_and_mcdonald_islands'
-        | 'holy_see_(vatican_city_state)'
-        | 'honduras'
-        | 'hong_kong'
-        | 'hungary'
-        | 'iceland'
-        | 'india'
-        | 'indonesia'
-        | 'iran,_islamic_republic_of'
-        | 'iraq'
-        | 'ireland'
-        | 'isle_of_man'
-        | 'italy'
-        | 'jamaica'
-        | 'japan'
-        | 'jersey'
-        | 'jordan'
-        | 'kazakhstan'
-        | 'kenya'
-        | 'kiribati'
-        | "korea,_democratic_people's_republic_of"
-        | 'korea,_republic_of'
-        | 'kuwait'
-        | 'kyrgyzstan'
-        | "lao_people's_democratic_republic"
-        | 'latvia'
-        | 'lebanon'
-        | 'lesotho'
-        | 'liberia'
-        | 'libya'
-        | 'liechtenstein'
-        | 'lithuania'
-        | 'luxembourg'
-        | 'macao'
-        | 'madagascar'
-        | 'malawi'
-        | 'malaysia'
-        | 'maldives'
-        | 'mali'
-        | 'malta'
-        | 'marshall_islands'
-        | 'martinique'
-        | 'mauritania'
-        | 'mauritius'
-        | 'mayotte'
-        | 'mexico'
-        | 'micronesia,_federated_states_of'
-        | 'moldova,_republic_of'
-        | 'monaco'
-        | 'mongolia'
-        | 'montenegro'
-        | 'montserrat'
-        | 'morocco'
-        | 'mozambique'
-        | 'myanmar'
-        | 'namibia'
-        | 'nauru'
-        | 'nepal'
-        | 'netherlands'
-        | 'new_caledonia'
-        | 'new_zealand'
-        | 'nicaragua'
-        | 'niger'
-        | 'nigeria'
-        | 'niue'
-        | 'norfolk_island'
-        | 'northern_mariana_islands'
-        | 'north_macedonia'
-        | 'norway'
-        | 'oman'
-        | 'pakistan'
-        | 'palau'
-        | 'palestine,_state_of'
-        | 'panama'
-        | 'papua_new_guinea'
-        | 'paraguay'
-        | 'peru'
-        | 'philippines'
-        | 'pitcairn'
-        | 'poland'
-        | 'portugal'
-        | 'puerto_rico'
-        | 'qatar'
-        | 'romania'
-        | 'russian_federation'
-        | 'rwanda'
-        | 'réunion'
-        | 'saint_barthélemy'
-        | 'saint_helena,_ascension_and_tristan_da_cunha'
-        | 'saint_kitts_and_nevis'
-        | 'saint_lucia'
-        | 'saint_martin_(french_part)'
-        | 'saint_pierre_and_miquelon'
-        | 'saint_vincent_and_the_grenadines'
-        | 'samoa'
-        | 'san_marino'
-        | 'sao_tome_and_principe'
-        | 'saudi_arabia'
-        | 'senegal'
-        | 'serbia'
-        | 'seychelles'
-        | 'sierra_leone'
-        | 'singapore'
-        | 'sint_maarten_(dutch_part)'
-        | 'slovakia'
-        | 'slovenia'
-        | 'solomon_islands'
-        | 'somalia'
-        | 'south_africa'
-        | 'south_georgia_and_the_south_sandwich_islands'
-        | 'south_sudan'
-        | 'spain'
-        | 'sri_lanka'
-        | 'sudan'
-        | 'suriname'
-        | 'svalbard_and_jan_mayen'
-        | 'sweden'
-        | 'switzerland'
-        | 'syrian_arab_republic'
-        | 'taiwan,_province_of_china'
-        | 'tajikistan'
-        | 'tanzania,_united_republic_of'
-        | 'thailand'
-        | 'timor-leste'
-        | 'togo'
-        | 'tokelau'
-        | 'tonga'
-        | 'trinidad_and_tobago'
-        | 'tunisia'
-        | 'turkey'
-        | 'turkmenistan'
-        | 'turks_and_caicos_islands'
-        | 'tuvalu'
-        | 'uganda'
-        | 'ukraine'
-        | 'united_arab_emirates'
-        | 'united_kingdom'
-        | 'united_states'
-        | 'united_states_minor_outlying_islands'
-        | 'uruguay'
-        | 'uzbekistan'
-        | 'vanuatu'
-        | 'venezuela,_bolivarian_republic_of'
-        | 'viet_nam'
-        | 'virgin_islands,_british'
-        | 'virgin_islands,_u.s.'
-        | 'wallis_and_futuna'
-        | 'yemen'
-        | 'zambia'
-        | 'zimbabwe'
-        | 'åland_islands'
-      )
-    | null;
-  /**
-   * Select the currency code (ISO 4217).
-   */
-  currency?:
-    | (
-        | 'USD'
-        | 'EUR'
-        | 'GBP'
-        | 'SAR'
-        | 'AED'
-        | 'KWD'
-        | 'QAR'
-        | 'BHD'
-        | 'OMR'
-        | 'JOD'
-        | 'EGP'
-        | 'CAD'
-        | 'AUD'
-        | 'JPY'
-        | 'TRY'
-        | 'CHF'
-        | 'CNY'
-        | 'SEK'
-        | 'NZD'
-        | 'SGD'
-        | 'HKD'
-        | 'NOK'
-        | 'KRW'
-        | 'INR'
-        | 'RUB'
-        | 'ZAR'
-        | 'BRL'
-        | 'MXN'
-        | 'DKK'
-        | 'MYR'
-        | 'IDR'
-      )
-    | null;
-  budget?: number | null;
-  accentColor?: string | null;
-  projectIcon?: {
-    name?: string | null;
-  };
-  coverImage?: {
-    image?: (string | null) | PageMedia;
-    fit?: ('cover' | 'contain' | 'fill') | null;
-  };
-  projectLink?: {
-    link?: {
-      type?: ('reference' | 'custom') | null;
-      newTab?: boolean | null;
-      reference?:
-        | ({
-            relationTo: 'pages';
-            value: string | Page;
-          } | null)
-        | ({
-            relationTo: 'posts';
-            value: string | Post;
-          } | null);
-      url?: string | null;
-      label?: string | null;
-    };
-    variant?: ('primary' | 'secondary' | 'outline' | 'link') | null;
-    size?: ('default' | 'sm' | 'lg' | 'icon') | null;
-    bgColour?: string | null;
-    textColour?: string | null;
-    icon?: {
-      name?: string | null;
-    };
-    iconPosition?: ('left' | 'right') | null;
-  };
-  summary?: string | null;
-  /**
-   * Relate and manage multiple media assets from the ProjectsMedia collection.
-   */
-  projectMedia?: (string | ProjectsMedia)[] | null;
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | PageMedia;
-    description?: string | null;
-  };
-  social?: {
-    likesCount?: number | null;
-    favouritesCount?: number | null;
-    ratingsCount?: number | null;
-    ratingsAverage?: number | null;
-    reviewsCount?: number | null;
-    sharesCount?: number | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "courses".
- */
-export interface Course {
-  id: string;
-  title: string;
-  slug: string;
-  status: 'draft' | 'published' | 'archived';
-  level?: ('beginner' | 'intermediate' | 'advanced') | null;
-  /**
-   * Leave empty for unlimited self-paced enrollments.
-   */
-  maxSeats?: number | null;
-  enrolledCount?: number | null;
-  instructorName?: string | null;
-  durationHours?: number | null;
-  categories?: (string | Category)[] | null;
-  coverImage?: {
-    image?: (string | null) | PageMedia;
-    fit?: ('cover' | 'contain' | 'fill') | null;
-  };
-  summary?: string | null;
-  syllabus?:
-    | {
-        moduleTitle: string;
-        durationMinutes?: number | null;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Enable only if checkout must collect a delivery address and shipping rate for this item.
-   */
-  shippable?: boolean | null;
-  requiresShipping?: boolean | null;
-  /**
-   * Apply store tax rules to this item at checkout.
-   */
-  taxable?: boolean | null;
-  priceInUSDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers ($)
-   */
-  priceInUSD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInUSD?: number | null;
-  priceInEUREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (€)
-   */
-  priceInEUR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInEUR?: number | null;
-  priceInGBPEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (£)
-   */
-  priceInGBP?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInGBP?: number | null;
-  priceInSAREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (ر.س)
-   */
-  priceInSAR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInSAR?: number | null;
-  priceInAEDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (د.إ)
-   */
-  priceInAED?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInAED?: number | null;
-  priceInKWDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (د.ك)
-   */
-  priceInKWD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInKWD?: number | null;
-  priceInQAREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (ر.ق)
-   */
-  priceInQAR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInQAR?: number | null;
-  priceInBHDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (د.ب)
-   */
-  priceInBHD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInBHD?: number | null;
-  priceInOMREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (ر.ع)
-   */
-  priceInOMR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInOMR?: number | null;
-  priceInJODEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (د.أ)
-   */
-  priceInJOD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInJOD?: number | null;
-  priceInEGPEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (ج.م)
-   */
-  priceInEGP?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInEGP?: number | null;
-  priceInCADEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (CA$)
-   */
-  priceInCAD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInCAD?: number | null;
-  priceInAUDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (A$)
-   */
-  priceInAUD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInAUD?: number | null;
-  priceInJPYEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (¥)
-   */
-  priceInJPY?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInJPY?: number | null;
-  priceInTRYEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (₺)
-   */
-  priceInTRY?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInTRY?: number | null;
-  priceInCHFEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (CHF)
-   */
-  priceInCHF?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInCHF?: number | null;
-  priceInCNYEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (¥)
-   */
-  priceInCNY?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInCNY?: number | null;
-  priceInSEKEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (kr)
-   */
-  priceInSEK?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInSEK?: number | null;
-  priceInNZDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (NZ$)
-   */
-  priceInNZD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInNZD?: number | null;
-  priceInSGDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (S$)
-   */
-  priceInSGD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInSGD?: number | null;
-  priceInHKDEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (HK$)
-   */
-  priceInHKD?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInHKD?: number | null;
-  priceInNOKEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (kr)
-   */
-  priceInNOK?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInNOK?: number | null;
-  priceInKRWEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (₩)
-   */
-  priceInKRW?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInKRW?: number | null;
-  priceInINREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (₹)
-   */
-  priceInINR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInINR?: number | null;
-  priceInRUBEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (₽)
-   */
-  priceInRUB?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInRUB?: number | null;
-  priceInZAREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (R)
-   */
-  priceInZAR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInZAR?: number | null;
-  priceInBRLEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (R$)
-   */
-  priceInBRL?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInBRL?: number | null;
-  priceInMXNEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (MX$)
-   */
-  priceInMXN?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInMXN?: number | null;
-  priceInDKKEnabled?: boolean | null;
-  /**
-   * Active price charged to customers (kr)
-   */
-  priceInDKK?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInDKK?: number | null;
-  priceInMYREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (RM)
-   */
-  priceInMYR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInMYR?: number | null;
-  priceInIDREnabled?: boolean | null;
-  /**
-   * Active price charged to customers (Rp)
-   */
-  priceInIDR?: number | null;
-  /**
-   * Original price (before discount). Set higher than selling price for strikethrough badge.
-   */
-  compareAtPriceInIDR?: number | null;
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | PageMedia;
-    description?: string | null;
-  };
-  social?: {
-    likesCount?: number | null;
-    favouritesCount?: number | null;
-    ratingsCount?: number | null;
-    ratingsAverage?: number | null;
-    reviewsCount?: number | null;
-    sharesCount?: number | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "course-enrollments".
- */
-export interface CourseEnrollment {
-  id: string;
-  course: string | Course;
-  student?: (string | null) | User;
-  studentEmail?: string | null;
-  status: 'active' | 'revoked';
-  amountPaid?: number | null;
-  /**
-   * Select the currency code (ISO 4217).
-   */
-  currency?:
-    | (
-        | 'USD'
-        | 'EUR'
-        | 'GBP'
-        | 'SAR'
-        | 'AED'
-        | 'KWD'
-        | 'QAR'
-        | 'BHD'
-        | 'OMR'
-        | 'JOD'
-        | 'EGP'
-        | 'CAD'
-        | 'AUD'
-        | 'JPY'
-        | 'TRY'
-        | 'CHF'
-        | 'CNY'
-        | 'SEK'
-        | 'NZD'
-        | 'SGD'
-        | 'HKD'
-        | 'NOK'
-        | 'KRW'
-        | 'INR'
-        | 'RUB'
-        | 'ZAR'
-        | 'BRL'
-        | 'MXN'
-        | 'DKK'
-        | 'MYR'
-        | 'IDR'
-      )
-    | null;
-  order?: (string | null) | Order;
-  transaction?: (string | null) | Transaction;
-  enrolledAt: string;
-  revokedAt?: string | null;
-  refundId?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Track active, canceled, and past subscriptions automatically synced with Stripe, or manually managed for offline payments.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "subscriptions".
- */
-export interface Subscription {
-  id: string;
-  stripeSubscriptionId?: string | null;
-  /**
-   * Generic reference ID for non-Stripe/Mollie subscriptions (e.g. offline, bank transfer, manual).
-   */
-  referenceId?: string | null;
-  mollieSubscriptionId?: string | null;
-  mollieCustomerId?: string | null;
-  user: string | User;
-  status: 'incomplete' | 'incomplete_expired' | 'trialing' | 'active' | 'past_due' | 'canceled' | 'unpaid';
-  /**
-   * Amount per billing cycle in base currency unit (e.g. 50.00).
-   */
-  amount: number;
-  /**
-   * Select the currency code (ISO 4217).
-   */
-  currency?:
-    | (
-        | 'USD'
-        | 'EUR'
-        | 'GBP'
-        | 'SAR'
-        | 'AED'
-        | 'KWD'
-        | 'QAR'
-        | 'BHD'
-        | 'OMR'
-        | 'JOD'
-        | 'EGP'
-        | 'CAD'
-        | 'AUD'
-        | 'JPY'
-        | 'TRY'
-        | 'CHF'
-        | 'CNY'
-        | 'SEK'
-        | 'NZD'
-        | 'SGD'
-        | 'HKD'
-        | 'NOK'
-        | 'KRW'
-        | 'INR'
-        | 'RUB'
-        | 'ZAR'
-        | 'BRL'
-        | 'MXN'
-        | 'DKK'
-        | 'MYR'
-        | 'IDR'
-      )
-    | null;
-  interval: 'month' | 'year' | 'week' | 'day';
-  paymentGateway: 'stripe' | 'paypal' | 'bank_transfer' | 'moneyTransfer' | 'cash' | 'mollie';
-  currentPeriodStart?: string | null;
-  currentPeriodEnd?: string | null;
-  canceledAt?: string | null;
-  metadata?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * Immutable refund ledger. Created automatically via Stripe webhooks.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -6136,6 +6293,163 @@ export interface ReservationHold {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coupons".
+ */
+export interface Coupon {
+  id: string;
+  /**
+   * Unique discount code entered at checkout (automatically trimmed and uppercased).
+   */
+  code: string;
+  type: 'percentage' | 'fixed';
+  /**
+   * Percentage (0–100) or fixed discount amount applied in the checkout currency.
+   */
+  value: number;
+  /**
+   * Optional minimum checkout subtotal required to apply this coupon.
+   */
+  minOrderAmount?: number | null;
+  isActive?: boolean | null;
+  /**
+   * Optional. Leave blank to allow immediate use; before this date/time the coupon cannot be redeemed.
+   */
+  startsAt?: string | null;
+  /**
+   * Optional. Leave blank for no expiration.
+   */
+  expiresAt?: string | null;
+  /**
+   * Optional global usage cap. Leave blank for unlimited uses.
+   */
+  maxUses?: number | null;
+  usedCount?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vouchers".
+ */
+export interface Voucher {
+  id: string;
+  /**
+   * Unique 8-character code. Click "Generate" for a secure random code, or enter manually.
+   */
+  code: string;
+  /**
+   * Configure the currencies and values this voucher supports. Each currency has independent balance tracking.
+   */
+  currencies: {
+    currency:
+      | 'USD'
+      | 'EUR'
+      | 'GBP'
+      | 'SAR'
+      | 'AED'
+      | 'KWD'
+      | 'QAR'
+      | 'BHD'
+      | 'OMR'
+      | 'JOD'
+      | 'EGP'
+      | 'CAD'
+      | 'AUD'
+      | 'JPY'
+      | 'TRY'
+      | 'CHF'
+      | 'CNY'
+      | 'SEK'
+      | 'NZD'
+      | 'SGD'
+      | 'HKD'
+      | 'NOK'
+      | 'KRW'
+      | 'INR'
+      | 'RUB'
+      | 'ZAR'
+      | 'BRL'
+      | 'MXN'
+      | 'DKK'
+      | 'MYR'
+      | 'IDR';
+    /**
+     * The starting value for this currency. Cannot be changed after creation.
+     */
+    initialValue: number;
+    /**
+     * Current balance. Can become negative due to exchange rate fluctuations.
+     */
+    remainingBalance?: number | null;
+    id?: string | null;
+  }[];
+  /**
+   * Inactive vouchers cannot be redeemed regardless of balance or dates.
+   */
+  isActive?: boolean | null;
+  /**
+   * Automatically set when all currency balances reach zero or negative.
+   */
+  isUsed?: boolean | null;
+  /**
+   * Optional. Leave blank to allow immediate use. Before this date, the voucher cannot be redeemed.
+   */
+  startsAt?: string | null;
+  /**
+   * Optional. Leave blank for no expiration. After this date, the voucher cannot be redeemed.
+   */
+  expiresAt?: string | null;
+  /**
+   * When a user is assigned, ONLY they can redeem this voucher (non-transferable). Leave empty to allow anyone with the code to redeem.
+   */
+  user?: (string | null) | User;
+  /**
+   * The user who actually redeemed this voucher. Automatically set on first redemption.
+   */
+  redeemedBy?: (string | null) | User;
+  /**
+   * Complete history of all partial and full redemptions for this voucher.
+   */
+  redemptionHistory?:
+    | {
+        amount: number;
+        currency: string;
+        redeemedAt: string;
+        orderCollection?: string | null;
+        orderId?: string | null;
+        redeemedBy?: (string | null) | User;
+        /**
+         * All currency balances before redemption
+         */
+        balancesBefore?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        /**
+         * All currency balances after redemption
+         */
+        balancesAfter?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "social-likes".
  */
 export interface SocialLike {
@@ -6346,6 +6660,14 @@ export interface Alert {
         value: string | Order;
       } | null)
     | ({
+        relationTo: 'transactions';
+        value: string | Transaction;
+      } | null)
+    | ({
+        relationTo: 'subscriptions';
+        value: string | Subscription;
+      } | null)
+    | ({
         relationTo: 'services';
         value: string | Service;
       } | null)
@@ -6365,6 +6687,50 @@ export interface Alert {
         relationTo: 'social-testimonials';
         value: string | SocialTestimonial;
       } | null);
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Behind-the-scenes browser Web Push subscriptions used to deliver background push notifications to users. Created and managed automatically when users enable browser push notifications.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions".
+ */
+export interface PushSubscription {
+  id: string;
+  /**
+   * The user account that owns this browser push subscription and will receive push notifications sent to this endpoint.
+   */
+  user: string | User;
+  /**
+   * Unique browser push service URL provided by the browser PushManager API (e.g. FCM, Mozilla Autopush, or Apple Web Push). Populated automatically upon browser subscription.
+   */
+  endpoint: string;
+  /**
+   * ECDH encryption keys from the browser PushSubscription payload, required to encrypt Web Push messages end-to-end.
+   */
+  keys: {
+    /**
+     * Client public P-256 ECDH key (Base64URL-encoded) from PushSubscription.keys.p256dh used by the server to encrypt push payloads.
+     */
+    p256dh: string;
+    /**
+     * Authentication secret (Base64URL-encoded 16-byte token) from PushSubscription.keys.auth required alongside p256dh for message encryption.
+     */
+    auth: string;
+  };
+  /**
+   * Human-readable name to help identify which device or browser owns this subscription (for example, "Work Laptop - Chrome").
+   */
+  deviceLabel?: string | null;
+  /**
+   * Raw browser User-Agent string captured when the subscription was registered, useful for troubleshooting device compatibility.
+   */
+  userAgent?: string | null;
+  /**
+   * When enabled, Web Push notifications are sent to this subscription. Automatically disabled when the user unsubscribes or the browser push service reports the endpoint has expired (HTTP 404/410).
+   */
+  active?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -6402,6 +6768,18 @@ export interface AiMessage {
     | boolean
     | null;
   metadata?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Validated PageContextV2 snapshot for audit trail and replays
+   */
+  pageContext?:
     | {
         [k: string]: unknown;
       }
@@ -6486,6 +6864,10 @@ export interface AiChangeProposal {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Intended goal or expected outcome of this proposed change
+   */
+  goal?: string | null;
   rationale?: string | null;
   requestedBy: string | User;
   conversation?: (string | null) | AiConversation;
@@ -6509,7 +6891,14 @@ export interface AiChangeProposal {
   allowedModes?: ('live' | 'draft' | 'staged')[] | null;
   executionMode?: ('live' | 'draft' | 'staged') | null;
   scheduledFor?: string | null;
+  /**
+   * Job ID for the scheduled apply task
+   */
   jobId?: string | null;
+  /**
+   * Job ID for the reminder task
+   */
+  reminderJobId?: string | null;
   confirmationCodeHash?: string | null;
   expiresAt?: string | null;
   revertOf?: (string | null) | AiChangeProposal;
@@ -6571,6 +6960,37 @@ export interface AiUsage {
   createdAt: string;
 }
 /**
+ * Tracks dismissed/snoozed state for AI suggestions per user
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-suggestions".
+ */
+export interface AiSuggestion {
+  id: string;
+  /**
+   * The user this suggestion state belongs to
+   */
+  user: string | User;
+  /**
+   * Stable signal key, e.g. "ecommerce.lowStock"
+   */
+  signalKey: string;
+  /**
+   * Hash of key + sorted evidence IDs + count bucket. When this changes, dismissed resets.
+   */
+  fingerprint: string;
+  /**
+   * User has dismissed this suggestion (hidden until fingerprint changes)
+   */
+  dismissed?: boolean | null;
+  /**
+   * If set, suggestion is hidden until this date
+   */
+  snoozedUntil?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -6590,14 +7010,6 @@ export interface Redirect {
       | ({
           relationTo: 'posts';
           value: string | Post;
-        } | null)
-      | ({
-          relationTo: 'projects';
-          value: string | Project;
-        } | null)
-      | ({
-          relationTo: 'courses';
-          value: string | Course;
         } | null);
     url?: string | null;
   };
@@ -6647,14 +7059,6 @@ export interface Search {
     | {
         relationTo: 'services';
         value: string | Service;
-      }
-    | {
-        relationTo: 'projects';
-        value: string | Project;
-      }
-    | {
-        relationTo: 'courses';
-        value: string | Course;
       };
   slug?: string | null;
   meta?: {
@@ -6675,9 +7079,149 @@ export interface Search {
   content?: string | null;
   contentEn?: string | null;
   contentAr?: string | null;
+  tags?: string | null;
   keywords?: string[] | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "exports".
+ */
+export interface Export {
+  id: string;
+  name?: string | null;
+  format: 'csv' | 'json';
+  limit?: number | null;
+  page?: number | null;
+  sort?: string | null;
+  sortOrder?: ('asc' | 'desc') | null;
+  locale?: ('all' | 'en' | 'ar') | null;
+  drafts?: ('yes' | 'no') | null;
+  selectionToUse?: ('currentSelection' | 'currentFilters' | 'all') | null;
+  fields?: string[] | null;
+  collectionSlug: string;
+  where?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "imports".
+ */
+export interface Import {
+  id: string;
+  collectionSlug: string;
+  importMode?: ('create' | 'update' | 'upsert') | null;
+  matchField?: string | null;
+  status?: ('pending' | 'completed' | 'partial' | 'failed') | null;
+  summary?: {
+    imported?: number | null;
+    updated?: number | null;
+    total?: number | null;
+    issues?: number | null;
+    issueDetails?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * API keys control which collections, resources, tools, and prompts MCP clients can access
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-mcp-api-keys".
+ */
+export interface PayloadMcpApiKey {
+  id: string;
+  /**
+   * The user that the API key is associated with.
+   */
+  user: string | User;
+  /**
+   * A useful label for the API key.
+   */
+  label?: string | null;
+  /**
+   * The purpose of the API key.
+   */
+  description?: string | null;
+  pages?: {
+    /**
+     * Allow clients to find pages.
+     */
+    find?: boolean | null;
+  };
+  posts?: {
+    /**
+     * Allow clients to find posts.
+     */
+    find?: boolean | null;
+  };
+  products?: {
+    /**
+     * Allow clients to find products.
+     */
+    find?: boolean | null;
+  };
+  services?: {
+    /**
+     * Allow clients to find services.
+     */
+    find?: boolean | null;
+  };
+  categories?: {
+    /**
+     * Allow clients to find categories.
+     */
+    find?: boolean | null;
+  };
+  settings?: {
+    /**
+     * Allow clients to find settings global.
+     */
+    find?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  enableAPIKey?: boolean | null;
+  apiKey?: string | null;
+  apiKeyIndex?: string | null;
+  hasAPIKey?: boolean | null;
+  collection: 'payload-mcp-api-keys';
 }
 /**
  * Auto-generated from Better Auth schema (session)
@@ -6727,6 +7271,23 @@ export interface Verification {
   identifier: string;
   value: string;
   expiresAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Auto-generated from Better Auth schema (twoFactor)
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "twoFactors".
+ */
+export interface TwoFactor {
+  id: string;
+  secret: string;
+  backupCodes: string;
+  user: string | User;
+  verified?: boolean | null;
+  failedVerificationCount?: number | null;
+  lockedUntil?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -6805,7 +7366,11 @@ export interface PayloadJob {
           | 'aiApplyProposal'
           | 'aiProposalReminder'
           | 'aiExpireProposals'
+          | 'aiCleanupHistory'
+          | 'aiComputeSuggestions'
           | 'aiIngestKnowledge'
+          | 'createCollectionExport'
+          | 'createCollectionImport'
           | 'schedulePublish';
         taskID: string;
         input?:
@@ -6846,7 +7411,11 @@ export interface PayloadJob {
         | 'aiApplyProposal'
         | 'aiProposalReminder'
         | 'aiExpireProposals'
+        | 'aiCleanupHistory'
+        | 'aiComputeSuggestions'
         | 'aiIngestKnowledge'
+        | 'createCollectionExport'
+        | 'createCollectionImport'
         | 'schedulePublish'
       )
     | null;
@@ -6887,6 +7456,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: string | Page;
+      } | null)
+    | ({
+        relationTo: 'page-templates';
+        value: string | PageTemplate;
       } | null)
     | ({
         relationTo: 'faqs';
@@ -7009,22 +7582,6 @@ export interface PayloadLockedDocument {
         value: string | BrowserAnalytic;
       } | null)
     | ({
-        relationTo: 'projects-media';
-        value: string | ProjectsMedia;
-      } | null)
-    | ({
-        relationTo: 'projects';
-        value: string | Project;
-      } | null)
-    | ({
-        relationTo: 'courses';
-        value: string | Course;
-      } | null)
-    | ({
-        relationTo: 'course-enrollments';
-        value: string | CourseEnrollment;
-      } | null)
-    | ({
         relationTo: 'transactions';
         value: string | Transaction;
       } | null)
@@ -7069,6 +7626,14 @@ export interface PayloadLockedDocument {
         value: string | ReservationHold;
       } | null)
     | ({
+        relationTo: 'coupons';
+        value: string | Coupon;
+      } | null)
+    | ({
+        relationTo: 'vouchers';
+        value: string | Voucher;
+      } | null)
+    | ({
         relationTo: 'social-likes';
         value: string | SocialLike;
       } | null)
@@ -7105,6 +7670,10 @@ export interface PayloadLockedDocument {
         value: string | Alert;
       } | null)
     | ({
+        relationTo: 'push-subscriptions';
+        value: string | PushSubscription;
+      } | null)
+    | ({
         relationTo: 'ai-conversations';
         value: string | AiConversation;
       } | null)
@@ -7133,6 +7702,10 @@ export interface PayloadLockedDocument {
         value: string | AiUsage;
       } | null)
     | ({
+        relationTo: 'ai-suggestions';
+        value: string | AiSuggestion;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: string | Redirect;
       } | null)
@@ -7157,6 +7730,10 @@ export interface PayloadLockedDocument {
         value: string | VariantOption;
       } | null)
     | ({
+        relationTo: 'payload-mcp-api-keys';
+        value: string | PayloadMcpApiKey;
+      } | null)
+    | ({
         relationTo: 'sessions';
         value: string | Session;
       } | null)
@@ -7169,14 +7746,23 @@ export interface PayloadLockedDocument {
         value: string | Verification;
       } | null)
     | ({
+        relationTo: 'twoFactors';
+        value: string | TwoFactor;
+      } | null)
+    | ({
         relationTo: 'payload-folders';
         value: string | FolderInterface;
       } | null);
   globalSlug?: string | null;
-  user: {
-    relationTo: 'users';
-    value: string | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: string | User;
+      }
+    | {
+        relationTo: 'payload-mcp-api-keys';
+        value: string | PayloadMcpApiKey;
+      };
   updatedAt: string;
   createdAt: string;
 }
@@ -7186,10 +7772,15 @@ export interface PayloadLockedDocument {
  */
 export interface PayloadPreference {
   id: string;
-  user: {
-    relationTo: 'users';
-    value: string | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: string | User;
+      }
+    | {
+        relationTo: 'payload-mcp-api-keys';
+        value: string | PayloadMcpApiKey;
+      };
   key?: string | null;
   value?:
     | {
@@ -7226,9 +7817,11 @@ export interface UsersSelect<T extends boolean = true> {
   agreed?: T;
   phoneNumber?: T;
   mustResetPassword?: T;
+  twoFactorEnabled?: T;
   resetPasswordToken?: T;
   resetPasswordTokenExpires?: T;
   categories?: T;
+  pageTemplate?: T;
   phone?: T;
   notes?: T;
   bookings?: T;
@@ -7244,6 +7837,7 @@ export interface UsersSelect<T extends boolean = true> {
   emailVerified?: T;
   image?: T;
   phoneNumberVerified?: T;
+  twoFactorPolicy?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -7275,21 +7869,44 @@ export interface NotificationPreferencesSelect<T extends boolean = true> {
   preferences?:
     | T
     | {
-        newsletterSignup?: T;
-        contactSubmitted?: T;
-        pagePublished?: T;
-        pageUnpublished?: T;
-        postPublished?: T;
-        postUnpublished?: T;
-        userCreated?: T;
-        userApproved?: T;
-        userDisapproved?: T;
-        userDeleted?: T;
-        transactionCompleted?: T;
-        transactionFailed?: T;
-        refundProcessed?: T;
-        subscriptionCreated?: T;
-        subscriptionCancelled?: T;
+        system_alert?: T;
+        transaction_completed?: T;
+        transaction_failed?: T;
+        order_placed?: T;
+        booking_created?: T;
+        booking_rescheduled?: T;
+        booking_cancelled?: T;
+        refund_raised?: T;
+        refund_processed?: T;
+        contact_submitted?: T;
+        user_created?: T;
+        user_deleted?: T;
+        testimonial_submitted?: T;
+        newsletter_signup?: T;
+        page_published?: T;
+        post_published?: T;
+        subscription_created?: T;
+        subscription_cancelled?: T;
+      };
+  categories?:
+    | T
+    | {
+        category?: T;
+        inApp?: T;
+        email?: T;
+        push?: T;
+        sms?: T;
+        whatsapp?: T;
+        telegram?: T;
+        id?: T;
+      };
+  quietHours?:
+    | T
+    | {
+        enabled?: T;
+        startHour?: T;
+        endHour?: T;
+        timezoneOffsetMinutes?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -7303,6 +7920,12 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        singlePost?: T | SinglePostBlockPropsSelect<T>;
+        singleProduct?: T | SingleProductBlockPropsSelect<T>;
+        singleService?: T | SingleServiceBlockPropsSelect<T>;
+        featureSpotlight?: T | FeatureSpotlightBlockPropsSelect<T>;
+        showcaseBento?: T | ShowcaseBentoBlockPropsSelect<T>;
+        featuredPost?: T | FeaturedPostBlockPropsSelect<T>;
         heroCarousel?: T | HeroCarouselBlockPropsSelect<T>;
         heroVideo?: T | HeroVideoBlockPropsSelect<T>;
         heroSplit?: T | HeroSplitBlockPropsSelect<T>;
@@ -7323,9 +7946,19 @@ export interface PagesSelect<T extends boolean = true> {
         login?: T | LoginBlockPropsSelect<T>;
         register?: T | RegisterBlockPropsSelect<T>;
         account?: T | AccountBlockPropsSelect<T>;
+        userDashboard?: T | UserDashboardBlockTypeSelect<T>;
+        orderList?: T | OrderListBlockTypeSelect<T>;
+        addressList?: T | AddressListBlockTypeSelect<T>;
+        notificationsList?: T | NotificationsListBlockTypeSelect<T>;
+        bookingsList?: T | BookingsListBlockTypeSelect<T>;
+        favouritesList?: T | FavouritesListBlockTypeSelect<T>;
+        reviewsList?: T | ReviewsListBlockPropsSelect<T>;
         profile?: T | ProfileBlockPropsSelect<T>;
         'forgot-password'?: T | ForgotPasswordBlockPropsSelect<T>;
         'reset-password'?: T | ResetPasswordBlockPropsSelect<T>;
+        'two-factor'?: T | TwoFactorBlockPropsSelect<T>;
+        'two-factor-setup'?: T | TwoFactorSetupBlockPropsSelect<T>;
+        accountSecurity?: T | AccountSecurityBlockPropsSelect<T>;
         checkout?: T | CheckoutBlockPropsSelect<T>;
         cart?: T | CartBlockPropsSelect<T>;
         postsList?: T | PostsListBlockPropsSelect<T>;
@@ -7343,7 +7976,6 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        bookingWizardPage?: T | BookingWizardPageBlockPropsSelect<T>;
         orderConfirmation?: T | OrderConfirmationBlockPropsSelect<T>;
         adsenseBlock?: T | AdsenseBlockPropsSelect<T>;
         subscriptionBlock?: T | SubscriptionBlockPropsSelect<T>;
@@ -7371,6 +8003,7 @@ export interface PagesSelect<T extends boolean = true> {
               alternateBgColor?: T;
               heading?: T;
               subheading?: T;
+              allowResourceSelection?: T;
               defaultService?: T;
               id?: T;
               blockName?: T;
@@ -7397,6 +8030,11 @@ export interface PagesSelect<T extends boolean = true> {
         productCategories?: T | ProductCategoriesBlockPropsSelect<T>;
         productPromoBanner?: T | ProductPromoBannerBlockPropsSelect<T>;
         singleProductHero?: T | SingleProductHeroBlockPropsSelect<T>;
+        notFound?: T | NotFoundBlockPropsSelect<T>;
+        offline?: T | OfflineBlockPropsSelect<T>;
+        publicProfile?: T | PublicProfileBlockPropsSelect<T>;
+        taxBreakdown?: T | TaxBreakdownBlockPropsSelect<T>;
+        newsletterUnsubscribe?: T | NewsletterUnsubscribeBlockPropsSelect<T>;
       };
   meta?:
     | T
@@ -7412,6 +8050,217 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SinglePostBlockProps_select".
+ */
+export interface SinglePostBlockPropsSelect<T extends boolean = true> {
+  post?: T;
+  showRelatedPosts?: T;
+  showReviews?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SingleProductBlockProps_select".
+ */
+export interface SingleProductBlockPropsSelect<T extends boolean = true> {
+  product?: T;
+  showRelatedProducts?: T;
+  showReviews?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SingleServiceBlockProps_select".
+ */
+export interface SingleServiceBlockPropsSelect<T extends boolean = true> {
+  service?: T;
+  showReviews?: T;
+  allowResourceSelection?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeatureSpotlightBlockProps_select".
+ */
+export interface FeatureSpotlightBlockPropsSelect<T extends boolean = true> {
+  surfaceVariant?: T;
+  mediaPosition?: T;
+  alternateBgColor?: T;
+  badge?: T;
+  title?: T;
+  titleHighlight?: T;
+  description?: T;
+  highlights?:
+    | T
+    | {
+        icon?: T;
+        text?: T;
+        id?: T;
+      };
+  media?:
+    | T
+    | {
+        image?: T;
+        fit?: T;
+      };
+  mediaCaption?: T;
+  primaryButton?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        variant?: T;
+        size?: T;
+        bgColour?: T;
+        textColour?: T;
+        icon?:
+          | T
+          | {
+              name?: T;
+            };
+        iconPosition?: T;
+      };
+  secondaryButton?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        variant?: T;
+        size?: T;
+        bgColour?: T;
+        textColour?: T;
+        icon?:
+          | T
+          | {
+              name?: T;
+            };
+        iconPosition?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShowcaseBentoBlockProps_select".
+ */
+export interface ShowcaseBentoBlockPropsSelect<T extends boolean = true> {
+  surfaceVariant?: T;
+  layoutMode?: T;
+  alternateBgColor?: T;
+  badge?: T;
+  title?: T;
+  subtitle?: T;
+  items?:
+    | T
+    | {
+        tag?: T;
+        span?: T;
+        title?: T;
+        description?: T;
+        image?:
+          | T
+          | {
+              image?: T;
+              fit?: T;
+            };
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  primaryButton?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        variant?: T;
+        size?: T;
+        bgColour?: T;
+        textColour?: T;
+        icon?:
+          | T
+          | {
+              name?: T;
+            };
+        iconPosition?: T;
+      };
+  secondaryButton?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        variant?: T;
+        size?: T;
+        bgColour?: T;
+        textColour?: T;
+        icon?:
+          | T
+          | {
+              name?: T;
+            };
+        iconPosition?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturedPostBlockProps_select".
+ */
+export interface FeaturedPostBlockPropsSelect<T extends boolean = true> {
+  alternateBgColor?: T;
+  badge?: T;
+  sectionTitle?: T;
+  post?: T;
+  image?:
+    | T
+    | {
+        image?: T;
+        fit?: T;
+      };
+  ctaLabel?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -7555,8 +8404,23 @@ export interface HeroSplitBlockPropsSelect<T extends boolean = true> {
         image?: T;
         fit?: T;
       };
+  showRating?: T;
+  rating?: T;
   ratingScore?: T;
+  trustCountBadge?: T;
   trustText?: T;
+  trustAvatars?:
+    | T
+    | {
+        image?:
+          | T
+          | {
+              image?: T;
+              fit?: T;
+            };
+        alt?: T;
+        id?: T;
+      };
   floatingStatValue?: T;
   floatingStatLabel?: T;
   primaryButton?:
@@ -7902,7 +8766,12 @@ export interface FeatureCardsGridBlockPropsSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         badge?: T;
-        image?: T;
+        image?:
+          | T
+          | {
+              image?: T;
+              fit?: T;
+            };
         link?:
           | T
           | {
@@ -8153,7 +9022,12 @@ export interface ContactBlockPropsSelect<T extends boolean = true> {
 export interface LoginBlockPropsSelect<T extends boolean = true> {
   title?: T;
   description?: T;
-  backgroundImage?: T;
+  backgroundImage?:
+    | T
+    | {
+        image?: T;
+        fit?: T;
+      };
   submitButton?: T;
   id?: T;
   blockName?: T;
@@ -8165,7 +9039,12 @@ export interface LoginBlockPropsSelect<T extends boolean = true> {
 export interface RegisterBlockPropsSelect<T extends boolean = true> {
   title?: T;
   description?: T;
-  backgroundImage?: T;
+  backgroundImage?:
+    | T
+    | {
+        image?: T;
+        fit?: T;
+      };
   submitButton?: T;
   agreementLabel?: T;
   termsLink?:
@@ -8176,6 +9055,9 @@ export interface RegisterBlockPropsSelect<T extends boolean = true> {
         reference?: T;
         url?: T;
       };
+  assignedRole?: T;
+  assignedRoleConfirmed?: T;
+  assignedRoleConfirmationToken?: T;
   id?: T;
   blockName?: T;
 }
@@ -8257,6 +9139,15 @@ export interface AccountBlockPropsSelect<T extends boolean = true> {
         reference?: T;
         url?: T;
       };
+  showSecurity?: T;
+  securityLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+      };
   showBookAppointment?: T;
   bookAppointmentLink?:
     | T
@@ -8276,6 +9167,82 @@ export interface AccountBlockPropsSelect<T extends boolean = true> {
         url?: T;
       };
   showGamification?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UserDashboardBlockType_select".
+ */
+export interface UserDashboardBlockTypeSelect<T extends boolean = true> {
+  enableEcommerce?: T;
+  enableBookings?: T;
+  showSecurity?: T;
+  securityLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OrderListBlockType_select".
+ */
+export interface OrderListBlockTypeSelect<T extends boolean = true> {
+  enableEcommerce?: T;
+  enableBookings?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AddressListBlockType_select".
+ */
+export interface AddressListBlockTypeSelect<T extends boolean = true> {
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NotificationsListBlockType_select".
+ */
+export interface NotificationsListBlockTypeSelect<T extends boolean = true> {
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BookingsListBlockType_select".
+ */
+export interface BookingsListBlockTypeSelect<T extends boolean = true> {
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FavouritesListBlockType_select".
+ */
+export interface FavouritesListBlockTypeSelect<T extends boolean = true> {
+  layout?: T;
+  columns?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReviewsListBlockProps_select".
+ */
+export interface ReviewsListBlockPropsSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  showStats?: T;
+  showTargetLinks?: T;
+  allowDelete?: T;
   id?: T;
   blockName?: T;
 }
@@ -8304,6 +9271,56 @@ export interface ForgotPasswordBlockPropsSelect<T extends boolean = true> {
  */
 export interface ResetPasswordBlockPropsSelect<T extends boolean = true> {
   title?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TwoFactorBlockProps_select".
+ */
+export interface TwoFactorBlockPropsSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  verifyButtonLabel?: T;
+  variant?: T;
+  backgroundImage?:
+    | T
+    | {
+        image?: T;
+        fit?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TwoFactorSetupBlockProps_select".
+ */
+export interface TwoFactorSetupBlockPropsSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  continueButtonLabel?: T;
+  variant?: T;
+  backgroundImage?:
+    | T
+    | {
+        image?: T;
+        fit?: T;
+      };
+  showBackupCodesWarning?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AccountSecurityBlockProps_select".
+ */
+export interface AccountSecurityBlockPropsSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  enableButtonLabel?: T;
+  showBackToAccount?: T;
+  allowBackupCodeRegeneration?: T;
   id?: T;
   blockName?: T;
 }
@@ -8544,31 +9561,6 @@ export interface SearchResultsBlockPropsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "BookingWizardPageBlockProps_select".
- */
-export interface BookingWizardPageBlockPropsSelect<T extends boolean = true> {
-  title?: T;
-  subtitle?: T;
-  steps?: T;
-  allowServiceSelection?: T;
-  showStepIndicator?: T;
-  showSummaryPanel?: T;
-  confirmationSlug?: T;
-  checkoutSlug?: T;
-  stepLabels?:
-    | T
-    | {
-        service?: T;
-        dateTime?: T;
-        details?: T;
-        payment?: T;
-        summary?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "OrderConfirmationBlockProps_select".
  */
 export interface OrderConfirmationBlockPropsSelect<T extends boolean = true> {
@@ -8583,11 +9575,10 @@ export interface OrderConfirmationBlockPropsSelect<T extends boolean = true> {
   failTitle?: T;
   subtitle?: T;
   failMessage?: T;
-  servicesSlug?: T;
-  productsSlug?: T;
   homeSlug?: T;
-  bookingsSlug?: T;
   ordersSlug?: T;
+  bookingsSlug?: T;
+  servicesSlug?: T;
   id?: T;
   blockName?: T;
 }
@@ -8611,6 +9602,9 @@ export interface SubscriptionBlockPropsSelect<T extends boolean = true> {
   alternateBgColor?: T;
   title?: T;
   description?: T;
+  enableNameField?: T;
+  enableCategorySelection?: T;
+  categories?: T;
   id?: T;
   blockName?: T;
 }
@@ -8776,6 +9770,199 @@ export interface SingleProductHeroBlockPropsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NotFoundBlockProps_select".
+ */
+export interface NotFoundBlockPropsSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  image?: T;
+  buttonLabel?: T;
+  buttonLink?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OfflineBlockProps_select".
+ */
+export interface OfflineBlockPropsSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  image?: T;
+  buttonLabel?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PublicProfileBlockProps_select".
+ */
+export interface PublicProfileBlockPropsSelect<T extends boolean = true> {
+  showBadges?: T;
+  showActivity?: T;
+  showBio?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaxBreakdownBlockProps_select".
+ */
+export interface TaxBreakdownBlockPropsSelect<T extends boolean = true> {
+  title?: T;
+  showTaxId?: T;
+  showInclusiveLabel?: T;
+  style?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsletterUnsubscribeBlockProps_select".
+ */
+export interface NewsletterUnsubscribeBlockPropsSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  manageNotificationsLabel?: T;
+  contactSupportLabel?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-templates_select".
+ */
+export interface PageTemplatesSelect<T extends boolean = true> {
+  title?: T;
+  collectionSlug?: T;
+  onSlug?: T;
+  isDefault?: T;
+  publishedAt?: T;
+  layout?:
+    | T
+    | {
+        singlePost?: T | SinglePostBlockPropsSelect<T>;
+        singleProduct?: T | SingleProductBlockPropsSelect<T>;
+        singleService?: T | SingleServiceBlockPropsSelect<T>;
+        featureSpotlight?: T | FeatureSpotlightBlockPropsSelect<T>;
+        showcaseBento?: T | ShowcaseBentoBlockPropsSelect<T>;
+        featuredPost?: T | FeaturedPostBlockPropsSelect<T>;
+        heroCarousel?: T | HeroCarouselBlockPropsSelect<T>;
+        heroVideo?: T | HeroVideoBlockPropsSelect<T>;
+        heroSplit?: T | HeroSplitBlockPropsSelect<T>;
+        heroLeadCapture?: T | HeroLeadCaptureBlockPropsSelect<T>;
+        pageHeader?: T | PageHeaderBlockPropsSelect<T>;
+        sectionNav?: T | SectionNavBlockPropsSelect<T>;
+        imageText?: T | ImageTextBlockPropsSelect<T>;
+        ctaBanner?: T | CTABannerBlockPropsSelect<T>;
+        faq?: T | FAQBlockPropsSelect<T>;
+        featureCardsGrid?: T | FeatureCardsGridBlockPropsSelect<T>;
+        statsBlock?: T | StatsBlockPropsSelect<T>;
+        testimonialsBlock?: T | TestimonialsBlockPropsSelect<T>;
+        pricingTable?: T | PricingTableBlockPropsSelect<T>;
+        comparisonTable?: T | ComparisonTableBlockPropsSelect<T>;
+        processSteps?: T | ProcessStepsBlockPropsSelect<T>;
+        teamBlock?: T | TeamBlockPropsSelect<T>;
+        contactBlock?: T | ContactBlockPropsSelect<T>;
+        login?: T | LoginBlockPropsSelect<T>;
+        register?: T | RegisterBlockPropsSelect<T>;
+        account?: T | AccountBlockPropsSelect<T>;
+        userDashboard?: T | UserDashboardBlockTypeSelect<T>;
+        orderList?: T | OrderListBlockTypeSelect<T>;
+        addressList?: T | AddressListBlockTypeSelect<T>;
+        notificationsList?: T | NotificationsListBlockTypeSelect<T>;
+        bookingsList?: T | BookingsListBlockTypeSelect<T>;
+        favouritesList?: T | FavouritesListBlockTypeSelect<T>;
+        reviewsList?: T | ReviewsListBlockPropsSelect<T>;
+        profile?: T | ProfileBlockPropsSelect<T>;
+        'forgot-password'?: T | ForgotPasswordBlockPropsSelect<T>;
+        'reset-password'?: T | ResetPasswordBlockPropsSelect<T>;
+        'two-factor'?: T | TwoFactorBlockPropsSelect<T>;
+        'two-factor-setup'?: T | TwoFactorSetupBlockPropsSelect<T>;
+        accountSecurity?: T | AccountSecurityBlockPropsSelect<T>;
+        checkout?: T | CheckoutBlockPropsSelect<T>;
+        cart?: T | CartBlockPropsSelect<T>;
+        postsList?: T | PostsListBlockPropsSelect<T>;
+        productsList?: T | ProductsListBlockPropsSelect<T>;
+        orderHistory?: T | OrderHistoryBlockPropsSelect<T>;
+        orderDetail?: T | OrderDetailBlockPropsSelect<T>;
+        favouriteProducts?: T | FavouriteProductsBlockPropsSelect<T>;
+        bookingHistory?: T | BookingHistoryBlockPropsSelect<T>;
+        bookingDetail?: T | BookingDetailBlockPropsSelect<T>;
+        servicesList?: T | ServicesListBlockPropsSelect<T>;
+        searchResults?: T | SearchResultsBlockPropsSelect<T>;
+        submitTestimonial?:
+          | T
+          | {
+              id?: T;
+              blockName?: T;
+            };
+        orderConfirmation?: T | OrderConfirmationBlockPropsSelect<T>;
+        adsenseBlock?: T | AdsenseBlockPropsSelect<T>;
+        subscriptionBlock?: T | SubscriptionBlockPropsSelect<T>;
+        formBlock?: T | FormBlockSelect<T>;
+        logoCards?: T | LogoCardsBlockPropsSelect<T>;
+        richTextEditor?: T | RichTextEditorBlockSelect<T>;
+        maintenance?: T | MaintenanceBlockPropsSelect<T>;
+        'services-grid'?:
+          | T
+          | {
+              alternateBgColor?: T;
+              heading?: T;
+              subheading?: T;
+              mode?: T;
+              limit?: T;
+              featuredServices?: T;
+              columns?: T;
+              showViewAll?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'booking-wizard'?:
+          | T
+          | {
+              alternateBgColor?: T;
+              heading?: T;
+              subheading?: T;
+              allowResourceSelection?: T;
+              defaultService?: T;
+              id?: T;
+              blockName?: T;
+            };
+        'featured-service'?:
+          | T
+          | {
+              alternateBgColor?: T;
+              service?: T;
+              customHeading?: T;
+              customTagline?: T;
+              highlightBadge?: T;
+              benefits?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              layout?: T;
+              id?: T;
+              blockName?: T;
+            };
+        featuredProducts?: T | FeaturedProductsBlockPropsSelect<T>;
+        productCategories?: T | ProductCategoriesBlockPropsSelect<T>;
+        productPromoBanner?: T | ProductPromoBannerBlockPropsSelect<T>;
+        singleProductHero?: T | SingleProductHeroBlockPropsSelect<T>;
+        notFound?: T | NotFoundBlockPropsSelect<T>;
+        offline?: T | OfflineBlockPropsSelect<T>;
+        publicProfile?: T | PublicProfileBlockPropsSelect<T>;
+        taxBreakdown?: T | TaxBreakdownBlockPropsSelect<T>;
+        newsletterUnsubscribe?: T | NewsletterUnsubscribeBlockPropsSelect<T>;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faqs_select".
  */
 export interface FaqsSelect<T extends boolean = true> {
@@ -8814,6 +10001,7 @@ export interface PostsSelect<T extends boolean = true> {
   readingTime?: T;
   generateSlug?: T;
   slug?: T;
+  pageTemplate?: T;
   social?:
     | T
     | {
@@ -9099,6 +10287,7 @@ export interface NewslettersSelect<T extends boolean = true> {
  */
 export interface SubscribersSelect<T extends boolean = true> {
   email?: T;
+  name?: T;
   subscribedAt?: T;
   status?: T;
   categories?: T;
@@ -9147,6 +10336,7 @@ export interface BadgesSelect<T extends boolean = true> {
   operator?: T;
   targetValue?: T;
   period?: T;
+  targetId?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
@@ -9178,6 +10368,7 @@ export interface UserActivityLogsSelect<T extends boolean = true> {
   activityKey?: T;
   value?: T;
   metadata?: T;
+  dedupeKey?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -9232,30 +10423,42 @@ export interface ServiceMediaSelect<T extends boolean = true> {
  */
 export interface ProductsSelect<T extends boolean = true> {
   pricing?: T;
+  sellThisProduct?: T;
   title?: T;
   slug?: T;
   shortDescription?: T;
+  pageTemplate?: T;
   description?: T;
   categories?: T;
   tags?: T;
   thumbnail?: T;
   gallery?: T;
+  isSubscription?: T;
+  subscriptionInterval?: T;
   shippable?: T;
   shippingRule?: T;
   allowedShippingZones?: T;
+  excludedShippingZones?: T;
+  hasSpecialDelivery?: T;
+  specialDeliveryType?: T;
+  specialDeliveryTitle?: T;
+  specialDeliveryPrice?: T;
+  specialDeliveryDays?: T;
+  specialDeliveryDescription?: T;
+  specialDeliveryExclusive?: T;
   inventory?: T;
   enableVariants?: T;
   variantTypes?: T;
   variants?: T;
+  priceInGBPEnabled?: T;
+  priceInGBP?: T;
+  compareAtPriceInGBP?: T;
   priceInUSDEnabled?: T;
   priceInUSD?: T;
   compareAtPriceInUSD?: T;
   priceInEUREnabled?: T;
   priceInEUR?: T;
   compareAtPriceInEUR?: T;
-  priceInGBPEnabled?: T;
-  priceInGBP?: T;
-  compareAtPriceInGBP?: T;
   priceInSAREnabled?: T;
   priceInSAR?: T;
   compareAtPriceInSAR?: T;
@@ -9379,6 +10582,10 @@ export interface OrdersSelect<T extends boolean = true> {
   status?: T;
   amount?: T;
   currency?: T;
+  orderType?: T;
+  subscription?: T;
+  reservation?: T;
+  service?: T;
   deliveryMethod?:
     | T
     | {
@@ -9389,6 +10596,9 @@ export interface OrdersSelect<T extends boolean = true> {
         deliveryCost?: T;
         freeDeliveryApplied?: T;
       };
+  taxAmount?: T;
+  couponCode?: T;
+  discountAmount?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -9423,6 +10633,7 @@ export interface VariantTypesSelect<T extends boolean = true> {
   name?: T;
   options?: T;
   displayType?: T;
+  adminTitle?: T;
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
@@ -9548,271 +10759,6 @@ export interface BrowserAnalyticsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects-media_select".
- */
-export interface ProjectsMediaSelect<T extends boolean = true> {
-  alt?: T;
-  caption?: T;
-  prefix?: T;
-  _objectKey?: T;
-  folder?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects_select".
- */
-export interface ProjectsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  status?: T;
-  clientPhone?: T;
-  parent?: T;
-  breadcrumbs?:
-    | T
-    | {
-        doc?: T;
-        url?: T;
-        label?: T;
-        id?: T;
-      };
-  categories?: T;
-  location?: T;
-  currency?: T;
-  budget?: T;
-  accentColor?: T;
-  projectIcon?:
-    | T
-    | {
-        name?: T;
-      };
-  coverImage?:
-    | T
-    | {
-        image?: T;
-        fit?: T;
-      };
-  projectLink?:
-    | T
-    | {
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
-            };
-        variant?: T;
-        size?: T;
-        bgColour?: T;
-        textColour?: T;
-        icon?:
-          | T
-          | {
-              name?: T;
-            };
-        iconPosition?: T;
-      };
-  summary?: T;
-  projectMedia?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
-  social?:
-    | T
-    | {
-        likesCount?: T;
-        favouritesCount?: T;
-        ratingsCount?: T;
-        ratingsAverage?: T;
-        reviewsCount?: T;
-        sharesCount?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "courses_select".
- */
-export interface CoursesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  status?: T;
-  level?: T;
-  maxSeats?: T;
-  enrolledCount?: T;
-  instructorName?: T;
-  durationHours?: T;
-  categories?: T;
-  coverImage?:
-    | T
-    | {
-        image?: T;
-        fit?: T;
-      };
-  summary?: T;
-  syllabus?:
-    | T
-    | {
-        moduleTitle?: T;
-        durationMinutes?: T;
-        description?: T;
-        id?: T;
-      };
-  shippable?: T;
-  requiresShipping?: T;
-  taxable?: T;
-  priceInUSDEnabled?: T;
-  priceInUSD?: T;
-  compareAtPriceInUSD?: T;
-  priceInEUREnabled?: T;
-  priceInEUR?: T;
-  compareAtPriceInEUR?: T;
-  priceInGBPEnabled?: T;
-  priceInGBP?: T;
-  compareAtPriceInGBP?: T;
-  priceInSAREnabled?: T;
-  priceInSAR?: T;
-  compareAtPriceInSAR?: T;
-  priceInAEDEnabled?: T;
-  priceInAED?: T;
-  compareAtPriceInAED?: T;
-  priceInKWDEnabled?: T;
-  priceInKWD?: T;
-  compareAtPriceInKWD?: T;
-  priceInQAREnabled?: T;
-  priceInQAR?: T;
-  compareAtPriceInQAR?: T;
-  priceInBHDEnabled?: T;
-  priceInBHD?: T;
-  compareAtPriceInBHD?: T;
-  priceInOMREnabled?: T;
-  priceInOMR?: T;
-  compareAtPriceInOMR?: T;
-  priceInJODEnabled?: T;
-  priceInJOD?: T;
-  compareAtPriceInJOD?: T;
-  priceInEGPEnabled?: T;
-  priceInEGP?: T;
-  compareAtPriceInEGP?: T;
-  priceInCADEnabled?: T;
-  priceInCAD?: T;
-  compareAtPriceInCAD?: T;
-  priceInAUDEnabled?: T;
-  priceInAUD?: T;
-  compareAtPriceInAUD?: T;
-  priceInJPYEnabled?: T;
-  priceInJPY?: T;
-  compareAtPriceInJPY?: T;
-  priceInTRYEnabled?: T;
-  priceInTRY?: T;
-  compareAtPriceInTRY?: T;
-  priceInCHFEnabled?: T;
-  priceInCHF?: T;
-  compareAtPriceInCHF?: T;
-  priceInCNYEnabled?: T;
-  priceInCNY?: T;
-  compareAtPriceInCNY?: T;
-  priceInSEKEnabled?: T;
-  priceInSEK?: T;
-  compareAtPriceInSEK?: T;
-  priceInNZDEnabled?: T;
-  priceInNZD?: T;
-  compareAtPriceInNZD?: T;
-  priceInSGDEnabled?: T;
-  priceInSGD?: T;
-  compareAtPriceInSGD?: T;
-  priceInHKDEnabled?: T;
-  priceInHKD?: T;
-  compareAtPriceInHKD?: T;
-  priceInNOKEnabled?: T;
-  priceInNOK?: T;
-  compareAtPriceInNOK?: T;
-  priceInKRWEnabled?: T;
-  priceInKRW?: T;
-  compareAtPriceInKRW?: T;
-  priceInINREnabled?: T;
-  priceInINR?: T;
-  compareAtPriceInINR?: T;
-  priceInRUBEnabled?: T;
-  priceInRUB?: T;
-  compareAtPriceInRUB?: T;
-  priceInZAREnabled?: T;
-  priceInZAR?: T;
-  compareAtPriceInZAR?: T;
-  priceInBRLEnabled?: T;
-  priceInBRL?: T;
-  compareAtPriceInBRL?: T;
-  priceInMXNEnabled?: T;
-  priceInMXN?: T;
-  compareAtPriceInMXN?: T;
-  priceInDKKEnabled?: T;
-  priceInDKK?: T;
-  compareAtPriceInDKK?: T;
-  priceInMYREnabled?: T;
-  priceInMYR?: T;
-  compareAtPriceInMYR?: T;
-  priceInIDREnabled?: T;
-  priceInIDR?: T;
-  compareAtPriceInIDR?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
-  social?:
-    | T
-    | {
-        likesCount?: T;
-        favouritesCount?: T;
-        ratingsCount?: T;
-        ratingsAverage?: T;
-        reviewsCount?: T;
-        sharesCount?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "course-enrollments_select".
- */
-export interface CourseEnrollmentsSelect<T extends boolean = true> {
-  course?: T;
-  student?: T;
-  studentEmail?: T;
-  status?: T;
-  amountPaid?: T;
-  currency?: T;
-  order?: T;
-  transaction?: T;
-  enrolledAt?: T;
-  revokedAt?: T;
-  refundId?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "transactions_select".
  */
 export interface TransactionsSelect<T extends boolean = true> {
@@ -9840,10 +10786,15 @@ export interface TransactionsSelect<T extends boolean = true> {
  */
 export interface SubscriptionsSelect<T extends boolean = true> {
   stripeSubscriptionId?: T;
+  stripeCustomerId?: T;
+  subscriptionKey?: T;
+  product?: T;
+  order?: T;
   referenceId?: T;
   mollieSubscriptionId?: T;
   mollieCustomerId?: T;
   user?: T;
+  guestEmail?: T;
   status?: T;
   amount?: T;
   currency?: T;
@@ -9927,6 +10878,7 @@ export interface DeletionLogsSelect<T extends boolean = true> {
 export interface ServicesSelect<T extends boolean = true> {
   name?: T;
   businessType?: T;
+  category?: T;
   featured?: T;
   badge?: T;
   thumbnail?: T;
@@ -9941,8 +10893,6 @@ export interface ServicesSelect<T extends boolean = true> {
   allowGuestBooking?: T;
   minGuests?: T;
   maxGuests?: T;
-  price?: T;
-  currency?: T;
   paymentRequirement?: T;
   depositType?: T;
   depositAmount?: T;
@@ -10043,8 +10993,10 @@ export interface ServicesSelect<T extends boolean = true> {
   compareAtPriceInIDR?: T;
   resources?: T;
   requiredResources?: T;
+  slug?: T;
   active?: T;
   pricing?: T;
+  pageTemplate?: T;
   social?:
     | T
     | {
@@ -10147,7 +11099,10 @@ export interface ReservationsSelect<T extends boolean = true> {
         id?: T;
       };
   idempotencyKey?: T;
+  bookingReference?: T;
+  order?: T;
   paymentStatus?: T;
+  currency?: T;
   amountPaid?: T;
   remainingBalance?: T;
   transactionReference?: T;
@@ -10169,6 +11124,59 @@ export interface ReservationHoldsSelect<T extends boolean = true> {
   expiresAt?: T;
   token?: T;
   customer?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coupons_select".
+ */
+export interface CouponsSelect<T extends boolean = true> {
+  code?: T;
+  type?: T;
+  value?: T;
+  minOrderAmount?: T;
+  isActive?: T;
+  startsAt?: T;
+  expiresAt?: T;
+  maxUses?: T;
+  usedCount?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vouchers_select".
+ */
+export interface VouchersSelect<T extends boolean = true> {
+  code?: T;
+  currencies?:
+    | T
+    | {
+        currency?: T;
+        initialValue?: T;
+        remainingBalance?: T;
+        id?: T;
+      };
+  isActive?: T;
+  isUsed?: T;
+  startsAt?: T;
+  expiresAt?: T;
+  user?: T;
+  redeemedBy?: T;
+  redemptionHistory?:
+    | T
+    | {
+        amount?: T;
+        currency?: T;
+        redeemedAt?: T;
+        orderCollection?: T;
+        orderId?: T;
+        redeemedBy?: T;
+        balancesBefore?: T;
+        balancesAfter?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -10313,6 +11321,25 @@ export interface AlertsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions_select".
+ */
+export interface PushSubscriptionsSelect<T extends boolean = true> {
+  user?: T;
+  endpoint?: T;
+  keys?:
+    | T
+    | {
+        p256dh?: T;
+        auth?: T;
+      };
+  deviceLabel?: T;
+  userAgent?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ai-conversations_select".
  */
 export interface AiConversationsSelect<T extends boolean = true> {
@@ -10335,6 +11362,7 @@ export interface AiMessagesSelect<T extends boolean = true> {
   role?: T;
   parts?: T;
   metadata?: T;
+  pageContext?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -10363,6 +11391,7 @@ export interface AiChangeProposalsSelect<T extends boolean = true> {
         result?: T;
         id?: T;
       };
+  goal?: T;
   rationale?: T;
   requestedBy?: T;
   conversation?: T;
@@ -10381,6 +11410,7 @@ export interface AiChangeProposalsSelect<T extends boolean = true> {
   executionMode?: T;
   scheduledFor?: T;
   jobId?: T;
+  reminderJobId?: T;
   confirmationCodeHash?: T;
   expiresAt?: T;
   revertOf?: T;
@@ -10426,6 +11456,19 @@ export interface AiKnowledgeChunksSelect<T extends boolean = true> {
  * via the `definition` "ai-usage_select".
  */
 export interface AiUsageSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-suggestions_select".
+ */
+export interface AiSuggestionsSelect<T extends boolean = true> {
+  user?: T;
+  signalKey?: T;
+  fingerprint?: T;
+  dismissed?: T;
+  snoozedUntil?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -10653,6 +11696,7 @@ export interface SearchSelect<T extends boolean = true> {
   content?: T;
   contentEn?: T;
   contentAr?: T;
+  tags?: T;
   keywords?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -10662,18 +11706,19 @@ export interface SearchSelect<T extends boolean = true> {
  * via the `definition` "variants_select".
  */
 export interface VariantsSelect<T extends boolean = true> {
+  hiddenByVariantTypes?: T;
   image?: T;
   pricing?: T;
   title?: T;
   product?: T;
   options?: T;
   inventory?: T;
+  priceInGBPEnabled?: T;
+  priceInGBP?: T;
   priceInUSDEnabled?: T;
   priceInUSD?: T;
   priceInEUREnabled?: T;
   priceInEUR?: T;
-  priceInGBPEnabled?: T;
-  priceInGBP?: T;
   priceInSAREnabled?: T;
   priceInSAR?: T;
   priceInAEDEnabled?: T;
@@ -10732,8 +11777,6 @@ export interface VariantsSelect<T extends boolean = true> {
   priceInIDR?: T;
   updatedAt?: T;
   createdAt?: T;
-  deletedAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -10749,6 +11792,110 @@ export interface VariantOptionsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "exports_select".
+ */
+export interface ExportsSelect<T extends boolean = true> {
+  name?: T;
+  format?: T;
+  limit?: T;
+  page?: T;
+  sort?: T;
+  sortOrder?: T;
+  locale?: T;
+  drafts?: T;
+  selectionToUse?: T;
+  fields?: T;
+  collectionSlug?: T;
+  where?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "imports_select".
+ */
+export interface ImportsSelect<T extends boolean = true> {
+  collectionSlug?: T;
+  importMode?: T;
+  matchField?: T;
+  status?: T;
+  summary?:
+    | T
+    | {
+        imported?: T;
+        updated?: T;
+        total?: T;
+        issues?: T;
+        issueDetails?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-mcp-api-keys_select".
+ */
+export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
+  user?: T;
+  label?: T;
+  description?: T;
+  pages?:
+    | T
+    | {
+        find?: T;
+      };
+  posts?:
+    | T
+    | {
+        find?: T;
+      };
+  products?:
+    | T
+    | {
+        find?: T;
+      };
+  services?:
+    | T
+    | {
+        find?: T;
+      };
+  categories?:
+    | T
+    | {
+        find?: T;
+      };
+  settings?:
+    | T
+    | {
+        find?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  enableAPIKey?: T;
+  apiKey?: T;
+  apiKeyIndex?: T;
+  hasAPIKey?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -10789,6 +11936,20 @@ export interface VerificationsSelect<T extends boolean = true> {
   identifier?: T;
   value?: T;
   expiresAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "twoFactors_select".
+ */
+export interface TwoFactorsSelect<T extends boolean = true> {
+  secret?: T;
+  backupCodes?: T;
+  user?: T;
+  verified?: T;
+  failedVerificationCount?: T;
+  lockedUntil?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -10883,21 +12044,111 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Theme {
   id: string;
   colors: {
+    /**
+     * Pick a ready-made palette or switch to Custom to define your own Light & Dark theme colors.
+     */
     mode: 'custom' | 'preset';
     preset?: string | null;
+    /**
+     * Customize colors separately for Light Theme and Dark Theme. Pick a swatch or type a hex code (e.g. #2563EB). Dark Theme fields are optional — leaving them empty auto-adapts from your Light Theme colors.
+     */
     custom?: {
+      /**
+       * Light Mode — Used for main buttons, active navigation states, focus rings, key highlights, and default Header/Footer brand chrome.
+       */
       primary: string;
+      /**
+       * Light Mode — Used for secondary buttons, supporting UI controls, badges, and subtle interactive elements.
+       */
       secondary: string;
+      /**
+       * Light Mode — Used for text links, hover highlights, active sidebar items, and special callout accents.
+       */
       accent: string;
+      /**
+       * Light Mode — Main canvas background behind all pages and layout sections.
+       */
       background: string;
+      /**
+       * Light Mode — Background for cards, modals, popovers, dropdown menus, sidebars, and muted panels.
+       */
       surface: string;
+      /**
+       * Light Mode — Main headings, body paragraphs, card titles, and primary readable copy.
+       */
       textPrimary: string;
+      /**
+       * Light Mode — Subtitles, captions, helper text, metadata, timestamps, and placeholders.
+       */
       textSecondary: string;
+      /**
+       * Light Mode — Hairline outlines on cards, tables, section dividers, and form input fields.
+       */
       border: string;
+      /**
+       * Light Mode — Optional override for the top navigation bar background. Leave empty to auto-derive from Primary Color.
+       */
       headerBg?: string | null;
+      /**
+       * Light Mode — Optional override for navigation links and icons in the header. Leave empty for automatic high-contrast ink.
+       */
       headerText?: string | null;
+      /**
+       * Light Mode — Optional override for the page footer background. Leave empty to match the derived Header chrome.
+       */
       footerBg?: string | null;
+      /**
+       * Light Mode — Optional override for links, labels, and icons in the footer. Leave empty for automatic high-contrast ink.
+       */
       footerText?: string | null;
+      /**
+       * Dark Mode — Main buttons, active states, and highlights on dark backgrounds. Use a lighter/brighter shade for strong contrast. Auto-adapts if empty.
+       */
+      darkPrimary?: string | null;
+      /**
+       * Dark Mode — Secondary buttons, supporting UI controls, and badges. Defaults to dark slate (#27272A) if empty.
+       */
+      darkSecondary?: string | null;
+      /**
+       * Dark Mode — Links, focus rings, hover highlights, and active sidebar accents. Reuses Light Accent if empty.
+       */
+      darkAccent?: string | null;
+      /**
+       * Dark Mode — Main canvas background behind all pages. Defaults to deep charcoal (#121214) if empty.
+       */
+      darkBackground?: string | null;
+      /**
+       * Dark Mode — Background for cards, modals, popovers, dropdowns, and sidebars. Defaults to elevated dark surface (#18181B) if empty.
+       */
+      darkSurface?: string | null;
+      /**
+       * Dark Mode — Main headings, body paragraphs, and primary readable copy. Defaults to crisp off-white (#F8FAFC) if empty.
+       */
+      darkTextPrimary?: string | null;
+      /**
+       * Dark Mode — Subtitles, captions, helper text, metadata, and placeholders. Defaults to muted zinc (#A1A1AA) if empty.
+       */
+      darkTextSecondary?: string | null;
+      /**
+       * Dark Mode — Outlines on cards, tables, section dividers, and form inputs. Defaults to subtle dark border (#27272A) if empty.
+       */
+      darkBorder?: string | null;
+      /**
+       * Dark Mode — Optional override for the top navigation bar background. Leave empty for comfortable auto-derived dark chrome.
+       */
+      darkHeaderBg?: string | null;
+      /**
+       * Dark Mode — Optional override for header navigation links and icons. Leave empty for automatic high-contrast ink.
+       */
+      darkHeaderText?: string | null;
+      /**
+       * Dark Mode — Optional override for the page footer background. Leave empty to match the derived dark Header chrome.
+       */
+      darkFooterBg?: string | null;
+      /**
+       * Dark Mode — Optional override for footer links, labels, and icons. Leave empty for automatic high-contrast ink.
+       */
+      darkFooterText?: string | null;
     };
   };
   typography: {
@@ -10999,6 +12250,7 @@ export interface Header {
   showCurrency?: boolean | null;
   showCart?: boolean | null;
   showThemeModes?: boolean | null;
+  showNotifications?: boolean | null;
   navItems?:
     | {
         link?: {
@@ -11042,6 +12294,9 @@ export interface Header {
           bgColour?: string | null;
           textColour?: string | null;
           icon?: {
+            /**
+             * Enter a Lucide React icon name (from lucide.dev/icons), e.g. ArrowRight, Sparkles, ExternalLink, Download, Rocket, Check, Star, Zap (PascalCase or kebab-case like arrow-right).
+             */
             name?: string | null;
           };
           iconPosition?: ('left' | 'right') | null;
@@ -11065,62 +12320,57 @@ export interface Footer {
   showSiteName?: boolean | null;
   about?: string | null;
   copyright?: string | null;
-  navItemsTitle?: string | null;
-  quickLinksTitle?: string | null;
-  contactTitle?: string | null;
-  socialTitle?: string | null;
-  navItems?:
-    | {
-        link?: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: string | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: string | Post;
-              } | null);
-          url?: string | null;
-          label?: string | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  quickLinks?:
-    | {
-        link?: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: string | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: string | Post;
-              } | null);
-          url?: string | null;
-          label?: string | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
   /**
-   * Defaults to Website Settings → Contact Info. Values entered here serve as overrides.
+   * Add up to 4 sections (menus, contact info, or social links) and drag to reorder them.
    */
-  contact?: {
-    address?: string | null;
-    phone?: string | null;
-    email?: string | null;
-  };
-  /**
-   * If enabled, social links will be pulled from Website Settings.
-   */
-  showSocialLink?: boolean | null;
+  sections?:
+    | (
+        | {
+            title?: string | null;
+            items?:
+              | {
+                  link?: {
+                    type?: ('reference' | 'custom') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: string | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'posts';
+                          value: string | Post;
+                        } | null);
+                    url?: string | null;
+                    label?: string | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'menu';
+          }
+        | {
+            /**
+             * Contact details are pulled automatically from Website Settings → Contact Info.
+             */
+            title?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact';
+          }
+        | {
+            /**
+             * Social links are pulled automatically from Website Settings.
+             */
+            title?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'social';
+          }
+      )[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -11188,9 +12438,781 @@ export interface Setting {
    */
   enableBookings?: boolean | null;
   /**
+   * The fixed slug for the home page (required by the system to be "home").
+   */
+  homeSlug?: string | null;
+  postsSlug?: string | null;
+  searchSlug?: string | null;
+  contactSlug?: string | null;
+  faqSlug?: string | null;
+  termsSlug?: string | null;
+  privacySlug?: string | null;
+  loginSlug?: string | null;
+  registerSlug?: string | null;
+  /**
+   * The CMS page slug for the forgot password form
+   */
+  forgotPasswordSlug?: string | null;
+  /**
+   * The CMS page slug for the password reset form (receives ?token= query param)
+   */
+  passwordResetSlug?: string | null;
+  /**
+   * The CMS page slug where users enter their authenticator TOTP or backup code
+   */
+  twoFactorSlug?: string | null;
+  /**
+   * The CMS page slug for mandatory or guided authenticator app setup
+   */
+  twoFactorSetupSlug?: string | null;
+  /**
+   * Single CMS page (in Pages) for the signed-in user's account hub, and base prefix for nested account sub-pages (e.g. /my-account, /my-account/addresses).
+   */
+  accountSlug?: string | null;
+  /**
+   * Single CMS page (in Pages using the Profile block) where the signed-in user views and edits their own profile (e.g. /my-profile). Checked against the Pages collection.
+   */
+  profileSlug?: string | null;
+  /**
+   * Dynamic URL prefix for viewing any user's public read-only profile at /<prefix>/<userId> (e.g. /u/123). Not a standalone page — checked against Page Templates (Users template with the Public Profile block).
+   */
+  publicProfileSlug?: string | null;
+  /**
+   * Sub-path for addresses page under Account Dashboard Slug (e.g. /my-account/addresses).
+   */
+  addressesSlug?: string | null;
+  /**
+   * Sub-path for notifications page under Account Dashboard Slug (e.g. /my-account/notifications).
+   */
+  notificationsSlug?: string | null;
+  /**
+   * Sub-path for security & 2FA page under Account Dashboard Slug (e.g. /my-account/security).
+   */
+  securitySlug?: string | null;
+  /**
+   * Sub-path for reviews page under Account Dashboard Slug (e.g. /my-account/reviews).
+   */
+  reviewsSlug?: string | null;
+  productsSlug?: string | null;
+  cartSlug?: string | null;
+  checkoutSlug?: string | null;
+  orderConfirmationSlug?: string | null;
+  /**
+   * Sub-path under Account Dashboard Slug (e.g. /my-account/orders) or matching standalone page (e.g. /my-orders).
+   */
+  ordersSlug?: string | null;
+  /**
+   * Single CMS page (in Pages using the Order Detail block) showing a specific order breakdown and invoice (e.g. /my-order-detail).
+   */
+  orderDetailSlug?: string | null;
+  /**
+   * Sub-path under Account Dashboard Slug (e.g. /my-account/favourites) or matching standalone page (e.g. /my-favourites).
+   */
+  favouritesSlug?: string | null;
+  servicesSlug?: string | null;
+  bookingSlug?: string | null;
+  /**
+   * Sub-path under Account Dashboard Slug (e.g. /my-account/bookings) or matching standalone page (e.g. /my-bookings).
+   */
+  bookingsSlug?: string | null;
+  /**
+   * Single CMS page (in Pages using the Booking Detail block) showing a specific appointment's details (e.g. /my-booking-detail).
+   */
+  bookingDetailSlug?: string | null;
+  /**
+   * The slug used for the customer testimonial submission page
+   */
+  submitTestimonialSlug?: string | null;
+  /**
+   * Path for newsletter unsubscribe page
+   */
+  newsletterUnsubscribeSlug?: string | null;
+  notFoundSlug?: string | null;
+  offlineSlug?: string | null;
+  /**
    * Select the languages supported by the site.
    */
   languages?: ('en' | 'ar')[] | null;
+  /**
+   * The default country for the store, shipping origin, and regional configurations.
+   */
+  defaultCountry?:
+    | (
+        | 'afghanistan'
+        | 'albania'
+        | 'algeria'
+        | 'american_samoa'
+        | 'andorra'
+        | 'angola'
+        | 'anguilla'
+        | 'antarctica'
+        | 'antigua_and_barbuda'
+        | 'argentina'
+        | 'armenia'
+        | 'aruba'
+        | 'australia'
+        | 'austria'
+        | 'azerbaijan'
+        | 'bahamas'
+        | 'bahrain'
+        | 'bangladesh'
+        | 'barbados'
+        | 'belarus'
+        | 'belgium'
+        | 'belize'
+        | 'benin'
+        | 'bermuda'
+        | 'bhutan'
+        | 'bolivia,_plurinational_state_of'
+        | 'bonaire,_sint_eustatius_and_saba'
+        | 'bosnia_and_herzegovina'
+        | 'botswana'
+        | 'bouvet_island'
+        | 'brazil'
+        | 'british_indian_ocean_territory'
+        | 'brunei_darussalam'
+        | 'bulgaria'
+        | 'burkina_faso'
+        | 'burundi'
+        | 'cabo_verde'
+        | 'cambodia'
+        | 'cameroon'
+        | 'canada'
+        | 'cayman_islands'
+        | 'central_african_republic'
+        | 'chad'
+        | 'chile'
+        | 'china'
+        | 'christmas_island'
+        | 'cocos_(keeling)_islands'
+        | 'colombia'
+        | 'comoros'
+        | 'congo'
+        | 'congo,_the_democratic_republic_of_the'
+        | 'cook_islands'
+        | 'costa_rica'
+        | 'croatia'
+        | 'cuba'
+        | 'curaçao'
+        | 'cyprus'
+        | 'czechia'
+        | "côte_d'ivoire"
+        | 'denmark'
+        | 'djibouti'
+        | 'dominica'
+        | 'dominican_republic'
+        | 'ecuador'
+        | 'egypt'
+        | 'el_salvador'
+        | 'equatorial_guinea'
+        | 'eritrea'
+        | 'estonia'
+        | 'eswatini'
+        | 'ethiopia'
+        | 'falkland_islands_(malvinas)'
+        | 'faroe_islands'
+        | 'fiji'
+        | 'finland'
+        | 'france'
+        | 'french_guiana'
+        | 'french_polynesia'
+        | 'french_southern_territories'
+        | 'gabon'
+        | 'gambia'
+        | 'georgia'
+        | 'germany'
+        | 'ghana'
+        | 'gibraltar'
+        | 'greece'
+        | 'greenland'
+        | 'grenada'
+        | 'guadeloupe'
+        | 'guam'
+        | 'guatemala'
+        | 'guernsey'
+        | 'guinea'
+        | 'guinea-bissau'
+        | 'guyana'
+        | 'haiti'
+        | 'heard_island_and_mcdonald_islands'
+        | 'holy_see_(vatican_city_state)'
+        | 'honduras'
+        | 'hong_kong'
+        | 'hungary'
+        | 'iceland'
+        | 'india'
+        | 'indonesia'
+        | 'iran,_islamic_republic_of'
+        | 'iraq'
+        | 'ireland'
+        | 'isle_of_man'
+        | 'italy'
+        | 'jamaica'
+        | 'japan'
+        | 'jersey'
+        | 'jordan'
+        | 'kazakhstan'
+        | 'kenya'
+        | 'kiribati'
+        | "korea,_democratic_people's_republic_of"
+        | 'korea,_republic_of'
+        | 'kuwait'
+        | 'kyrgyzstan'
+        | "lao_people's_democratic_republic"
+        | 'latvia'
+        | 'lebanon'
+        | 'lesotho'
+        | 'liberia'
+        | 'libya'
+        | 'liechtenstein'
+        | 'lithuania'
+        | 'luxembourg'
+        | 'macao'
+        | 'madagascar'
+        | 'malawi'
+        | 'malaysia'
+        | 'maldives'
+        | 'mali'
+        | 'malta'
+        | 'marshall_islands'
+        | 'martinique'
+        | 'mauritania'
+        | 'mauritius'
+        | 'mayotte'
+        | 'mexico'
+        | 'micronesia,_federated_states_of'
+        | 'moldova,_republic_of'
+        | 'monaco'
+        | 'mongolia'
+        | 'montenegro'
+        | 'montserrat'
+        | 'morocco'
+        | 'mozambique'
+        | 'myanmar'
+        | 'namibia'
+        | 'nauru'
+        | 'nepal'
+        | 'netherlands'
+        | 'new_caledonia'
+        | 'new_zealand'
+        | 'nicaragua'
+        | 'niger'
+        | 'nigeria'
+        | 'niue'
+        | 'norfolk_island'
+        | 'northern_mariana_islands'
+        | 'north_macedonia'
+        | 'norway'
+        | 'oman'
+        | 'pakistan'
+        | 'palau'
+        | 'palestine,_state_of'
+        | 'panama'
+        | 'papua_new_guinea'
+        | 'paraguay'
+        | 'peru'
+        | 'philippines'
+        | 'pitcairn'
+        | 'poland'
+        | 'portugal'
+        | 'puerto_rico'
+        | 'qatar'
+        | 'romania'
+        | 'russian_federation'
+        | 'rwanda'
+        | 'réunion'
+        | 'saint_barthélemy'
+        | 'saint_helena,_ascension_and_tristan_da_cunha'
+        | 'saint_kitts_and_nevis'
+        | 'saint_lucia'
+        | 'saint_martin_(french_part)'
+        | 'saint_pierre_and_miquelon'
+        | 'saint_vincent_and_the_grenadines'
+        | 'samoa'
+        | 'san_marino'
+        | 'sao_tome_and_principe'
+        | 'saudi_arabia'
+        | 'senegal'
+        | 'serbia'
+        | 'seychelles'
+        | 'sierra_leone'
+        | 'singapore'
+        | 'sint_maarten_(dutch_part)'
+        | 'slovakia'
+        | 'slovenia'
+        | 'solomon_islands'
+        | 'somalia'
+        | 'south_africa'
+        | 'south_georgia_and_the_south_sandwich_islands'
+        | 'south_sudan'
+        | 'spain'
+        | 'sri_lanka'
+        | 'sudan'
+        | 'suriname'
+        | 'svalbard_and_jan_mayen'
+        | 'sweden'
+        | 'switzerland'
+        | 'syrian_arab_republic'
+        | 'taiwan,_province_of_china'
+        | 'tajikistan'
+        | 'tanzania,_united_republic_of'
+        | 'thailand'
+        | 'timor-leste'
+        | 'togo'
+        | 'tokelau'
+        | 'tonga'
+        | 'trinidad_and_tobago'
+        | 'tunisia'
+        | 'turkey'
+        | 'turkmenistan'
+        | 'turks_and_caicos_islands'
+        | 'tuvalu'
+        | 'uganda'
+        | 'ukraine'
+        | 'united_arab_emirates'
+        | 'united_kingdom'
+        | 'united_states'
+        | 'united_states_minor_outlying_islands'
+        | 'uruguay'
+        | 'uzbekistan'
+        | 'vanuatu'
+        | 'venezuela,_bolivarian_republic_of'
+        | 'viet_nam'
+        | 'virgin_islands,_british'
+        | 'virgin_islands,_u.s.'
+        | 'wallis_and_futuna'
+        | 'yemen'
+        | 'zambia'
+        | 'zimbabwe'
+        | 'åland_islands'
+      )
+    | null;
+  /**
+   * The standard time zone used for website operations, schedules, and timestamps.
+   */
+  timezone?:
+    | (
+        | 'UTC'
+        | 'Africa/Abidjan'
+        | 'Africa/Accra'
+        | 'Africa/Addis_Ababa'
+        | 'Africa/Algiers'
+        | 'Africa/Asmera'
+        | 'Africa/Bamako'
+        | 'Africa/Bangui'
+        | 'Africa/Banjul'
+        | 'Africa/Bissau'
+        | 'Africa/Blantyre'
+        | 'Africa/Brazzaville'
+        | 'Africa/Bujumbura'
+        | 'Africa/Cairo'
+        | 'Africa/Casablanca'
+        | 'Africa/Ceuta'
+        | 'Africa/Conakry'
+        | 'Africa/Dakar'
+        | 'Africa/Dar_es_Salaam'
+        | 'Africa/Djibouti'
+        | 'Africa/Douala'
+        | 'Africa/El_Aaiun'
+        | 'Africa/Freetown'
+        | 'Africa/Gaborone'
+        | 'Africa/Harare'
+        | 'Africa/Johannesburg'
+        | 'Africa/Juba'
+        | 'Africa/Kampala'
+        | 'Africa/Khartoum'
+        | 'Africa/Kigali'
+        | 'Africa/Kinshasa'
+        | 'Africa/Lagos'
+        | 'Africa/Libreville'
+        | 'Africa/Lome'
+        | 'Africa/Luanda'
+        | 'Africa/Lubumbashi'
+        | 'Africa/Lusaka'
+        | 'Africa/Malabo'
+        | 'Africa/Maputo'
+        | 'Africa/Maseru'
+        | 'Africa/Mbabane'
+        | 'Africa/Mogadishu'
+        | 'Africa/Monrovia'
+        | 'Africa/Nairobi'
+        | 'Africa/Ndjamena'
+        | 'Africa/Niamey'
+        | 'Africa/Nouakchott'
+        | 'Africa/Ouagadougou'
+        | 'Africa/Porto-Novo'
+        | 'Africa/Sao_Tome'
+        | 'Africa/Tripoli'
+        | 'Africa/Tunis'
+        | 'Africa/Windhoek'
+        | 'America/Adak'
+        | 'America/Anchorage'
+        | 'America/Anguilla'
+        | 'America/Antigua'
+        | 'America/Araguaina'
+        | 'America/Argentina/La_Rioja'
+        | 'America/Argentina/Rio_Gallegos'
+        | 'America/Argentina/Salta'
+        | 'America/Argentina/San_Juan'
+        | 'America/Argentina/San_Luis'
+        | 'America/Argentina/Tucuman'
+        | 'America/Argentina/Ushuaia'
+        | 'America/Aruba'
+        | 'America/Asuncion'
+        | 'America/Bahia'
+        | 'America/Bahia_Banderas'
+        | 'America/Barbados'
+        | 'America/Belem'
+        | 'America/Belize'
+        | 'America/Blanc-Sablon'
+        | 'America/Boa_Vista'
+        | 'America/Bogota'
+        | 'America/Boise'
+        | 'America/Buenos_Aires'
+        | 'America/Cambridge_Bay'
+        | 'America/Campo_Grande'
+        | 'America/Cancun'
+        | 'America/Caracas'
+        | 'America/Catamarca'
+        | 'America/Cayenne'
+        | 'America/Cayman'
+        | 'America/Chicago'
+        | 'America/Chihuahua'
+        | 'America/Ciudad_Juarez'
+        | 'America/Coral_Harbour'
+        | 'America/Cordoba'
+        | 'America/Costa_Rica'
+        | 'America/Coyhaique'
+        | 'America/Creston'
+        | 'America/Cuiaba'
+        | 'America/Curacao'
+        | 'America/Danmarkshavn'
+        | 'America/Dawson'
+        | 'America/Dawson_Creek'
+        | 'America/Denver'
+        | 'America/Detroit'
+        | 'America/Dominica'
+        | 'America/Edmonton'
+        | 'America/Eirunepe'
+        | 'America/El_Salvador'
+        | 'America/Fort_Nelson'
+        | 'America/Fortaleza'
+        | 'America/Glace_Bay'
+        | 'America/Godthab'
+        | 'America/Goose_Bay'
+        | 'America/Grand_Turk'
+        | 'America/Grenada'
+        | 'America/Guadeloupe'
+        | 'America/Guatemala'
+        | 'America/Guayaquil'
+        | 'America/Guyana'
+        | 'America/Halifax'
+        | 'America/Havana'
+        | 'America/Hermosillo'
+        | 'America/Indiana/Knox'
+        | 'America/Indiana/Marengo'
+        | 'America/Indiana/Petersburg'
+        | 'America/Indiana/Tell_City'
+        | 'America/Indiana/Vevay'
+        | 'America/Indiana/Vincennes'
+        | 'America/Indiana/Winamac'
+        | 'America/Indianapolis'
+        | 'America/Inuvik'
+        | 'America/Iqaluit'
+        | 'America/Jamaica'
+        | 'America/Jujuy'
+        | 'America/Juneau'
+        | 'America/Kentucky/Monticello'
+        | 'America/Kralendijk'
+        | 'America/La_Paz'
+        | 'America/Lima'
+        | 'America/Los_Angeles'
+        | 'America/Louisville'
+        | 'America/Lower_Princes'
+        | 'America/Maceio'
+        | 'America/Managua'
+        | 'America/Manaus'
+        | 'America/Marigot'
+        | 'America/Martinique'
+        | 'America/Matamoros'
+        | 'America/Mazatlan'
+        | 'America/Mendoza'
+        | 'America/Menominee'
+        | 'America/Merida'
+        | 'America/Metlakatla'
+        | 'America/Mexico_City'
+        | 'America/Miquelon'
+        | 'America/Moncton'
+        | 'America/Monterrey'
+        | 'America/Montevideo'
+        | 'America/Montserrat'
+        | 'America/Nassau'
+        | 'America/New_York'
+        | 'America/Nome'
+        | 'America/Noronha'
+        | 'America/North_Dakota/Beulah'
+        | 'America/North_Dakota/Center'
+        | 'America/North_Dakota/New_Salem'
+        | 'America/Ojinaga'
+        | 'America/Panama'
+        | 'America/Paramaribo'
+        | 'America/Phoenix'
+        | 'America/Port-au-Prince'
+        | 'America/Port_of_Spain'
+        | 'America/Porto_Velho'
+        | 'America/Puerto_Rico'
+        | 'America/Punta_Arenas'
+        | 'America/Rankin_Inlet'
+        | 'America/Recife'
+        | 'America/Regina'
+        | 'America/Resolute'
+        | 'America/Rio_Branco'
+        | 'America/Santarem'
+        | 'America/Santiago'
+        | 'America/Santo_Domingo'
+        | 'America/Sao_Paulo'
+        | 'America/Scoresbysund'
+        | 'America/Sitka'
+        | 'America/St_Barthelemy'
+        | 'America/St_Johns'
+        | 'America/St_Kitts'
+        | 'America/St_Lucia'
+        | 'America/St_Thomas'
+        | 'America/St_Vincent'
+        | 'America/Swift_Current'
+        | 'America/Tegucigalpa'
+        | 'America/Thule'
+        | 'America/Tijuana'
+        | 'America/Toronto'
+        | 'America/Tortola'
+        | 'America/Vancouver'
+        | 'America/Whitehorse'
+        | 'America/Winnipeg'
+        | 'America/Yakutat'
+        | 'Antarctica/Casey'
+        | 'Antarctica/Davis'
+        | 'Antarctica/DumontDUrville'
+        | 'Antarctica/Macquarie'
+        | 'Antarctica/Mawson'
+        | 'Antarctica/McMurdo'
+        | 'Antarctica/Palmer'
+        | 'Antarctica/Rothera'
+        | 'Antarctica/Syowa'
+        | 'Antarctica/Troll'
+        | 'Antarctica/Vostok'
+        | 'Arctic/Longyearbyen'
+        | 'Asia/Aden'
+        | 'Asia/Almaty'
+        | 'Asia/Amman'
+        | 'Asia/Anadyr'
+        | 'Asia/Aqtau'
+        | 'Asia/Aqtobe'
+        | 'Asia/Ashgabat'
+        | 'Asia/Atyrau'
+        | 'Asia/Baghdad'
+        | 'Asia/Bahrain'
+        | 'Asia/Baku'
+        | 'Asia/Bangkok'
+        | 'Asia/Barnaul'
+        | 'Asia/Beirut'
+        | 'Asia/Bishkek'
+        | 'Asia/Brunei'
+        | 'Asia/Calcutta'
+        | 'Asia/Chita'
+        | 'Asia/Colombo'
+        | 'Asia/Damascus'
+        | 'Asia/Dhaka'
+        | 'Asia/Dili'
+        | 'Asia/Dubai'
+        | 'Asia/Dushanbe'
+        | 'Asia/Famagusta'
+        | 'Asia/Gaza'
+        | 'Asia/Hebron'
+        | 'Asia/Hong_Kong'
+        | 'Asia/Hovd'
+        | 'Asia/Irkutsk'
+        | 'Asia/Jakarta'
+        | 'Asia/Jayapura'
+        | 'Asia/Jerusalem'
+        | 'Asia/Kabul'
+        | 'Asia/Kamchatka'
+        | 'Asia/Karachi'
+        | 'Asia/Katmandu'
+        | 'Asia/Khandyga'
+        | 'Asia/Krasnoyarsk'
+        | 'Asia/Kuala_Lumpur'
+        | 'Asia/Kuching'
+        | 'Asia/Kuwait'
+        | 'Asia/Macau'
+        | 'Asia/Magadan'
+        | 'Asia/Makassar'
+        | 'Asia/Manila'
+        | 'Asia/Muscat'
+        | 'Asia/Nicosia'
+        | 'Asia/Novokuznetsk'
+        | 'Asia/Novosibirsk'
+        | 'Asia/Omsk'
+        | 'Asia/Oral'
+        | 'Asia/Phnom_Penh'
+        | 'Asia/Pontianak'
+        | 'Asia/Pyongyang'
+        | 'Asia/Qatar'
+        | 'Asia/Qostanay'
+        | 'Asia/Qyzylorda'
+        | 'Asia/Rangoon'
+        | 'Asia/Riyadh'
+        | 'Asia/Saigon'
+        | 'Asia/Sakhalin'
+        | 'Asia/Samarkand'
+        | 'Asia/Seoul'
+        | 'Asia/Shanghai'
+        | 'Asia/Singapore'
+        | 'Asia/Srednekolymsk'
+        | 'Asia/Taipei'
+        | 'Asia/Tashkent'
+        | 'Asia/Tbilisi'
+        | 'Asia/Tehran'
+        | 'Asia/Thimphu'
+        | 'Asia/Tokyo'
+        | 'Asia/Tomsk'
+        | 'Asia/Ulaanbaatar'
+        | 'Asia/Urumqi'
+        | 'Asia/Ust-Nera'
+        | 'Asia/Vientiane'
+        | 'Asia/Vladivostok'
+        | 'Asia/Yakutsk'
+        | 'Asia/Yekaterinburg'
+        | 'Asia/Yerevan'
+        | 'Atlantic/Azores'
+        | 'Atlantic/Bermuda'
+        | 'Atlantic/Canary'
+        | 'Atlantic/Cape_Verde'
+        | 'Atlantic/Faeroe'
+        | 'Atlantic/Madeira'
+        | 'Atlantic/Reykjavik'
+        | 'Atlantic/South_Georgia'
+        | 'Atlantic/St_Helena'
+        | 'Atlantic/Stanley'
+        | 'Australia/Adelaide'
+        | 'Australia/Brisbane'
+        | 'Australia/Broken_Hill'
+        | 'Australia/Darwin'
+        | 'Australia/Eucla'
+        | 'Australia/Hobart'
+        | 'Australia/Lindeman'
+        | 'Australia/Lord_Howe'
+        | 'Australia/Melbourne'
+        | 'Australia/Perth'
+        | 'Australia/Sydney'
+        | 'Europe/Amsterdam'
+        | 'Europe/Andorra'
+        | 'Europe/Astrakhan'
+        | 'Europe/Athens'
+        | 'Europe/Belgrade'
+        | 'Europe/Berlin'
+        | 'Europe/Bratislava'
+        | 'Europe/Brussels'
+        | 'Europe/Bucharest'
+        | 'Europe/Budapest'
+        | 'Europe/Busingen'
+        | 'Europe/Chisinau'
+        | 'Europe/Copenhagen'
+        | 'Europe/Dublin'
+        | 'Europe/Gibraltar'
+        | 'Europe/Guernsey'
+        | 'Europe/Helsinki'
+        | 'Europe/Isle_of_Man'
+        | 'Europe/Istanbul'
+        | 'Europe/Jersey'
+        | 'Europe/Kaliningrad'
+        | 'Europe/Kiev'
+        | 'Europe/Kirov'
+        | 'Europe/Lisbon'
+        | 'Europe/Ljubljana'
+        | 'Europe/London'
+        | 'Europe/Luxembourg'
+        | 'Europe/Madrid'
+        | 'Europe/Malta'
+        | 'Europe/Mariehamn'
+        | 'Europe/Minsk'
+        | 'Europe/Monaco'
+        | 'Europe/Moscow'
+        | 'Europe/Oslo'
+        | 'Europe/Paris'
+        | 'Europe/Podgorica'
+        | 'Europe/Prague'
+        | 'Europe/Riga'
+        | 'Europe/Rome'
+        | 'Europe/Samara'
+        | 'Europe/San_Marino'
+        | 'Europe/Sarajevo'
+        | 'Europe/Saratov'
+        | 'Europe/Simferopol'
+        | 'Europe/Skopje'
+        | 'Europe/Sofia'
+        | 'Europe/Stockholm'
+        | 'Europe/Tallinn'
+        | 'Europe/Tirane'
+        | 'Europe/Ulyanovsk'
+        | 'Europe/Vaduz'
+        | 'Europe/Vatican'
+        | 'Europe/Vienna'
+        | 'Europe/Vilnius'
+        | 'Europe/Volgograd'
+        | 'Europe/Warsaw'
+        | 'Europe/Zagreb'
+        | 'Europe/Zurich'
+        | 'Indian/Antananarivo'
+        | 'Indian/Chagos'
+        | 'Indian/Christmas'
+        | 'Indian/Cocos'
+        | 'Indian/Comoro'
+        | 'Indian/Kerguelen'
+        | 'Indian/Mahe'
+        | 'Indian/Maldives'
+        | 'Indian/Mauritius'
+        | 'Indian/Mayotte'
+        | 'Indian/Reunion'
+        | 'Pacific/Apia'
+        | 'Pacific/Auckland'
+        | 'Pacific/Bougainville'
+        | 'Pacific/Chatham'
+        | 'Pacific/Easter'
+        | 'Pacific/Efate'
+        | 'Pacific/Enderbury'
+        | 'Pacific/Fakaofo'
+        | 'Pacific/Fiji'
+        | 'Pacific/Funafuti'
+        | 'Pacific/Galapagos'
+        | 'Pacific/Gambier'
+        | 'Pacific/Guadalcanal'
+        | 'Pacific/Guam'
+        | 'Pacific/Honolulu'
+        | 'Pacific/Kiritimati'
+        | 'Pacific/Kosrae'
+        | 'Pacific/Kwajalein'
+        | 'Pacific/Majuro'
+        | 'Pacific/Marquesas'
+        | 'Pacific/Midway'
+        | 'Pacific/Nauru'
+        | 'Pacific/Niue'
+        | 'Pacific/Norfolk'
+        | 'Pacific/Noumea'
+        | 'Pacific/Pago_Pago'
+        | 'Pacific/Palau'
+        | 'Pacific/Pitcairn'
+        | 'Pacific/Ponape'
+        | 'Pacific/Port_Moresby'
+        | 'Pacific/Rarotonga'
+        | 'Pacific/Saipan'
+        | 'Pacific/Tahiti'
+        | 'Pacific/Tarawa'
+        | 'Pacific/Tongatapu'
+        | 'Pacific/Truk'
+        | 'Pacific/Wake'
+        | 'Pacific/Wallis'
+      )
+    | null;
   /**
    * The primary base currency pegged to all catalog pricing and bulk editors. Defaults to the ASAAS_DEFAULT_CURRENCY environment variable when unset.
    */
@@ -11408,6 +13430,9 @@ export interface Setting {
    */
   whatsapp?: string | null;
   address?: string | null;
+  /**
+   * Add any social media profile with its display name, profile URL, and icon.
+   */
   socialLinks?:
     | {
         name: string;
@@ -11450,42 +13475,6 @@ export interface Setting {
      */
     secretKey?: string | null;
   };
-  /**
-   * The fixed slug for the home page (required by the system to be "home").
-   */
-  homeSlug?: string | null;
-  loginSlug?: string | null;
-  registerSlug?: string | null;
-  /**
-   * The CMS page slug for the forgot password form
-   */
-  forgotPasswordSlug?: string | null;
-  /**
-   * The CMS page slug for the password reset form (receives ?token= query param)
-   */
-  passwordResetSlug?: string | null;
-  accountSlug?: string | null;
-  profileSlug?: string | null;
-  cartSlug?: string | null;
-  checkoutSlug?: string | null;
-  ordersSlug?: string | null;
-  orderDetailSlug?: string | null;
-  favouritesSlug?: string | null;
-  orderConfirmationSlug?: string | null;
-  bookingsSlug?: string | null;
-  bookingDetailSlug?: string | null;
-  postsSlug?: string | null;
-  productsSlug?: string | null;
-  servicesSlug?: string | null;
-  searchSlug?: string | null;
-  contactSlug?: string | null;
-  faqSlug?: string | null;
-  termsSlug?: string | null;
-  privacySlug?: string | null;
-  /**
-   * The slug used for the customer testimonial submission page
-   */
-  submitTestimonialSlug?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -11519,6 +13508,14 @@ export interface AuthSetting {
    * Require an admin to approve new user registrations before they can log in
    */
   requireUserApproval?: boolean | null;
+  /**
+   * Applies only to members — Admins, Editors, and Moderators manage their personal 2FA from their Admin User Account settings. Disabling clears existing member enrollments cleanly.
+   */
+  memberTwoFactorMode?: ('disabled' | 'optional' | 'required') | null;
+  /**
+   * Require any user whose role grants access to the Admin Panel (Admins, Editors, Moderators, and any custom admin-panel roles defined to work with Asaas roles) to activate two-factor authentication before accessing /admin.
+   */
+  forceAdminPanelTwoFactor?: boolean | null;
   googleOAuthCredentials?: {
     clientId?: string | null;
     secretId?: string | null;
@@ -11670,6 +13667,140 @@ export interface MediaHub {
   createdAt?: string | null;
 }
 /**
+ * Configure tax settings for your store. Create multiple taxes with different rates and rules.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tax-settings".
+ */
+export interface TaxSetting {
+  id: string;
+  /**
+   * Master switch to enable or disable all tax features
+   */
+  taxEnabled?: boolean | null;
+  /**
+   * Create multiple tax configurations (e.g., VAT, GST, Sales Tax)
+   */
+  taxes?:
+    | {
+        name: string;
+        slug: string;
+        enabled?: boolean | null;
+        /**
+         * How prices are displayed and calculated for this tax
+         */
+        calculationMode?: ('inclusive' | 'exclusive') | null;
+        /**
+         * Default tax rate percentage when no regional rate matches
+         */
+        rate: number;
+        applyToPhysicalProducts?: boolean | null;
+        applyToDigitalProducts?: boolean | null;
+        applyToServices?: boolean | null;
+        applyToShipping?: boolean | null;
+        /**
+         * How to determine the tax rate for shipping
+         */
+        shippingTaxBehavior?: ('tax_rate' | 'highest_product_rate' | 'custom') | null;
+        /**
+         * Custom tax rate applied to shipping costs
+         */
+        customShippingRate?: number | null;
+        /**
+         * Configure different tax rates based on customer location
+         */
+        enableRegionalRates?: boolean | null;
+        /**
+         * Configure tax rates for different regions. Higher priority rates are matched first.
+         */
+        regionalRates?:
+          | {
+              name: string;
+              rate: number;
+              /**
+               * Higher values matched first
+               */
+              priority?: number | null;
+              isDefault?: boolean | null;
+              /**
+               * ISO country code (e.g., GB, US)
+               */
+              country?: string | null;
+              /**
+               * State or region code (e.g., CA, TX)
+               */
+              region?: string | null;
+              /**
+               * Regex pattern for matching postal codes
+               */
+              postalCodePattern?: string | null;
+              /**
+               * Applied after other taxes
+               */
+              compound?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Categorize products with different tax rates within this tax
+         */
+        enableTaxClasses?: boolean | null;
+        /**
+         * Define tax classes for products (e.g., Standard, Reduced, Zero)
+         */
+        taxClasses?:
+          | {
+              slug: string;
+              name: string;
+              rate: number;
+              isDefault?: boolean | null;
+              description?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Allow certain users or roles to be exempt from this tax
+         */
+        enableExemptions?: boolean | null;
+        /**
+         * User roles that are exempt from this tax
+         */
+        exemptionRoles?: ('admin' | 'editor' | 'wholesale' | 'business' | 'tax-exempt')[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Label for your tax identification number (e.g., VAT Number, GST Number, Tax ID)
+   */
+  taxIdLabel?: string | null;
+  /**
+   * Your business tax identification number
+   */
+  businessTaxId?: string | null;
+  /**
+   * Show your tax ID on customer invoices and receipts
+   */
+  displayTaxIdOnInvoices?: boolean | null;
+  /**
+   * Display individual tax lines in cart and checkout
+   */
+  showTaxBreakdown?: boolean | null;
+  /**
+   * Calculate and round tax for each line item (HMRC compliant)
+   */
+  roundPerLine?: boolean | null;
+  /**
+   * How to round tax amounts
+   */
+  taxRoundingMode?: ('half-up' | 'half-even' | 'up' | 'down') | null;
+  /**
+   * Number of decimal places for tax amounts (usually 2)
+   */
+  taxRoundingPrecision?: number | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payment-settings".
  */
@@ -11677,7 +13808,7 @@ export interface PaymentSetting {
   id: string;
   stripe?: {
     /**
-     * Accept card payments via Stripe. Your Stripe keys in .env determine the account.
+     * Accept card & wallet payments via Stripe. Connects via Stripe Express by default, or uses your STRIPE_SECRET_KEY in .env for Direct Mode.
      */
     enabled?: boolean | null;
     /**
@@ -11685,13 +13816,45 @@ export interface PaymentSetting {
      */
     platformFeePercent?: number | null;
     /**
-     * The member whose connected Stripe Express account receives store payments from checkout. Select a user who has connected their Stripe account via the frontend. Can be overridden per-product via ?sellerId= query param.
+     * The member whose connected Stripe Express account receives store payments from checkout. Select a user who has connected their Stripe account via the frontend.
      */
     merchantUserId?: (string | null) | User;
     /**
      * Current Stripe operating mode.
      */
     connectedAccountId?: string | null;
+    expressSiteId?: string | null;
+    expressGatewaySecret?: string | null;
+    expressAccountId?: string | null;
+    expressAccountName?: string | null;
+    expressAccountEmail?: string | null;
+    expressPublishableKey?: string | null;
+    expressChargesEnabled?: boolean | null;
+    expressPayoutsEnabled?: boolean | null;
+    expressEnvironment?: ('test' | 'live') | null;
+    expressTest?: {
+      siteId?: string | null;
+      gatewaySecret?: string | null;
+      accountId?: string | null;
+      accountName?: string | null;
+      accountEmail?: string | null;
+      publishableKey?: string | null;
+      chargesEnabled?: boolean | null;
+      payoutsEnabled?: boolean | null;
+      status?: ('unconnected' | 'connected' | 'restricted' | 'disconnected') | null;
+    };
+    expressLive?: {
+      siteId?: string | null;
+      gatewaySecret?: string | null;
+      accountId?: string | null;
+      accountName?: string | null;
+      accountEmail?: string | null;
+      publishableKey?: string | null;
+      chargesEnabled?: boolean | null;
+      payoutsEnabled?: boolean | null;
+      status?: ('unconnected' | 'connected' | 'restricted' | 'disconnected') | null;
+    };
+    expressStatus?: ('unconnected' | 'connected' | 'restricted' | 'disconnected') | null;
   };
   bankTransfer?: {
     /**
@@ -11717,11 +13880,11 @@ export interface PaymentSetting {
   };
   mollie?: {
     /**
-     * Allow users to make payments using Mollie
+     * Accept European & global payments via Mollie. Connects via Mollie Express by default, or uses your MOLLIE_API_KEY in .env for Direct Mode.
      */
     enabled?: boolean | null;
     /**
-     * Live or Test API Key from Mollie dashboard
+     * Legacy field; configure MOLLIE_API_KEY in .env for Direct Mode.
      */
     apiKey?: string | null;
     /**
@@ -11729,9 +13892,20 @@ export interface PaymentSetting {
      */
     platformFeePercent?: number | null;
     /**
-     * The member whose connected Mollie account receives store payments from checkout. Select a user who has connected their Mollie account via the frontend. Can be overridden per-product via ?sellerId= query param.
+     * The member whose connected Mollie account receives store payments from checkout. Select a user who has connected their Mollie account via the frontend.
      */
     merchantUserId?: (string | null) | User;
+    /**
+     * Current Mollie operating mode.
+     */
+    connectedAccountId?: string | null;
+    expressSiteId?: string | null;
+    expressGatewaySecret?: string | null;
+    expressAccountId?: string | null;
+    expressAccountName?: string | null;
+    expressAccountEmail?: string | null;
+    expressPaymentsEnabled?: boolean | null;
+    expressStatus?: ('unconnected' | 'connected' | 'restricted' | 'disconnected') | null;
   };
   moneyTransfer?: {
     /**
@@ -11780,6 +13954,27 @@ export interface PaymentSetting {
       [k: string]: unknown;
     } | null;
   };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "marketing-settings".
+ */
+export interface MarketingSetting {
+  id: string;
+  /**
+   * Controls whether customers can apply coupons and gift card vouchers together at checkout, or only one at a time.
+   */
+  discountRedemptionMode: 'exclusive' | 'voucher_first' | 'coupon_first';
+  /**
+   * The number of characters for auto-generated voucher codes (6-16). Longer codes are more secure but harder to type.
+   */
+  voucherCodeLength?: number | null;
+  /**
+   * The slug of your orders collection (e.g., "orders", "subscriptions"). Used to link voucher redemptions to orders.
+   */
+  defaultOrdersCollectionSlug?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -11836,34 +14031,6 @@ export interface SocialSetting {
     replies?: boolean | null;
     shares?: boolean | null;
   };
-  /**
-   * Manage active Social features for the projects collection.
-   */
-  projects?: {
-    likes?: boolean | null;
-    favourites?: boolean | null;
-    ratings?: boolean | null;
-    reviews?: boolean | null;
-    /**
-     * Replies let users respond to reviews. Requires Reviews to be enabled.
-     */
-    replies?: boolean | null;
-    shares?: boolean | null;
-  };
-  /**
-   * Manage active Social features for the courses collection.
-   */
-  courses?: {
-    likes?: boolean | null;
-    favourites?: boolean | null;
-    ratings?: boolean | null;
-    reviews?: boolean | null;
-    /**
-     * Replies let users respond to reviews. Requires Reviews to be enabled.
-     */
-    replies?: boolean | null;
-    shares?: boolean | null;
-  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -11878,17 +14045,29 @@ export interface NotificationSetting {
    */
   enabled?: boolean | null;
   /**
-   * Choose between the managed cloud gateway or your own infrastructure.
+   * Choose between your own self-hosted infrastructure (default, free & unlimited) or Bunyaan Managed Cloud (Coming Soon).
    */
-  mode?: ('saas' | 'self-hosted') | null;
+  mode?: ('self-hosted' | 'saas') | null;
   /**
-   * Automatically populated after the OAuth handshake. Do not edit manually.
+   * Your unique Tenant ID issued by bunyaan.io (populated via OAuth handshake or NotificationDashboard).
+   */
+  tenantId?: string | null;
+  /**
+   * Your Managed Cloud Subscription Key from bunyaan.io (populated via handshake or NotificationDashboard).
    */
   saasApiKey?: string | null;
   /**
-   * Your unique tenant identifier on the SaaS platform.
+   * Your Subscription Secret Key from bunyaan.io used to HMAC-sign managed Socket, Push, Telegram & WhatsApp requests.
    */
-  tenantId?: string | null;
+  saasSecretKey?: string | null;
+  /**
+   * Synchronized plan tier from bunyaan.io (Free, Starter, Growth, Pro).
+   */
+  saasPlan?: string | null;
+  /**
+   * Synchronized billing status from bunyaan.io.
+   */
+  saasStatus?: ('active' | 'trialing' | 'past_due' | 'canceled' | 'unconnected') | null;
   /**
    * The public domain or IP of your WebSocket server (e.g. Sockudo, Soketi, or custom server).
    */
@@ -11922,6 +14101,109 @@ export interface NotificationSetting {
    * Optional. Comma-separated list of tags to filter which services receive the notification.
    */
   appriseTags?: string | null;
+  /**
+   * Optional brand/sender name shown in emails, Web Push titles, and Telegram/WhatsApp envelopes. Auto-resolved from host Website Settings when omitted.
+   */
+  senderName?: string | null;
+  /**
+   * Automatically resolved from NEXT_PUBLIC_SERVER_URL or host site settings. Override if notifications should link to another domain.
+   */
+  brandDomain?: string | null;
+  /**
+   * Automatically resolved from Website Settings. Used in Email headers and Telegram/WhatsApp rich notifications.
+   */
+  brandLogoUrl?: string | null;
+  /**
+   * Automatically resolved from Website Settings favicon. Used in Browser Web Push notifications.
+   */
+  brandIconUrl?: string | null;
+  wsEnabled?: boolean | null;
+  wsForceTLS?: boolean | null;
+  wsCluster?: string | null;
+  emailEnabled?: boolean | null;
+  /**
+   * Choose whether transactional emails use your Payload SMTP/Nodemailer adapter, your own Resend API key, Apprise, or Managed SaaS Email.
+   */
+  emailProvider?: ('payload' | 'resend' | 'apprise' | 'saas') | null;
+  /**
+   * Your Resend API key (e.g. re_123...). Falls back to process.env.RESEND_API_KEY when empty.
+   */
+  resendApiKey?: string | null;
+  /**
+   * Optional sender email address override. Falls back to Payload email adapter configuration or Website Settings contact email.
+   */
+  emailFromAddress?: string | null;
+  /**
+   * Optional display name used for outgoing transactional emails.
+   */
+  emailFromName?: string | null;
+  /**
+   * Optional reply-to address for outgoing transactional emails.
+   */
+  emailReplyTo?: string | null;
+  smsEnabled?: boolean | null;
+  smsProvider?: ('payload' | 'twilio' | 'telnyx' | 'apprise' | 'saas') | null;
+  twilioAccountSid?: string | null;
+  twilioAuthToken?: string | null;
+  /**
+   * E.164 phone number or alphanumeric Sender ID (e.g. +15551234567).
+   */
+  twilioFromNumber?: string | null;
+  /**
+   * Your Telnyx v2 API Key (falls back to TELNYX_API_KEY env var).
+   */
+  telnyxApiKey?: string | null;
+  /**
+   * E.164 phone number or alphanumeric Sender ID configured in Telnyx (falls back to TELNYX_FROM_NUMBER env var).
+   */
+  telnyxFromNumber?: string | null;
+  pushEnabled?: boolean | null;
+  /**
+   * URL-safe Base64 EC P-256 public key for navigator.serviceWorker pushManager.subscribe().
+   */
+  vapidPublicKey?: string | null;
+  /**
+   * URL-safe Base64 EC P-256 private key used by the server to sign push requests.
+   */
+  vapidPrivateKey?: string | null;
+  /**
+   * Contact URI included in VAPID JWT claims (mailto: or https://).
+   */
+  vapidSubject?: string | null;
+  appriseEnabled?: boolean | null;
+  whatsappEnabled?: boolean | null;
+  /**
+   * Tag configured in your Apprise config for WhatsApp delivery.
+   */
+  whatsappTag?: string | null;
+  /**
+   * Optional Apprise URL (e.g. whatsapps://...) used when no Apprise Config Key is set.
+   */
+  whatsappTargetUrl?: string | null;
+  whatsappTemplateId?: string | null;
+  telegramEnabled?: boolean | null;
+  /**
+   * Tag configured in your Apprise config for Telegram delivery.
+   */
+  telegramTag?: string | null;
+  /**
+   * Optional direct Telegram Bot API token if not routing through Apprise or SaaS Gateway.
+   */
+  telegramBotToken?: string | null;
+  /**
+   * Bot username without @ (e.g. MyBrandBot) used by <ConnectTelegramButton /> for deep-link customer onboarding in self-hosted mode.
+   */
+  telegramBotUsername?: string | null;
+  telegramChatId?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-analytics".
+ */
+export interface NotificationAnalytic {
+  id: string;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -12178,6 +14460,18 @@ export interface ThemeSelect<T extends boolean = true> {
               headerText?: T;
               footerBg?: T;
               footerText?: T;
+              darkPrimary?: T;
+              darkSecondary?: T;
+              darkAccent?: T;
+              darkBackground?: T;
+              darkSurface?: T;
+              darkTextPrimary?: T;
+              darkTextSecondary?: T;
+              darkBorder?: T;
+              darkHeaderBg?: T;
+              darkHeaderText?: T;
+              darkFooterBg?: T;
+              darkFooterText?: T;
             };
       };
   typography?:
@@ -12214,6 +14508,7 @@ export interface HeaderSelect<T extends boolean = true> {
   showCurrency?: T;
   showCart?: T;
   showThemeModes?: T;
+  showNotifications?: T;
   navItems?:
     | T
     | {
@@ -12269,46 +14564,45 @@ export interface FooterSelect<T extends boolean = true> {
   showSiteName?: T;
   about?: T;
   copyright?: T;
-  navItemsTitle?: T;
-  quickLinksTitle?: T;
-  contactTitle?: T;
-  socialTitle?: T;
-  navItems?:
+  sections?:
     | T
     | {
-        link?:
+        menu?:
           | T
           | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
+              title?: T;
+              items?:
+                | T
+                | {
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          newTab?: T;
+                          reference?: T;
+                          url?: T;
+                          label?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
             };
-        id?: T;
-      };
-  quickLinks?:
-    | T
-    | {
-        link?:
+        contact?:
           | T
           | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
+              title?: T;
+              id?: T;
+              blockName?: T;
             };
-        id?: T;
+        social?:
+          | T
+          | {
+              title?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
-  contact?:
-    | T
-    | {
-        address?: T;
-        phone?: T;
-        email?: T;
-      };
-  showSocialLink?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -12333,7 +14627,44 @@ export interface SettingsSelect<T extends boolean = true> {
   enableGamification?: T;
   enableEcommerce?: T;
   enableBookings?: T;
+  homeSlug?: T;
+  postsSlug?: T;
+  searchSlug?: T;
+  contactSlug?: T;
+  faqSlug?: T;
+  termsSlug?: T;
+  privacySlug?: T;
+  loginSlug?: T;
+  registerSlug?: T;
+  forgotPasswordSlug?: T;
+  passwordResetSlug?: T;
+  twoFactorSlug?: T;
+  twoFactorSetupSlug?: T;
+  accountSlug?: T;
+  profileSlug?: T;
+  publicProfileSlug?: T;
+  addressesSlug?: T;
+  notificationsSlug?: T;
+  securitySlug?: T;
+  reviewsSlug?: T;
+  productsSlug?: T;
+  cartSlug?: T;
+  checkoutSlug?: T;
+  orderConfirmationSlug?: T;
+  ordersSlug?: T;
+  orderDetailSlug?: T;
+  favouritesSlug?: T;
+  servicesSlug?: T;
+  bookingSlug?: T;
+  bookingsSlug?: T;
+  bookingDetailSlug?: T;
+  submitTestimonialSlug?: T;
+  newsletterUnsubscribeSlug?: T;
+  notFoundSlug?: T;
+  offlineSlug?: T;
   languages?: T;
+  defaultCountry?: T;
+  timezone?: T;
   defaultCurrency?: T;
   supportedCurrencies?: T;
   currencies?: T;
@@ -12394,30 +14725,6 @@ export interface SettingsSelect<T extends boolean = true> {
         siteKey?: T;
         secretKey?: T;
       };
-  homeSlug?: T;
-  loginSlug?: T;
-  registerSlug?: T;
-  forgotPasswordSlug?: T;
-  passwordResetSlug?: T;
-  accountSlug?: T;
-  profileSlug?: T;
-  cartSlug?: T;
-  checkoutSlug?: T;
-  ordersSlug?: T;
-  orderDetailSlug?: T;
-  favouritesSlug?: T;
-  orderConfirmationSlug?: T;
-  bookingsSlug?: T;
-  bookingDetailSlug?: T;
-  postsSlug?: T;
-  productsSlug?: T;
-  servicesSlug?: T;
-  searchSlug?: T;
-  contactSlug?: T;
-  faqSlug?: T;
-  termsSlug?: T;
-  privacySlug?: T;
-  submitTestimonialSlug?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -12433,6 +14740,8 @@ export interface AuthSettingsSelect<T extends boolean = true> {
   enablePhoneNumberAuth?: T;
   requireEmailVerification?: T;
   requireUserApproval?: T;
+  memberTwoFactorMode?: T;
+  forceAdminPanelTwoFactor?: T;
   googleOAuthCredentials?:
     | T
     | {
@@ -12581,6 +14890,66 @@ export interface MediaHubSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tax-settings_select".
+ */
+export interface TaxSettingsSelect<T extends boolean = true> {
+  taxEnabled?: T;
+  taxes?:
+    | T
+    | {
+        name?: T;
+        slug?: T;
+        enabled?: T;
+        calculationMode?: T;
+        rate?: T;
+        applyToPhysicalProducts?: T;
+        applyToDigitalProducts?: T;
+        applyToServices?: T;
+        applyToShipping?: T;
+        shippingTaxBehavior?: T;
+        customShippingRate?: T;
+        enableRegionalRates?: T;
+        regionalRates?:
+          | T
+          | {
+              name?: T;
+              rate?: T;
+              priority?: T;
+              isDefault?: T;
+              country?: T;
+              region?: T;
+              postalCodePattern?: T;
+              compound?: T;
+              id?: T;
+            };
+        enableTaxClasses?: T;
+        taxClasses?:
+          | T
+          | {
+              slug?: T;
+              name?: T;
+              rate?: T;
+              isDefault?: T;
+              description?: T;
+              id?: T;
+            };
+        enableExemptions?: T;
+        exemptionRoles?: T;
+        id?: T;
+      };
+  taxIdLabel?: T;
+  businessTaxId?: T;
+  displayTaxIdOnInvoices?: T;
+  showTaxBreakdown?: T;
+  roundPerLine?: T;
+  taxRoundingMode?: T;
+  taxRoundingPrecision?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payment-settings_select".
  */
 export interface PaymentSettingsSelect<T extends boolean = true> {
@@ -12591,6 +14960,42 @@ export interface PaymentSettingsSelect<T extends boolean = true> {
         platformFeePercent?: T;
         merchantUserId?: T;
         connectedAccountId?: T;
+        expressSiteId?: T;
+        expressGatewaySecret?: T;
+        expressAccountId?: T;
+        expressAccountName?: T;
+        expressAccountEmail?: T;
+        expressPublishableKey?: T;
+        expressChargesEnabled?: T;
+        expressPayoutsEnabled?: T;
+        expressEnvironment?: T;
+        expressTest?:
+          | T
+          | {
+              siteId?: T;
+              gatewaySecret?: T;
+              accountId?: T;
+              accountName?: T;
+              accountEmail?: T;
+              publishableKey?: T;
+              chargesEnabled?: T;
+              payoutsEnabled?: T;
+              status?: T;
+            };
+        expressLive?:
+          | T
+          | {
+              siteId?: T;
+              gatewaySecret?: T;
+              accountId?: T;
+              accountName?: T;
+              accountEmail?: T;
+              publishableKey?: T;
+              chargesEnabled?: T;
+              payoutsEnabled?: T;
+              status?: T;
+            };
+        expressStatus?: T;
       };
   bankTransfer?:
     | T
@@ -12619,6 +15024,14 @@ export interface PaymentSettingsSelect<T extends boolean = true> {
         apiKey?: T;
         platformFeePercent?: T;
         merchantUserId?: T;
+        connectedAccountId?: T;
+        expressSiteId?: T;
+        expressGatewaySecret?: T;
+        expressAccountId?: T;
+        expressAccountName?: T;
+        expressAccountEmail?: T;
+        expressPaymentsEnabled?: T;
+        expressStatus?: T;
       };
   moneyTransfer?:
     | T
@@ -12634,6 +15047,18 @@ export interface PaymentSettingsSelect<T extends boolean = true> {
         enabledCashOnDelivery?: T;
         cashOnDeliveryInstructions?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "marketing-settings_select".
+ */
+export interface MarketingSettingsSelect<T extends boolean = true> {
+  discountRedemptionMode?: T;
+  voucherCodeLength?: T;
+  defaultOrdersCollectionSlug?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -12678,26 +15103,6 @@ export interface SocialSettingsSelect<T extends boolean = true> {
         replies?: T;
         shares?: T;
       };
-  projects?:
-    | T
-    | {
-        likes?: T;
-        favourites?: T;
-        ratings?: T;
-        reviews?: T;
-        replies?: T;
-        shares?: T;
-      };
-  courses?:
-    | T
-    | {
-        likes?: T;
-        favourites?: T;
-        ratings?: T;
-        reviews?: T;
-        replies?: T;
-        shares?: T;
-      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -12709,8 +15114,11 @@ export interface SocialSettingsSelect<T extends boolean = true> {
 export interface NotificationSettingsSelect<T extends boolean = true> {
   enabled?: T;
   mode?: T;
-  saasApiKey?: T;
   tenantId?: T;
+  saasApiKey?: T;
+  saasSecretKey?: T;
+  saasPlan?: T;
+  saasStatus?: T;
   wsHost?: T;
   wsPort?: T;
   wsAppId?: T;
@@ -12720,6 +15128,49 @@ export interface NotificationSettingsSelect<T extends boolean = true> {
   appriseConfigKey?: T;
   appriseBearerToken?: T;
   appriseTags?: T;
+  senderName?: T;
+  brandDomain?: T;
+  brandLogoUrl?: T;
+  brandIconUrl?: T;
+  wsEnabled?: T;
+  wsForceTLS?: T;
+  wsCluster?: T;
+  emailEnabled?: T;
+  emailProvider?: T;
+  resendApiKey?: T;
+  emailFromAddress?: T;
+  emailFromName?: T;
+  emailReplyTo?: T;
+  smsEnabled?: T;
+  smsProvider?: T;
+  twilioAccountSid?: T;
+  twilioAuthToken?: T;
+  twilioFromNumber?: T;
+  telnyxApiKey?: T;
+  telnyxFromNumber?: T;
+  pushEnabled?: T;
+  vapidPublicKey?: T;
+  vapidPrivateKey?: T;
+  vapidSubject?: T;
+  appriseEnabled?: T;
+  whatsappEnabled?: T;
+  whatsappTag?: T;
+  whatsappTargetUrl?: T;
+  whatsappTemplateId?: T;
+  telegramEnabled?: T;
+  telegramTag?: T;
+  telegramBotToken?: T;
+  telegramBotUsername?: T;
+  telegramChatId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-analytics_select".
+ */
+export interface NotificationAnalyticsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -12980,16 +15431,24 @@ export interface TaskAsaasFxSync {
  * via the `definition` "TaskAiApplyProposal".
  */
 export interface TaskAiApplyProposal {
-  input?: unknown;
-  output?: unknown;
+  input: {
+    proposalId: string;
+  };
+  output: {
+    status: string;
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TaskAiProposalReminder".
  */
 export interface TaskAiProposalReminder {
-  input?: unknown;
-  output?: unknown;
+  input: {
+    proposalId: string;
+  };
+  output: {
+    status: string;
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -12997,7 +15456,31 @@ export interface TaskAiProposalReminder {
  */
 export interface TaskAiExpireProposals {
   input?: unknown;
-  output?: unknown;
+  output: {
+    expiredCount: number;
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskAiCleanupHistory".
+ */
+export interface TaskAiCleanupHistory {
+  input?: unknown;
+  output: {
+    deletedMessages: number;
+    deletedAudioFiles: number;
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskAiComputeSuggestions".
+ */
+export interface TaskAiComputeSuggestions {
+  input?: unknown;
+  output: {
+    usersProcessed: number;
+    suggestionsDelivered: number;
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -13005,6 +15488,130 @@ export interface TaskAiExpireProposals {
  */
 export interface TaskAiIngestKnowledge {
   input?: unknown;
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskCreateCollectionExport".
+ */
+export interface TaskCreateCollectionExport {
+  input: {
+    id: string;
+    name: string;
+    batchSize?: number | null;
+    collectionSlug:
+      | 'users'
+      | 'profiles'
+      | 'notification-preferences'
+      | 'pages'
+      | 'page-templates'
+      | 'faqs'
+      | 'posts'
+      | 'announcements'
+      | 'page-media'
+      | 'contact-media'
+      | 'post-media'
+      | 'profile-media'
+      | 'richtext-media'
+      | 'icon-media'
+      | 'product-media'
+      | 'categories'
+      | 'tags'
+      | 'contacts'
+      | 'newsletters'
+      | 'subscribers'
+      | 'badge-media'
+      | 'badges'
+      | 'user-badge-progress'
+      | 'user-activity-logs'
+      | 'review-media'
+      | 'service-media'
+      | 'shipping-zones'
+      | 'active-sessions'
+      | 'device-analytics'
+      | 'browser-analytics'
+      | 'transactions'
+      | 'subscriptions'
+      | 'refunds'
+      | 'stripe-connected-accounts'
+      | 'mollie-connected-accounts'
+      | 'deletion-logs'
+      | 'services'
+      | 'resources'
+      | 'schedules'
+      | 'reservations'
+      | 'reservation-holds'
+      | 'coupons'
+      | 'vouchers'
+      | 'social-likes'
+      | 'social-dislikes'
+      | 'social-favourites'
+      | 'social-reviews'
+      | 'social-replies'
+      | 'social-shares'
+      | 'social-testimonials'
+      | 'realtime-logs'
+      | 'alerts'
+      | 'push-subscriptions'
+      | 'ai-conversations'
+      | 'ai-messages'
+      | 'ai-change-proposals'
+      | 'ai-channel-links'
+      | 'ai-pairing-codes'
+      | 'ai-knowledge-chunks'
+      | 'ai-usage'
+      | 'ai-suggestions'
+      | 'redirects'
+      | 'forms'
+      | 'form-submissions'
+      | 'search'
+      | 'addresses'
+      | 'variants'
+      | 'variantTypes'
+      | 'variantOptions'
+      | 'products'
+      | 'carts'
+      | 'orders'
+      | 'exports'
+      | 'imports';
+    drafts?: ('yes' | 'no') | null;
+    exportCollection: string;
+    fields?: string[] | null;
+    format: 'csv' | 'json';
+    limit?: number | null;
+    locale?: string | null;
+    maxLimit?: number | null;
+    page?: number | null;
+    sort?: string | null;
+    userCollection?: string | null;
+    userID?: string | null;
+    where?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskCreateCollectionImport".
+ */
+export interface TaskCreateCollectionImport {
+  input: {
+    importId: string;
+    importCollection: string;
+    userID?: string | null;
+    userCollection?: string | null;
+    batchSize?: number | null;
+    debug?: boolean | null;
+    defaultVersionStatus?: ('draft' | 'published') | null;
+    maxLimit?: number | null;
+  };
   output?: unknown;
 }
 /**
@@ -13021,14 +15628,23 @@ export interface TaskSchedulePublish {
           value: string | Page;
         } | null)
       | ({
+          relationTo: 'page-templates';
+          value: string | PageTemplate;
+        } | null)
+      | ({
           relationTo: 'posts';
           value: string | Post;
         } | null);
     global?: string | null;
-    user?: {
-      relationTo: 'users';
-      value: string | User;
-    } | null;
+    user?:
+      | ({
+          relationTo: 'users';
+          value: string | User;
+        } | null)
+      | ({
+          relationTo: 'payload-mcp-api-keys';
+          value: string | PayloadMcpApiKey;
+        } | null);
   };
   output?: unknown;
 }
